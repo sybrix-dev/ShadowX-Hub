@@ -6992,6 +6992,33 @@ function Library.new(selfOrOpts, options)
     corner(WindowBgImage, 20)
     Library.WindowBgImage = WindowBgImage
     applyAtmosphere(defaultAtmo)
+    -- ShadowX: red and purple smoke drifting behind the controls (built-in Roblox smoke texture)
+    task.spawn(function()
+        local layer = new("Frame", {
+            Name = "ShadowXSmoke", BackgroundTransparency = 1, BorderSizePixel = 0,
+            Size = UDim2.new(1, 0, 1, 0), ClipsDescendants = true, ZIndex = 1,
+        }, Container)
+        Library.SmokeLayer = layer
+        local red, purple = Color3.fromRGB(200, 24, 52), Color3.fromRGB(128, 48, 235)
+        -- x, y, size, colour, transparency, seconds, rotation
+        local puffs = {
+            { 0.10, 0.92, 1.00, red, 0.45, 14, 25 }, { 0.90, 0.08, 1.05, purple, 0.45, 17, -30 },
+            { 0.62, 0.78, 0.80, purple, 0.62, 21, 40 }, { 0.30, 0.22, 0.70, red, 0.68, 19, -20 },
+            { 0.95, 0.90, 0.75, red, 0.55, 16, 30 }, { 0.45, 0.55, 0.95, purple, 0.72, 25, -45 },
+        }
+        for _, p in ipairs(puffs) do
+            local puff = new("ImageLabel", {
+                BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5),
+                Position = UDim2.new(p[1], 0, p[2], 0), Size = UDim2.new(p[3], 0, p[3], 0),
+                SizeConstraint = Enum.SizeConstraint.RelativeXX,
+                Image = "rbxasset://textures/particles/smoke_main.dds",
+                ImageColor3 = p[4], ImageTransparency = p[5], ZIndex = 1,
+            }, layer)
+            TweenService:Create(puff, TweenInfo.new(p[6], Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
+                Position = UDim2.new(p[1] + 0.08, 0, p[2] - 0.07, 0), Rotation = p[7],
+            }):Play()
+        end
+    end)
     local containerStroke = stroke(Container, genv.uiline or Color3.fromRGB(34, 29, 46), 1, 0.5)
 
     local containerGlowLine = new("Frame", {
@@ -17943,7 +17970,7 @@ end)()
 
 -- ShadowX Hub v2.0 | Blox Fruits
 -- Author: shadowx-dev
-local HUB_VERSION = "2.0"
+local HUB_VERSION = "2.1"
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -20349,6 +20376,7 @@ local savedLighting = nil
 local savedParts, savedEffects = {}, {}
 local function setPerformanceMode(enabled: boolean)
 	State.PerformanceMode = enabled
+	if Library.SmokeLayer then Library.SmokeLayer.Visible = not enabled end
 	if enabled then
 		if not savedLighting then
 			savedLighting = {
@@ -20518,6 +20546,7 @@ local Window = Library.new({
 	Name = "ShadowX Hub",
 	SubName = (IsBloxFruits and "Blox Fruits  •  " or "") .. CurrentSeaName,
 	AutoSave = false, -- don't persist/auto-enable toggles between sessions
+	Atmosphere = "None", -- no cartoon overlay; the smoke background replaces it
 })
 
 local unloadHub
