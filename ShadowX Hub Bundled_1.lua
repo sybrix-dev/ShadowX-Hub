@@ -612,7 +612,7 @@ local function buildKittyAtmosphere(holder, width, height, cAtmoAccent, atmoWhit
     local kittyEarBaseId = "86418203308910"
     local kittyEarDetailId = "88547419063801"
     local cPri, cSec, cIce, deepCol = atmoPalette(cAtmoAccent, "mono")
-    local cContainer = genv.uicontainer or Color3.fromRGB(19, 20, 24)
+    local cContainer = genv.uicontainer or Color3.fromRGB(15, 13, 21)
     local atmoDark = Color3.fromRGB(0, 0, 0)
     local kittyRefs = {neutralHue = "mono", glows = {}, emblems = {}, strokes = {}, motes = {}, streaks = {}, deeps = {}, containers = {}, grads = {}}
     Library.AtmoThemeRefs = kittyRefs
@@ -2753,7 +2753,7 @@ Library = {
     drag_position = nil,
     start_position = nil,
     hidden = false,
-    Theme = "Crimson",
+    Theme = "Shadow",
     FPSCap = getDefaultFpsCap(),
     UIScale = 1,
     IslandEnabled = true,
@@ -3135,8 +3135,8 @@ local function colorToHex(c)
 end
 
 local BaseColors = {
-    Dark = Color3.fromRGB(27, 28, 33),
-    DarkSecondColor = Color3.fromRGB(22, 23, 27),
+    Dark = Color3.fromRGB(26, 21, 36),
+    DarkSecondColor = Color3.fromRGB(18, 15, 25),
     Sapphire = Color3.fromRGB(24, 36, 85),
     SapphireSecondColor = Color3.fromRGB(17, 26, 65),
     Amethyst = Color3.fromRGB(59, 44, 94),
@@ -3201,7 +3201,7 @@ end
 local Themes = {
     Eclipse = buildTheme({
         base = BaseColors.Dark, second = BaseColors.DarkSecondColor,
-        container = Color3.fromRGB(20, 21, 26), line = Color3.fromRGB(34, 35, 42),
+        container = Color3.fromRGB(16, 13, 23), line = Color3.fromRGB(34, 29, 46),
         shadow = Color3.fromRGB(0, 0, 0),
         selA = Color3.fromRGB(90, 90, 100), selB = Color3.fromRGB(55, 55, 62),
         on = Color3.fromRGB(130, 132, 145),
@@ -3234,6 +3234,18 @@ local Themes = {
         knob = Color3.fromRGB(252, 165, 165),
         overlay = Color3.fromRGB(24, 8, 12), btext = Color3.fromRGB(240, 180, 190),
         accent = Color3.fromRGB(239, 68, 68),
+    }),
+    Shadow = buildTheme({
+        base = Color3.fromRGB(26, 18, 44), second = Color3.fromRGB(19, 13, 32),
+        container = Color3.fromRGB(15, 11, 24), line = Color3.fromRGB(52, 38, 84),
+        shadow = Color3.fromRGB(139, 92, 246),
+        selA = Color3.fromRGB(139, 92, 246), selB = Color3.fromRGB(91, 45, 180),
+        on = Color3.fromRGB(139, 92, 246),
+        chkA = Color3.fromRGB(124, 58, 237), chkB = Color3.fromRGB(167, 139, 250),
+        track = Color3.fromRGB(33, 24, 54), fill = Color3.fromRGB(139, 92, 246),
+        knob = Color3.fromRGB(196, 181, 253),
+        overlay = Color3.fromRGB(9, 6, 16), btext = Color3.fromRGB(208, 194, 246),
+        accent = Color3.fromRGB(139, 92, 246),
     }),
     Aurora = buildTheme({
         base = BaseColors.Emerald, second = BaseColors.EmeraldSecondColor,
@@ -3378,7 +3390,7 @@ local ColorMap = {
 
 local function ApplyTheme(name, customAccent)
     if name == "Winter" then name = "Eclipse" end
-    local theme = Themes[name] or Themes.Crimson or Themes.Eclipse or Themes.Dark
+    local theme = Themes[name] or Themes.Shadow or Themes.Crimson or Themes.Eclipse or Themes.Dark
     for key, value in pairs(theme) do
         genv[key] = value
     end
@@ -3420,17 +3432,17 @@ local function ApplyTheme(name, customAccent)
             elseif objName == "LockIcon" and (genv.accent or genv.blockedtext) then
                 obj.ImageColor3 = genv.accent or genv.blockedtext
             elseif objName == "LockBadge" then
-                obj.BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(244, 63, 94), 0.18)
+                obj.BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(139, 92, 246), 0.18)
             elseif obj:GetAttribute("IsUniversalThumb") then
-                obj.ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94)
+                obj.ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246)
             elseif objName == "TitleAccentBar" and genv.accent then
                 obj.BackgroundColor3 = genv.accent
             elseif objName == "PinBtn" then
                 local isPinned = obj:GetAttribute("Pinned") == true
-                obj.BackgroundColor3 = isPinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.KeybindBox or Color3.fromRGB(24, 25, 30))
+                obj.BackgroundColor3 = isPinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.KeybindBox or Color3.fromRGB(22, 19, 29))
                 local pStroke = obj:FindFirstChildOfClass("UIStroke")
                 if pStroke then
-                    pStroke.Color = isPinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.uiline or Color3.fromRGB(45, 48, 60))
+                    pStroke.Color = isPinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.uiline or Color3.fromRGB(46, 38, 66))
                 end
             elseif objName == "NoteStripe" and genv.accent then
                 obj.BackgroundColor3 = genv.accent
@@ -3450,9 +3462,9 @@ local function ApplyTheme(name, customAccent)
         end
     end
     if Library.GlobalSearchHolder and Library.GlobalSearchHolder.Parent then
-        Library.GlobalSearchHolder.BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(WHITE, 0.05)
+        Library.GlobalSearchHolder.BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(WHITE, 0.05)
         local sStroke = Library.GlobalSearchHolder:FindFirstChildOfClass("UIStroke")
-        if sStroke then sStroke.Color = genv.uiline or Color3.fromRGB(48, 50, 64) end
+        if sStroke then sStroke.Color = genv.uiline or Color3.fromRGB(48, 40, 68) end
     end
     for _, drop in ipairs(allRegisteredDropdowns) do
         pcall(function()
@@ -3477,8 +3489,8 @@ local function ApplyTheme(name, customAccent)
         Library.UpdateHUDThemes()
     end
     if Library.ActionButtons then
-        local cContainer = genv.uicontainer or Color3.fromRGB(18, 19, 24)
-        local cLine = genv.uiline or Color3.fromRGB(42, 45, 56)
+        local cContainer = genv.uicontainer or Color3.fromRGB(14, 12, 20)
+        local cLine = genv.uiline or Color3.fromRGB(42, 35, 60)
         local cAccent = genv.accent or Color3.fromRGB(168, 85, 247)
         for _, ab in pairs(Library.ActionButtons) do
             if ab and ab.UpdateTheme then
@@ -3495,7 +3507,7 @@ local function ApplyTheme(name, customAccent)
     if Library.AtmoThemeRefs then
         local refs = Library.AtmoThemeRefs
         local cPri, cSec, cIce, deepCol = atmoPalette(genv.accent or Color3.fromRGB(168, 85, 247), refs.neutralHue)
-        local cCont = genv.uicontainer or Color3.fromRGB(19, 20, 24)
+        local cCont = genv.uicontainer or Color3.fromRGB(15, 13, 21)
         local atmoDark = Color3.fromRGB(0, 0, 0)
         local function roleCol(role)
             if role == "sec" then return cSec end
@@ -3572,7 +3584,7 @@ local function ApplyTheme(name, customAccent)
         Library.WindowBgImage.ImageColor3 = (genv.accent or Color3.fromRGB(239, 68, 68)):lerp(WHITE, 0.35)
     end
     if Library.LockedElements then
-        local cAccent = genv.accent or Color3.fromRGB(244, 63, 94)
+        local cAccent = genv.accent or Color3.fromRGB(139, 92, 246)
         for _, el in ipairs(Library.LockedElements) do
             if typeof(el) == "Instance" and el.Parent and el:IsA("UIStroke") and el.Name == "MoondietyPremiumStroke" then
                 el.Color = cAccent
@@ -3580,8 +3592,8 @@ local function ApplyTheme(name, customAccent)
         end
     end
     if Library.HeaderLogo and Library.HeaderLogo.Parent then
-        local cAccent = genv.accent or Color3.fromRGB(244, 63, 94)
-        local cLine = genv.uiline or Color3.fromRGB(48, 50, 64)
+        local cAccent = genv.accent or Color3.fromRGB(139, 92, 246)
+        local cLine = genv.uiline or Color3.fromRGB(48, 40, 68)
         Library.HeaderLogo.ImageColor3 = cAccent
         local bp = Library.HeaderLogo.Parent
         local bTitle = bp:FindFirstChild("BrandTitle")
@@ -3853,10 +3865,10 @@ if not hasSavedTheme then
         if ok and themeName and Themes[themeName] then
             Library.Theme = themeName
         else
-            Library.Theme = "Crimson"
+            Library.Theme = "Shadow"
         end
     else
-        Library.Theme = "Crimson"
+        Library.Theme = "Shadow"
     end
 end
 if Library.SavedSettings.universal_fps_cap == nil then
@@ -4037,7 +4049,7 @@ function Library:LoadSettings()
     elseif data.custom_accent_color == false or data.settings_custom_accent == false then
         self.CustomAccent = nil
     end
-    ApplyTheme(self.Theme or "Crimson", self.CustomAccent)
+    ApplyTheme(self.Theme or "Shadow", self.CustomAccent)
     if data.universal_fps_cap ~= nil then
         self.FPSCap = applyFpsCap(data.universal_fps_cap)
     end
@@ -5216,13 +5228,13 @@ function Library:RegisterActionButton(cfg)
     local face = new("Frame", {
         Name = "Face",
         Size = UDim2.fromScale(1, 1),
-        BackgroundColor3 = genv.uicontainer or Color3.fromRGB(18, 19, 24),
+        BackgroundColor3 = genv.uicontainer or Color3.fromRGB(14, 12, 20),
         BackgroundTransparency = Library.HudButtonTransparency or 0.2,
         BorderSizePixel = 0,
         ZIndex = 2,
     }, root)
     local faceCorner = corner(face, rounding)
-    local faceStroke = stroke(face, genv.uiline or Color3.fromRGB(42, 45, 56), 1.2, 0.4)
+    local faceStroke = stroke(face, genv.uiline or Color3.fromRGB(42, 35, 60), 1.2, 0.4)
     new("UIGradient", {
         Rotation = 90,
         Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(190, 190, 204)),
@@ -5250,7 +5262,7 @@ function Library:RegisterActionButton(cfg)
         AnchorPoint = Vector2.new(0.5, 0),
         Position = UDim2.new(0.5, 0, 0, 0),
         Size = UDim2.new(0.5, 0, 0, 1),
-        BackgroundColor3 = genv.uiline or Color3.fromRGB(42, 45, 56),
+        BackgroundColor3 = genv.uiline or Color3.fromRGB(42, 35, 60),
         BackgroundTransparency = 0.6,
         BorderSizePixel = 0,
         ZIndex = 4,
@@ -5414,8 +5426,8 @@ function Library:RegisterActionButton(cfg)
 
     paint = function(animate, cContainer, cLine, cAccent)
         cAccent = cAccent or genv.accent or cfg.color or Color3.fromRGB(168, 85, 247)
-        cContainer = cContainer or genv.uicontainer or Color3.fromRGB(18, 19, 24)
-        cLine = cLine or genv.uiline or Color3.fromRGB(42, 45, 56)
+        cContainer = cContainer or genv.uicontainer or Color3.fromRGB(14, 12, 20)
+        cLine = cLine or genv.uiline or Color3.fromRGB(42, 35, 60)
         item.accentColor = cAccent
         local on = item.state
         local faceColor = on and cContainer:lerp(cAccent, 0.14) or (item.hovered and cContainer:lerp(WHITE, 0.05) or cContainer)
@@ -6720,14 +6732,14 @@ local function buildUserAvatar(parent, premium)
             AnchorPoint = Vector2.new(0, 0.5),
             Position = UDim2.new(0, 8, 0.5, 0),
             Size = UDim2.new(0, 34, 0, 34),
-            BackgroundColor3 = Color3.fromRGB(18, 19, 24),
+            BackgroundColor3 = Color3.fromRGB(14, 12, 20),
             BackgroundTransparency = 0,
             BorderSizePixel = 0,
             Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(LocalPlayer.UserId) .. "&w=100&h=100",
             ZIndex = 21,
         }, parent)
         corner(image, 8)
-        local imageStroke = stroke(image, premium and (genv.accent or Color3.fromRGB(168, 85, 247)) or Color3.fromRGB(44, 46, 58), 1, premium and 0.2 or 0.6)
+        local imageStroke = stroke(image, premium and (genv.accent or Color3.fromRGB(168, 85, 247)) or Color3.fromRGB(44, 37, 63), 1, premium and 0.2 or 0.6)
         Library.UserAvatar = image
         Library.UserAvatarStroke = imageStroke
 
@@ -6762,7 +6774,7 @@ local function buildUserCard(parent, attachTooltip)
     userCard.Visible = false
     userCard.Size = UDim2.new(0, 0, 0, 0)
     corner(userCard, 9)
-    local userCardStroke = stroke(userCard, genv.uiline or Color3.fromRGB(36, 38, 48), 1, 0.5)
+    local userCardStroke = stroke(userCard, genv.uiline or Color3.fromRGB(37, 31, 52), 1, 0.5)
 
     buildUserAvatar(userCard, Library.IsPremium == true)
     task.spawn(function()
@@ -6835,7 +6847,7 @@ local function buildUserCard(parent, attachTooltip)
         local baseCol = genv.tabcolor or genv.uicontainer or Color3.fromRGB(22, 23, 29)
         TweenService:Create(userCard, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {BackgroundColor3 = baseCol}):Play()
         if userCardStroke then
-            TweenService:Create(userCardStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(36, 38, 48), Transparency = 0.5}):Play()
+            TweenService:Create(userCardStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(37, 31, 52), Transparency = 0.5}):Play()
         end
         TweenService:Create(userCard:FindFirstChild("UserChevron"), TweenInfo.new(0.2, Enum.EasingStyle.Quint), {Position = UDim2.new(1, -10, 0.5, 0), ImageColor3 = Color3.fromRGB(120, 124, 138)}):Play()
     end)
@@ -6945,13 +6957,14 @@ function Library.new(selfOrOpts, options)
         ZIndex = 0,
         Image = "rbxassetid://17290899982",
         ImageColor3 = genv.shadowcolor or Color3.fromRGB(0, 0, 0),
+        ImageTransparency = 0.35,
     }, MainHolder)
     table.insert(genv.UIElements, Shadow)
 
     local Container = new("Frame", {
         Name = "Container",
         AnchorPoint = Vector2.new(0.5, 0.5),
-        BackgroundColor3 = genv.uicontainer or Color3.fromRGB(19, 20, 24),
+        BackgroundColor3 = genv.uicontainer or Color3.fromRGB(15, 13, 21),
         BorderSizePixel = 0,
         ClipsDescendants = true,
         Position = UDim2.new(0.5, 0, 0.5, 0),
@@ -6979,7 +6992,7 @@ function Library.new(selfOrOpts, options)
     corner(WindowBgImage, 20)
     Library.WindowBgImage = WindowBgImage
     applyAtmosphere(defaultAtmo)
-    local containerStroke = stroke(Container, genv.uiline or Color3.fromRGB(34, 35, 42), 1, 0.5)
+    local containerStroke = stroke(Container, genv.uiline or Color3.fromRGB(34, 29, 46), 1, 0.5)
 
     local containerGlowLine = new("Frame", {
         Name = "ContainerGlowLine",
@@ -7012,7 +7025,7 @@ function Library.new(selfOrOpts, options)
     end)
     Container.MouseLeave:Connect(function()
         if containerStroke then
-            TweenService:Create(containerStroke, TweenInfo.new(0.35, Enum.EasingStyle.Quint), {Color = genv.uiline or Color3.fromRGB(34, 35, 42), Transparency = 0.5}):Play()
+            TweenService:Create(containerStroke, TweenInfo.new(0.35, Enum.EasingStyle.Quint), {Color = genv.uiline or Color3.fromRGB(34, 29, 46), Transparency = 0.5}):Play()
         end
         TweenService:Create(containerGlowLine, TweenInfo.new(0.35, Enum.EasingStyle.Quint), {BackgroundTransparency = 0.5}):Play()
     end)
@@ -7041,8 +7054,8 @@ function Library.new(selfOrOpts, options)
     local mainName = genv.hubname or options.Name or "Moondiety"
     local subName = genv.hubsubname or options.SubName
     do
-        local initAccent = genv.accent or Color3.fromRGB(244, 63, 94)
-        local initLine = genv.uiline or Color3.fromRGB(48, 50, 64)
+        local initAccent = genv.accent or Color3.fromRGB(139, 92, 246)
+        local initLine = genv.uiline or Color3.fromRGB(48, 40, 68)
 
         new("UIGradient", {
             Color = ColorSequence.new({
@@ -7276,14 +7289,14 @@ function Library.new(selfOrOpts, options)
         local searchHolder = new("Frame", {
             Name = "GlobalSearchHolder",
             AnchorPoint = Vector2.new(1, 0.5),
-            Position = UDim2.new(1, ((Library.IsPremium == true) or (Library.IsCreator == true)) and -174 or -154, 0.5, 0),
+            Position = UDim2.new(1, -96, 0.5, 0),
             Size = UDim2.new(0, isMobileUser and 118 or 154, 0, 26),
-            BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(WHITE, 0.05),
+            BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(WHITE, 0.05),
             BorderSizePixel = 0,
             ZIndex = 100,
         }, Top)
         corner(searchHolder, 7)
-        local searchStroke = stroke(searchHolder, genv.uiline or Color3.fromRGB(48, 50, 64), 1, 0.25)
+        local searchStroke = stroke(searchHolder, genv.uiline or Color3.fromRGB(48, 40, 68), 1, 0.25)
 
         local searchIcon = new("ImageLabel", {
             AnchorPoint = Vector2.new(0, 0.5),
@@ -7337,7 +7350,7 @@ function Library.new(selfOrOpts, options)
             TweenService:Create(searchIcon, TweenInfo.new(0.18), {ImageColor3 = genv.accent or Color3.fromRGB(168, 85, 247)}):Play()
         end)
         globalSearchBox.FocusLost:Connect(function()
-            TweenService:Create(searchStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(48, 50, 64), Transparency = 0.25}):Play()
+            TweenService:Create(searchStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(48, 40, 68), Transparency = 0.25}):Play()
             TweenService:Create(searchIcon, TweenInfo.new(0.2), {ImageColor3 = Color3.fromRGB(150, 155, 172)}):Play()
         end)
         bindTap(clearSearchBtn, function()
@@ -7352,9 +7365,9 @@ function Library.new(selfOrOpts, options)
     local creatorGold = Color3.fromRGB(251, 191, 36)
     local creatorGoldDeep = Color3.fromRGB(245, 158, 11)
     local headerTierHovered = false
-    local initHeaderCol = isDeveloperHeader and (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(developerCyan, 0.34)
-        or (isCreatorHeader and (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(creatorGoldDeep, 0.34)
-        or (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(genv.accent or Color3.fromRGB(168, 85, 247), isPremHeader and 0.48 or 0.18))
+    local initHeaderCol = isDeveloperHeader and (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(developerCyan, 0.34)
+        or (isCreatorHeader and (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(creatorGoldDeep, 0.34)
+        or (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(genv.accent or Color3.fromRGB(168, 85, 247), isPremHeader and 0.48 or 0.18))
     local headerTierTag = new("TextButton", {
         Name = "HeaderTierTag",
         AnchorPoint = Vector2.new(1, 0.5),
@@ -7367,6 +7380,7 @@ function Library.new(selfOrOpts, options)
         ZIndex = 100,
     }, Top)
     corner(headerTierTag, 7)
+    headerTierTag.Visible = false -- ShadowX: no tier / premium tag
     new("UIGradient", {
         Rotation = 90,
         Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(205, 210, 228)),
@@ -7418,7 +7432,7 @@ function Library.new(selfOrOpts, options)
         local crownPosition = UDim2.new(0, startX, 0.5, 0)
         local labelPosition = UDim2.new(0, startX + 17, 0.5, -1)
         local labelSize = UDim2.new(0, textWidth + 1, 1, 0)
-        local searchPosition = UDim2.new(1, -(badgeWidth + 86 + (Library.HeaderExtraOffset or 0)), 0.5, 0)
+        local searchPosition = UDim2.new(1, -(86 + (Library.HeaderExtraOffset or 0)), 0.5, 0)
         if animated then
             local info = TweenInfo.new(0.24, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
             tierLayoutTween(headerTierTag, info, {Size = badgeSize})
@@ -7501,14 +7515,14 @@ function Library.new(selfOrOpts, options)
 
             local tierName = nextMode
             Library:Notify({
-                Title = "Moondiety " .. tierName,
+                Title = "ShadowX " .. tierName,
                 Content = tierName .. " mode enabled.",
                 Duration = 2,
                 Type = "Success"
             })
         elseif Library.IsCreator then
             Library:Notify({
-                Title = "Moondiety Creator",
+                Title = "ShadowX Creator",
                 Content = "Creator badge and Lifetime Premium active.",
                 Duration = 2.5,
                 Type = "Success"
@@ -7517,7 +7531,7 @@ function Library.new(selfOrOpts, options)
             Library:ShowPremiumPrompt()
         else
             Library:Notify({
-                Title = "Moondiety Premium",
+                Title = "ShadowX Premium",
                 Content = "Lifetime Premium active.",
                 Duration = 2,
                 Type = "Success"
@@ -7548,7 +7562,7 @@ function Library.new(selfOrOpts, options)
         opts = opts or {}
         local btn = new("TextButton", {
             Name = opts.Name or "HeaderButton",
-            BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(WHITE, 0.05),
+            BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(WHITE, 0.05),
             BackgroundTransparency = 0,
             BorderSizePixel = 0,
             Size = UDim2.new(0, 26, 0, 26),
@@ -7558,7 +7572,7 @@ function Library.new(selfOrOpts, options)
             LayoutOrder = opts.LayoutOrder or 0,
         }, controls)
         corner(btn, 7)
-        local btnStroke = stroke(btn, genv.uiline or Color3.fromRGB(48, 50, 64), 1, 0.25)
+        local btnStroke = stroke(btn, genv.uiline or Color3.fromRGB(48, 40, 68), 1, 0.25)
         local icon = new("ImageLabel", {
             Name = "Icon",
             AnchorPoint = Vector2.new(0.5, 0.5),
@@ -7575,8 +7589,8 @@ function Library.new(selfOrOpts, options)
             TweenService:Create(icon, TweenInfo.new(0.15), {ImageColor3 = WHITE}):Play()
         end)
         btn.MouseLeave:Connect(function()
-            TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(WHITE, 0.05)}):Play()
-            if btnStroke then TweenService:Create(btnStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(48, 50, 64), Transparency = 0.25}):Play() end
+            TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(WHITE, 0.05)}):Play()
+            if btnStroke then TweenService:Create(btnStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(48, 40, 68), Transparency = 0.25}):Play() end
             TweenService:Create(icon, TweenInfo.new(0.2), {ImageColor3 = Color3.fromRGB(170, 176, 196)}):Play()
         end)
         btn.MouseButton1Click:Connect(function()
@@ -7592,7 +7606,7 @@ function Library.new(selfOrOpts, options)
 
     local minimizeBtn = new("TextButton", {
         Name = "Minimize",
-        BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(WHITE, 0.05),
+        BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(WHITE, 0.05),
         BackgroundTransparency = 0,
         BorderSizePixel = 0,
         Size = UDim2.new(0, 26, 0, 26),
@@ -7602,7 +7616,7 @@ function Library.new(selfOrOpts, options)
         LayoutOrder = 1,
     }, controls)
     corner(minimizeBtn, 7)
-    local minStroke = stroke(minimizeBtn, genv.uiline or Color3.fromRGB(48, 50, 64), 1, 0.25)
+    local minStroke = stroke(minimizeBtn, genv.uiline or Color3.fromRGB(48, 40, 68), 1, 0.25)
 
      local minBar = new("Frame", {
         AnchorPoint = Vector2.new(0.5, 0.5),
@@ -7620,14 +7634,14 @@ function Library.new(selfOrOpts, options)
        TweenService:Create(minBar, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):Play()
     end)
     minimizeBtn.MouseLeave:Connect(function()
-        TweenService:Create(minimizeBtn, TweenInfo.new(0.2), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(WHITE, 0.05), BackgroundTransparency = 0}):Play()
-        if minStroke then TweenService:Create(minStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(48, 50, 64), Transparency = 0.25}):Play() end
+        TweenService:Create(minimizeBtn, TweenInfo.new(0.2), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(WHITE, 0.05), BackgroundTransparency = 0}):Play()
+        if minStroke then TweenService:Create(minStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(48, 40, 68), Transparency = 0.25}):Play() end
         TweenService:Create(minBar, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(170, 176, 196)}):Play()
     end)
 
       local closeBtn = new("TextButton", {
         Name = "Close",
-        BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(WHITE, 0.05),
+        BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(WHITE, 0.05),
         BackgroundTransparency = 0,
         BorderSizePixel = 0,
         Size = UDim2.new(0, 26, 0, 26),
@@ -7637,7 +7651,7 @@ function Library.new(selfOrOpts, options)
         LayoutOrder = 2,
     }, controls)
     corner(closeBtn, 7)
-    local closeStroke = stroke(closeBtn, genv.uiline or Color3.fromRGB(48, 50, 64), 1, 0.25)
+    local closeStroke = stroke(closeBtn, genv.uiline or Color3.fromRGB(48, 40, 68), 1, 0.25)
 
      local closeBar1 = new("Frame", {
         AnchorPoint = Vector2.new(0.5, 0.5),
@@ -7668,8 +7682,8 @@ function Library.new(selfOrOpts, options)
 TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):Play()
     end)
     closeBtn.MouseLeave:Connect(function()
-        TweenService:Create(closeBtn, TweenInfo.new(0.2), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 30)):lerp(WHITE, 0.05), BackgroundTransparency = 0}):Play()
-        if closeStroke then TweenService:Create(closeStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(48, 50, 64), Transparency = 0.25}):Play() end
+        TweenService:Create(closeBtn, TweenInfo.new(0.2), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(22, 19, 29)):lerp(WHITE, 0.05), BackgroundTransparency = 0}):Play()
+        if closeStroke then TweenService:Create(closeStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(48, 40, 68), Transparency = 0.25}):Play() end
         TweenService:Create(closeBar1, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(170, 176, 196)}):Play()
         TweenService:Create(closeBar2, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(170, 176, 196)}):Play()
     end)
@@ -7702,9 +7716,9 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
 
         local themeAccent = genv.accent or Color3.fromRGB(168, 85, 247)
         local statusColor = isDanger and Color3.fromRGB(244, 63, 94) or themeAccent
-        local cardBg = genv.uicontainer or Color3.fromRGB(19, 20, 24)
-        local cardLine = genv.uiline or Color3.fromRGB(34, 35, 42)
-        local btnBg = genv.buttoncolor or Color3.fromRGB(27, 28, 33)
+        local cardBg = genv.uicontainer or Color3.fromRGB(15, 13, 21)
+        local cardLine = genv.uiline or Color3.fromRGB(34, 29, 46)
+        local btnBg = genv.buttoncolor or Color3.fromRGB(26, 21, 36)
 
         local promptOverlay = new("TextButton", {
             Name = "PromptOverlay",
@@ -7935,10 +7949,10 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
 
         Library.ActivePromptThemeUpdater = function()
             if not promptCard or not promptCard.Parent then return end
-            local currentContainer = genv.uicontainer or Color3.fromRGB(19, 20, 24)
-            local currentLine = genv.uiline or Color3.fromRGB(34, 35, 42)
+            local currentContainer = genv.uicontainer or Color3.fromRGB(15, 13, 21)
+            local currentLine = genv.uiline or Color3.fromRGB(34, 29, 46)
             local currentAccent = genv.accent or Color3.fromRGB(168, 85, 247)
-            local currentButton = genv.buttoncolor or Color3.fromRGB(27, 28, 33)
+            local currentButton = genv.buttoncolor or Color3.fromRGB(26, 21, 36)
             local currentStatus = isDanger and Color3.fromRGB(244, 63, 94) or currentAccent
             promptCard.BackgroundColor3 = currentContainer
             if promptCardStroke then promptCardStroke.Color = currentLine end
@@ -8029,8 +8043,8 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             local tagCrown = tagBtn:FindFirstChild("TierCrown")
             local tagStroke = tagBtn:FindFirstChildOfClass("UIStroke")
 
-            local cContainer = genv.uicontainer or Color3.fromRGB(19, 20, 24)
-            local cLine = genv.uiline or Color3.fromRGB(34, 35, 42)
+            local cContainer = genv.uicontainer or Color3.fromRGB(15, 13, 21)
+            local cLine = genv.uiline or Color3.fromRGB(34, 29, 46)
             local cAccent = genv.accent or Color3.fromRGB(168, 85, 247)
             local showUpgrade = (not isPrem) and headerTierHovered and not (self.IsHWIDDeveloper == true)
             local developerCol = cAccent
@@ -8075,12 +8089,12 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         end
 
         if self.UserAvatarStroke and self.UserAvatarStroke.Parent then
-            self.UserAvatarStroke.Color = isDeveloper and (genv.accent or Color3.fromRGB(168, 85, 247)) or (isCreator and goldCol or (isPrem and (genv.accent or Color3.fromRGB(168, 85, 247)) or Color3.fromRGB(44, 46, 58)))
+            self.UserAvatarStroke.Color = isDeveloper and (genv.accent or Color3.fromRGB(168, 85, 247)) or (isCreator and goldCol or (isPrem and (genv.accent or Color3.fromRGB(168, 85, 247)) or Color3.fromRGB(44, 37, 63)))
             self.UserAvatarStroke.Transparency = isDeveloper and 0.1 or (isCreator and 0.1 or (isPrem and 0.2 or 0.6))
         end
 
         if modalData and modalData.userTierTag then
-            local cContainer = genv.uicontainer or Color3.fromRGB(19, 20, 24)
+            local cContainer = genv.uicontainer or Color3.fromRGB(15, 13, 21)
             local cAccent = genv.accent or Color3.fromRGB(168, 85, 247)
             local developerCol = cAccent
             modalData.userTierTag.BackgroundColor3 = self.IsDeveloper and developerCol:lerp(cContainer, 0.55) or (isCreator and goldDeep:lerp(cContainer, 0.55) or (isPrem and cAccent:lerp(cContainer, 0.45) or cContainer:lerp(cAccent, 0.12)))
@@ -8201,7 +8215,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
 
         local premStroke = frame:FindFirstChild("MoondietyPremiumStroke")
         if not premStroke then
-            premStroke = stroke(frame, genv.accent or Color3.fromRGB(244, 63, 94), 1.25, 0.12)
+            premStroke = stroke(frame, genv.accent or Color3.fromRGB(139, 92, 246), 1.25, 0.12)
             premStroke.Name = "MoondietyPremiumStroke"
             table.insert(self.LockedElements, premStroke)
         end
@@ -8220,7 +8234,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         table.insert(genv.UIElements, overlay)
         corner(overlay, 10)
 
-        local overlayStroke = stroke(overlay, genv.accent or Color3.fromRGB(244, 63, 94), 1.15, 0.35)
+        local overlayStroke = stroke(overlay, genv.accent or Color3.fromRGB(139, 92, 246), 1.15, 0.35)
         overlayStroke.Name = "MoondietyPremiumStroke"
         table.insert(self.LockedElements, overlayStroke)
 
@@ -8233,14 +8247,14 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Position = UDim2.new(1, -10, 0.5, 0),
             Size = UDim2.new(0, 0, 0, 22),
             AutomaticSize = Enum.AutomaticSize.X,
-            BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(244, 63, 94), 0.18),
+            BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(139, 92, 246), 0.18),
             BackgroundTransparency = 0,
             BorderSizePixel = 0,
             ZIndex = 16,
         }, overlay)
         table.insert(genv.UIElements, lockBadge)
         corner(lockBadge, 6)
-        local badgeStroke = stroke(lockBadge, genv.accent or Color3.fromRGB(244, 63, 94), 1, 0.25)
+        local badgeStroke = stroke(lockBadge, genv.accent or Color3.fromRGB(139, 92, 246), 1, 0.25)
         badgeStroke.Name = "MoondietyPremiumStroke"
         table.insert(self.LockedElements, badgeStroke)
 
@@ -8262,7 +8276,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Size = UDim2.new(0, 12, 0, 12),
             BackgroundTransparency = 1,
             Image = "rbxassetid://134724289526879",
-            ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+            ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
             LayoutOrder = 1,
             ZIndex = 17,
         }, lockBadge)
@@ -8274,7 +8288,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Size = UDim2.new(0, 0, 1, 0),
             AutomaticSize = Enum.AutomaticSize.X,
             FontFace = font(Enum.FontWeight.SemiBold),
-            TextColor3 = genv.blockedtext or (genv.accent or Color3.fromRGB(244, 63, 94)):lerp(WHITE, 0.35),
+            TextColor3 = genv.blockedtext or (genv.accent or Color3.fromRGB(139, 92, 246)):lerp(WHITE, 0.35),
             TextSize = 11,
             Text = "LOCKED",
             LayoutOrder = 2,
@@ -8283,7 +8297,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         table.insert(genv.UIElements, lockLabel)
 
         overlay.MouseEnter:Connect(function()
-            local cAcc = genv.accent or Color3.fromRGB(244, 63, 94)
+            local cAcc = genv.accent or Color3.fromRGB(139, 92, 246)
             TweenService:Create(overlay, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
                 BackgroundTransparency = 0.78,
             }):Play()
@@ -8307,8 +8321,8 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         end)
 
         overlay.MouseLeave:Connect(function()
-            local cAcc = genv.accent or Color3.fromRGB(244, 63, 94)
-            local cCont = genv.uicontainer or Color3.fromRGB(18, 19, 24)
+            local cAcc = genv.accent or Color3.fromRGB(139, 92, 246)
+            local cCont = genv.uicontainer or Color3.fromRGB(14, 12, 20)
             TweenService:Create(overlay, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
                 BackgroundTransparency = 0.88,
             }):Play()
@@ -8412,7 +8426,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             AnchorPoint = Vector2.new(0.5, 0.5),
             Position = UDim2.new(0.5, 0, 0.5, 0),
             Size = UDim2.new(1, 16, 1, 16),
-            BackgroundColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+            BackgroundColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
             BackgroundTransparency = 0.88,
             BorderSizePixel = 0,
             ZIndex = 5001,
@@ -8428,7 +8442,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             ZIndex = 5002,
         }, root)
         corner(card, 16)
-        local cardStroke = stroke(card, genv.accent or Color3.fromRGB(244, 63, 94), 1.35, 0.14)
+        local cardStroke = stroke(card, genv.accent or Color3.fromRGB(139, 92, 246), 1.35, 0.14)
 
         new("UIGradient", {
             Rotation = 90,
@@ -8443,7 +8457,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             AnchorPoint = Vector2.new(0.5, 0),
             Position = UDim2.new(0.5, 0, 0, 0),
             Size = UDim2.new(0.78, 0, 0, 2),
-            BackgroundColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+            BackgroundColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
             BorderSizePixel = 0,
             ZIndex = 5006,
         }, card)
@@ -8464,7 +8478,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Size = UDim2.new(1, 0, 1, 0),
             BackgroundTransparency = 1,
             Image = "rbxassetid://70761672716907",
-            ImageColor3 = (genv.accent or Color3.fromRGB(244, 63, 94)):lerp(WHITE, 0.35),
+            ImageColor3 = (genv.accent or Color3.fromRGB(139, 92, 246)):lerp(WHITE, 0.35),
             ImageTransparency = 0.2,
             ImageRectOffset = Vector2.new(476, 0),
             ImageRectSize = Vector2.new(484, 320),
@@ -8483,7 +8497,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
 
         local isMWordmark = tostring(mainName or "Moondiety"):sub(1, 1):lower() == "m"
         local displayRest = isMWordmark and tostring(mainName or "Moondiety"):sub(2) or tostring(mainName or "Moondiety")
-        local initModalAccent = genv.accent or Color3.fromRGB(244, 63, 94)
+        local initModalAccent = genv.accent or Color3.fromRGB(139, 92, 246)
 
         local modalLogo = new("ImageLabel", {
             Name = "Logo",
@@ -8537,12 +8551,12 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             AnchorPoint = Vector2.new(1, 0.5),
             Position = UDim2.new(1, -50, 0.5, 0),
             Size = UDim2.new(0, 98, 0, 26),
-            BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(genv.accent or Color3.fromRGB(244, 63, 94), 0.18),
+            BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(genv.accent or Color3.fromRGB(139, 92, 246), 0.18),
             BorderSizePixel = 0,
             ZIndex = 5005,
         }, header)
         corner(pricePill, 8)
-        local priceStroke = stroke(pricePill, genv.accent or Color3.fromRGB(244, 63, 94), 1, 0.22)
+        local priceStroke = stroke(pricePill, genv.accent or Color3.fromRGB(139, 92, 246), 1, 0.22)
 
         local priceCrown = new("ImageLabel", {
             Name = "CrownIcon",
@@ -8551,7 +8565,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Size = UDim2.new(0, 12, 0, 12),
             BackgroundTransparency = 1,
             Image = "rbxassetid://10709818626",
-            ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+            ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
             ZIndex = 5006,
         }, pricePill)
 
@@ -8605,7 +8619,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         pill(pCloseBar2)
 
         closeBtn.MouseEnter:Connect(function()
-            local hoverAccent = genv.accent or Color3.fromRGB(244, 63, 94)
+            local hoverAccent = genv.accent or Color3.fromRGB(139, 92, 246)
             TweenService:Create(closeBtn, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
                 BackgroundColor3 = hoverAccent,
             }):Play()
@@ -8616,7 +8630,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             end
         end)
         closeBtn.MouseLeave:Connect(function()
-            local baseContainer = genv.uicontainer or Color3.fromRGB(18, 19, 24)
+            local baseContainer = genv.uicontainer or Color3.fromRGB(14, 12, 20)
             local baseLine = genv.uiline or Color3.fromRGB(46, 50, 66)
             TweenService:Create(closeBtn, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
                 BackgroundColor3 = baseContainer:lerp(WHITE, 0.06),
@@ -8632,7 +8646,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Name = "HeaderDivider",
             Position = UDim2.new(0, 16, 0, 54),
             Size = UDim2.new(1, -32, 0, 1),
-            BackgroundColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+            BackgroundColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
             BorderSizePixel = 0,
             ZIndex = 5004,
         }, card)
@@ -8654,12 +8668,12 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             ZIndex = 5004,
         }, card)
         corner(infoCard, 10)
-        local infoStroke = stroke(infoCard, Color3.fromRGB(48, 52, 68), 1, 0.35)
+        local infoStroke = stroke(infoCard, Color3.fromRGB(50, 41, 72), 1, 0.35)
         local noteAccent = new("Frame", {
             Name = "NoteAccent",
             Position = UDim2.new(0, 10, 0, 10),
             Size = UDim2.new(0, 3, 0, 28),
-            BackgroundColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+            BackgroundColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
             BorderSizePixel = 0,
             ZIndex = 5006,
         }, infoCard)
@@ -8696,7 +8710,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Name = "InfoDivider",
             Position = UDim2.new(0, 12, 0, 46),
             Size = UDim2.new(1, -24, 0, 1),
-            BackgroundColor3 = Color3.fromRGB(48, 52, 68),
+            BackgroundColor3 = Color3.fromRGB(50, 41, 72),
             BackgroundTransparency = 0.45,
             BorderSizePixel = 0,
             ZIndex = 5005,
@@ -8728,14 +8742,14 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
                 ZIndex = 5005,
             }, perksGrid)
             corner(chip, 6)
-            local chipStroke = stroke(chip, genv.accent or Color3.fromRGB(244, 63, 94), 1, 0.55)
+            local chipStroke = stroke(chip, genv.accent or Color3.fromRGB(139, 92, 246), 1, 0.55)
             local chipIcon = new("ImageLabel", {
                 AnchorPoint = Vector2.new(0, 0.5),
                 Position = UDim2.new(0, 8, 0.5, 0),
                 Size = UDim2.new(0, 11, 0, 11),
                 BackgroundTransparency = 1,
                 Image = pInfo.icon,
-                ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+                ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
                 ZIndex = 5006,
             }, chip)
             local chipText = new("TextLabel", {
@@ -8763,7 +8777,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             ZIndex = 5004,
         }, card)
         corner(inputContainer, 10)
-        local inputStroke = stroke(inputContainer, Color3.fromRGB(48, 52, 68), 1, 0.35)
+        local inputStroke = stroke(inputContainer, Color3.fromRGB(50, 41, 72), 1, 0.35)
 
         local inputIcon = new("ImageLabel", {
             Name = "InputIcon",
@@ -8772,7 +8786,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Position = UDim2.new(0, 13, 0.5, 0),
             BackgroundTransparency = 1,
             Image = "rbxassetid://10723416652",
-            ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+            ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
             ZIndex = 5005,
         }, inputContainer)
 
@@ -8813,7 +8827,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         local pasteStroke = stroke(pasteBtn, Color3.fromRGB(56, 60, 78), 1, 0.35)
 
         pasteBtn.MouseEnter:Connect(function()
-            local cAcc = genv.accent or Color3.fromRGB(244, 63, 94)
+            local cAcc = genv.accent or Color3.fromRGB(139, 92, 246)
             TweenService:Create(pasteBtn, TweenInfo.new(0.15), {
                 BackgroundColor3 = cAcc:lerp(Color3.fromRGB(24, 26, 36), 0.55),
                 TextColor3 = WHITE,
@@ -8823,8 +8837,8 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             end
         end)
         pasteBtn.MouseLeave:Connect(function()
-            local cContainer = genv.uicontainer or Color3.fromRGB(18, 19, 24)
-            local cLine = genv.uiline or Color3.fromRGB(48, 52, 68)
+            local cContainer = genv.uicontainer or Color3.fromRGB(14, 12, 20)
+            local cLine = genv.uiline or Color3.fromRGB(50, 41, 72)
             TweenService:Create(pasteBtn, TweenInfo.new(0.18), {
                 BackgroundColor3 = cContainer:lerp(WHITE, 0.08),
                 TextColor3 = Color3.fromRGB(210, 215, 230),
@@ -8835,12 +8849,12 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         end)
 
         textBox.Focused:Connect(function()
-            TweenService:Create(inputStroke, TweenInfo.new(0.2), {Color = genv.accent or Color3.fromRGB(244, 63, 94), Transparency = 0.05}):Play()
+            TweenService:Create(inputStroke, TweenInfo.new(0.2), {Color = genv.accent or Color3.fromRGB(139, 92, 246), Transparency = 0.05}):Play()
             TweenService:Create(inputIcon, TweenInfo.new(0.2), {ImageColor3 = WHITE}):Play()
         end)
         textBox.FocusLost:Connect(function()
-            TweenService:Create(inputStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(48, 52, 68), Transparency = 0.35}):Play()
-            TweenService:Create(inputIcon, TweenInfo.new(0.2), {ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94)}):Play()
+            TweenService:Create(inputStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(50, 41, 72), Transparency = 0.35}):Play()
+            TweenService:Create(inputIcon, TweenInfo.new(0.2), {ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246)}):Play()
         end)
 
         local defaultStoreNote = "Instant delivery at moondiety.com/shop  •  Robux, PayPal, Crypto & more"
@@ -8900,12 +8914,12 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             ZIndex = 5005,
         }, btnContainer)
         corner(buyBtn, 10)
-        local buyStroke = stroke(buyBtn, genv.accent or Color3.fromRGB(244, 63, 94), 1.2, 0.2)
+        local buyStroke = stroke(buyBtn, genv.accent or Color3.fromRGB(139, 92, 246), 1.2, 0.2)
 
         local checkBtn = new("TextButton", {
             Name = "CheckKeyButton",
             Size = UDim2.new(0.54, -5, 1, 0),
-            BackgroundColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+            BackgroundColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
             BorderSizePixel = 0,
             FontFace = font(Enum.FontWeight.Bold),
             Text = "Activate Key",
@@ -8927,7 +8941,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
 
         local activateHovered = false
         local function refreshActivateVisual()
-            local cAcc = genv.accent or Color3.fromRGB(244, 63, 94)
+            local cAcc = genv.accent or Color3.fromRGB(139, 92, 246)
             local hasText = #textBox.Text:gsub("%s", "") > 0
             local activeVisual = activateHovered or hasText
             local baseColor = activeVisual and cAcc:lerp(WHITE, 0.14) or cAcc
@@ -8958,8 +8972,8 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         local buyHovered = false
         local buyCopied = false
         local function refreshBuyVisual()
-            local accent = genv.accent or Color3.fromRGB(244, 63, 94)
-            local container = genv.uicontainer or Color3.fromRGB(18, 19, 24)
+            local accent = genv.accent or Color3.fromRGB(139, 92, 246)
+            local container = genv.uicontainer or Color3.fromRGB(14, 12, 20)
             local base = container:lerp(accent, 0.16)
             local hover = container:lerp(accent, 0.32)
             local copied = container:lerp(Color3.fromRGB(52, 211, 153), 0.34)
@@ -8987,9 +9001,9 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
 
         Library.UpdatePremiumPromptTheme = function()
             if not (promptGui and promptGui.Parent) then return end
-            local cAccent = genv.accent or Color3.fromRGB(244, 63, 94)
-            local cContainer = genv.uicontainer or Color3.fromRGB(18, 19, 24)
-            local cLine = genv.uiline or Color3.fromRGB(48, 52, 68)
+            local cAccent = genv.accent or Color3.fromRGB(139, 92, 246)
+            local cContainer = genv.uicontainer or Color3.fromRGB(14, 12, 20)
+            local cLine = genv.uiline or Color3.fromRGB(50, 41, 72)
             local cText = genv.tabtextcolor or WHITE
             ambientGlow.BackgroundColor3 = cAccent
             topGlowBar.BackgroundColor3 = cAccent
@@ -9126,7 +9140,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             statusLabel.TextColor3 = Color3.fromRGB(52, 211, 153)
             statusLabel.Text = "Store link copied (moondiety.com/shop)"
             Library:Notify({
-                Title = "Moondiety Store",
+                Title = "ShadowX Store",
                 Content = "Store link copied (moondiety.com/shop). Instant automated delivery.",
                 Duration = 4,
                 Type = "Success",
@@ -9144,7 +9158,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
                 TweenService:Create(inputStroke, TweenInfo.new(0.15), {Color = Color3.fromRGB(244, 63, 94), Transparency = 0}):Play()
                 task.delay(1, function()
                     if inputStroke and inputStroke.Parent then
-                        TweenService:Create(inputStroke, TweenInfo.new(0.3), {Color = genv.uiline or Color3.fromRGB(48, 52, 68), Transparency = 0.35}):Play()
+                        TweenService:Create(inputStroke, TweenInfo.new(0.3), {Color = genv.uiline or Color3.fromRGB(50, 41, 72), Transparency = 0.35}):Play()
                     end
                 end)
                 shakeCard()
@@ -9169,7 +9183,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
                         statusLabel.TextColor3 = Color3.fromRGB(52, 211, 153)
                         statusLabel.Text = "Key verified! All exclusive features unlocked."
                         Library:Notify({
-                            Title = "Moondiety Premium",
+                            Title = "ShadowX Premium",
                             Content = "Key activated! All features unlocked.",
                             Duration = 4,
                             Type = "Success",
@@ -9183,7 +9197,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
                         TweenService:Create(inputStroke, TweenInfo.new(0.15), {Color = Color3.fromRGB(244, 63, 94), Transparency = 0}):Play()
                         task.delay(1.5, function()
                             if inputStroke and inputStroke.Parent then
-                                TweenService:Create(inputStroke, TweenInfo.new(0.3), {Color = genv.uiline or Color3.fromRGB(48, 52, 68), Transparency = 0.35}):Play()
+                                TweenService:Create(inputStroke, TweenInfo.new(0.3), {Color = genv.uiline or Color3.fromRGB(50, 41, 72), Transparency = 0.35}):Play()
                             end
                         end)
                         shakeCard()
@@ -9207,7 +9221,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             statusLabel.TextColor3 = Color3.fromRGB(245, 165, 35)
             statusLabel.Text = "Key saved. Re-run via Moondiety loader to authenticate."
             Library:Notify({
-                Title = "Moondiety Premium",
+                Title = "ShadowX Premium",
                 Content = "Key saved. Please execute via Moondiety loader to verify.",
                 Duration = 4,
                 Type = "Warning",
@@ -9238,7 +9252,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Name = "NotifCard",
             Size = UDim2.new(1, 0, 0, 0),
             Position = UDim2.new(1, 60, 0, 0),
-            BackgroundColor3 = genv.uicontainer or Color3.fromRGB(19, 20, 24),
+            BackgroundColor3 = genv.uicontainer or Color3.fromRGB(15, 13, 21),
             BorderSizePixel = 0,
             BackgroundTransparency = 1,
             ClipsDescendants = true,
@@ -9246,7 +9260,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             ZIndex = 951,
         }, NotifLayout)
         corner(NotifCard, 16)
-        stroke(NotifCard, genv.uiline or Color3.fromRGB(34, 35, 42), 1, 0.5)
+        stroke(NotifCard, genv.uiline or Color3.fromRGB(34, 29, 46), 1, 0.5)
 
         local accentBar = new("Frame", {
             AnchorPoint = Vector2.new(0, 0.5),
@@ -9422,14 +9436,14 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         Position = UDim2.new(1, -20, 0, 14),
         Size = UDim2.new(0, 0, 0, 28),
         AutomaticSize = Enum.AutomaticSize.X,
-        BackgroundColor3 = genv.uicontainer or Color3.fromRGB(18, 19, 24),
+        BackgroundColor3 = genv.uicontainer or Color3.fromRGB(14, 12, 20),
         BorderSizePixel = 0,
         Visible = Library.WatermarkEnabled,
         Active = true,
         ZIndex = 850,
     }, screen)
     pill(watermark)
-    local wmStroke = stroke(watermark, genv.uiline or Color3.fromRGB(42, 45, 56), 1, 0.4)
+    local wmStroke = stroke(watermark, genv.uiline or Color3.fromRGB(42, 35, 60), 1, 0.4)
     local wmScale = new("UIScale", {Scale = 1}, watermark)
     new("UIPadding", {
         PaddingLeft = UDim.new(0, 8),
@@ -9479,7 +9493,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         Name = "WMDiv1",
         LayoutOrder = 3,
         Size = UDim2.new(0, 1, 0, 12),
-        BackgroundColor3 = genv.uiline or Color3.fromRGB(42, 45, 56),
+        BackgroundColor3 = genv.uiline or Color3.fromRGB(42, 35, 60),
         BorderSizePixel = 0,
         ZIndex = 851,
     }, watermark)
@@ -9525,7 +9539,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         Name = "WMDiv2",
         LayoutOrder = 5,
         Size = UDim2.new(0, 1, 0, 12),
-        BackgroundColor3 = genv.uiline or Color3.fromRGB(42, 45, 56),
+        BackgroundColor3 = genv.uiline or Color3.fromRGB(42, 35, 60),
         BorderSizePixel = 0,
         ZIndex = 851,
     }, watermark)
@@ -9567,7 +9581,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         Name = "WMDiv3",
         LayoutOrder = 7,
         Size = UDim2.new(0, 1, 0, 12),
-        BackgroundColor3 = genv.uiline or Color3.fromRGB(42, 45, 56),
+        BackgroundColor3 = genv.uiline or Color3.fromRGB(42, 35, 60),
         BorderSizePixel = 0,
         ZIndex = 851,
     }, watermark)
@@ -9615,7 +9629,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         Position = UDim2.new(1, -234, 0, 50),
         Size = UDim2.new(0, 224, 0, 0),
         AutomaticSize = Enum.AutomaticSize.Y,
-        BackgroundColor3 = genv.uicontainer or Color3.fromRGB(18, 19, 24),
+        BackgroundColor3 = genv.uicontainer or Color3.fromRGB(14, 12, 20),
         BorderSizePixel = 0,
         Visible = false,
         ClipsDescendants = true,
@@ -9623,7 +9637,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         ZIndex = 890,
     }, screen)
     corner(nearbyFrame, 12)
-    local nearbyStroke = stroke(nearbyFrame, genv.uiline or Color3.fromRGB(42, 45, 56), 1, 0.4)
+    local nearbyStroke = stroke(nearbyFrame, genv.uiline or Color3.fromRGB(42, 35, 60), 1, 0.4)
 
     local nearbyHeader = new("Frame", {
         Size = UDim2.new(1, 0, 0, 28),
@@ -9872,9 +9886,9 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             end
         end)
         watermark.MouseLeave:Connect(function()
-            TweenService:Create(watermark, TweenInfo.new(0.2), {BackgroundColor3 = genv.uicontainer or Color3.fromRGB(18, 19, 24)}):Play()
+            TweenService:Create(watermark, TweenInfo.new(0.2), {BackgroundColor3 = genv.uicontainer or Color3.fromRGB(14, 12, 20)}):Play()
             if wmStroke then
-                TweenService:Create(wmStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(42, 45, 56), Transparency = 0.4}):Play()
+                TweenService:Create(wmStroke, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(42, 35, 60), Transparency = 0.4}):Play()
             end
         end)
         bind(UserInputService.InputChanged, function(input)
@@ -9919,14 +9933,14 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         Position = UDim2.new(1, -224, 0.45, -100),
         Size = UDim2.new(0, 204, 0, 0),
         AutomaticSize = Enum.AutomaticSize.Y,
-        BackgroundColor3 = genv.uicontainer or Color3.fromRGB(18, 19, 24),
+        BackgroundColor3 = genv.uicontainer or Color3.fromRGB(14, 12, 20),
         BorderSizePixel = 0,
         Visible = Library.KeybindListEnabled,
         Active = true,
         ZIndex = 850,
     }, screen)
     corner(keybindList, 10)
-    local kbStroke = stroke(keybindList, genv.uiline or Color3.fromRGB(42, 45, 56), 1, 0.4)
+    local kbStroke = stroke(keybindList, genv.uiline or Color3.fromRGB(42, 35, 60), 1, 0.4)
     local kbCountStroke, kbCountText, kbLine
     do
         local kbScale = new("UIScale", {Scale = 1}, keybindList)
@@ -9934,7 +9948,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         local kbDragStart, kbStartPos
 
         keybindList.MouseEnter:Connect(function()
-            local containerColor = genv.uicontainer or Color3.fromRGB(18, 19, 24)
+            local containerColor = genv.uicontainer or Color3.fromRGB(14, 12, 20)
             local accentColor = genv.accent or Color3.fromRGB(34, 197, 94)
             TweenService:Create(keybindList, TweenInfo.new(0.22), {BackgroundColor3 = containerColor:lerp(accentColor, 0.08)}):Play()
             if kbStroke then
@@ -9943,9 +9957,9 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         end)
         keybindList.MouseLeave:Connect(function()
             if not kbDragging then
-                TweenService:Create(keybindList, TweenInfo.new(0.25), {BackgroundColor3 = genv.uicontainer or Color3.fromRGB(18, 19, 24)}):Play()
+                TweenService:Create(keybindList, TweenInfo.new(0.25), {BackgroundColor3 = genv.uicontainer or Color3.fromRGB(14, 12, 20)}):Play()
                 if kbStroke then
-                    TweenService:Create(kbStroke, TweenInfo.new(0.25), {Color = genv.uiline or Color3.fromRGB(42, 45, 56), Transparency = 0.4}):Play()
+                    TweenService:Create(kbStroke, TweenInfo.new(0.25), {Color = genv.uiline or Color3.fromRGB(42, 35, 60), Transparency = 0.4}):Play()
                 end
             end
         end)
@@ -9963,7 +9977,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Size = UDim2.new(0, 15, 0, 15),
             BackgroundTransparency = 1,
             Image = "rbxassetid://85678543701264",
-            ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+            ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
             ZIndex = 852,
         }, kbTop)
         Library.KeybindHUDLogo = kbLogo
@@ -10102,7 +10116,7 @@ end
             local row = new("TextButton", {
                 LayoutOrder = idx,
                 Size = UDim2.new(1, 0, 0, 26),
-                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.055),
+                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.055),
                 BorderSizePixel = 0,
                 AutoButtonColor = false,
                 Text = "",
@@ -10114,11 +10128,11 @@ end
 
                 local rScale = new("UIScale", {Scale = 1}, row)
                 row.MouseEnter:Connect(function()
-                    TweenService:Create(row, TweenInfo.new(0.15), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.13)}):Play()
+                    TweenService:Create(row, TweenInfo.new(0.15), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.13)}):Play()
                     TweenService:Create(rScale, TweenInfo.new(0.15, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1.014}):Play()
                 end)
                 row.MouseLeave:Connect(function()
-                    TweenService:Create(row, TweenInfo.new(0.2), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.055)}):Play()
+                    TweenService:Create(row, TweenInfo.new(0.2), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.055)}):Play()
                     TweenService:Create(rScale, TweenInfo.new(0.18, Enum.EasingStyle.Quint), {Scale = 1}):Play()
                 end)
 
@@ -10154,7 +10168,7 @@ end
                 if kb.isButton then
                     local actBtn = new("TextButton", {
                         Size = UDim2.new(0, 34, 0, 16),
-                        BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.14),
+                        BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.14),
                         BorderSizePixel = 0,
                         AutoButtonColor = false,
                         Text = "",
@@ -10183,7 +10197,7 @@ end
                         if kb.toggle then kb.toggle() elseif kb.callback then kb.callback() end
                         task.delay(0.12, function()
                             if actBtn and actBtn.Parent then
-                                TweenService:Create(actBtn, TweenInfo.new(0.15), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.14)}):Play()
+                                TweenService:Create(actBtn, TweenInfo.new(0.15), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.14)}):Play()
                                 actText.TextColor3 = genv.accent or WHITE
                                 TweenService:Create(rScale, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
                             end
@@ -10232,10 +10246,10 @@ keybindHudRows[kb.name] = {
                     local function toggleRow()
                         if tick() - lastTog < 0.15 then return end
                         lastTog = tick()
-                        TweenService:Create(row, TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.18)}):Play()
+                        TweenService:Create(row, TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.18)}):Play()
                         task.delay(0.1, function()
                             if row and row.Parent then
-                                TweenService:Create(row, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.055)}):Play()
+                                TweenService:Create(row, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.055)}):Play()
                             end
                         end)
                         if kb.toggle then
@@ -10252,7 +10266,7 @@ keybindHudRows[kb.name] = {
                 local badge = new("Frame", {
                     Size = UDim2.new(0, 0, 0, 17),
                     AutomaticSize = Enum.AutomaticSize.X,
-                    BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.10),
+                    BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.10),
                     BorderSizePixel = 0,
                     ZIndex = 854,
                 }, rightHolder)
@@ -10272,10 +10286,10 @@ keybindHudRows[kb.name] = {
                 }, badge)
 
                 row.MouseEnter:Connect(function()
-                    TweenService:Create(row, TweenInfo.new(0.15), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.13)}):Play()
+                    TweenService:Create(row, TweenInfo.new(0.15), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.13)}):Play()
                 end)
                 row.MouseLeave:Connect(function()
-                    TweenService:Create(row, TweenInfo.new(0.2), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.055)}):Play()
+                    TweenService:Create(row, TweenInfo.new(0.2), {BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.055)}):Play()
                 end)
             end
         kbCountText.Text = tostring(count)
@@ -10324,7 +10338,7 @@ keybindHudRows[kb.name] = {
         ZIndex = 850,
     }, screen)
     local islandCorner = corner(island, 17)
-    local islandStroke = stroke(island, Color3.fromRGB(36, 38, 48), 1, 0.45)
+    local islandStroke = stroke(island, Color3.fromRGB(37, 31, 52), 1, 0.45)
 
     island.MouseEnter:Connect(function()
         if islandStroke then
@@ -10333,7 +10347,7 @@ keybindHudRows[kb.name] = {
     end)
     island.MouseLeave:Connect(function()
         if islandStroke then
-            TweenService:Create(islandStroke, TweenInfo.new(0.25), {Color = genv.uiline or Color3.fromRGB(36, 38, 48), Transparency = 0.25}):Play()
+            TweenService:Create(islandStroke, TweenInfo.new(0.25), {Color = genv.uiline or Color3.fromRGB(37, 31, 52), Transparency = 0.25}):Play()
         end
     end)
     local islandScale = new("UIScale", {Scale = 1}, island)
@@ -10364,7 +10378,7 @@ keybindHudRows[kb.name] = {
         Size = UDim2.new(0, 16, 0, 16),
         BackgroundTransparency = 1,
         Image = "rbxassetid://85678543701264",
-        ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+        ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
         ZIndex = 852,
     }, islandCompact)
     Library.IslandLogo = islandLogo
@@ -10431,7 +10445,7 @@ keybindHudRows[kb.name] = {
         ZIndex = 853,
     }, expHeader)
     corner(playerHead, 8)
-    stroke(playerHead, genv.uiline or Color3.fromRGB(45, 48, 60), 1, 0.4)
+    stroke(playerHead, genv.uiline or Color3.fromRGB(46, 38, 66), 1, 0.4)
     task.spawn(function()
         local ok, url = pcall(function()
             return Players:GetUserThumbnailAsync(LocalPlayer.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
@@ -10677,7 +10691,7 @@ keybindHudRows[kb.name] = {
         Name = "MoreAboutMoondietyButton",
         Position = UDim2.new(0, 0, 0, 140),
         Size = UDim2.new(1, 0, 0, 32),
-        BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(18, 19, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.12),
+        BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.12),
         BorderSizePixel = 0,
         AutoButtonColor = false,
         Text = "",
@@ -10693,19 +10707,19 @@ keybindHudRows[kb.name] = {
         FontFace = font(Enum.FontWeight.Bold),
         TextColor3 = WHITE,
         TextSize = 11,
-        Text = "More about Moondiety",
+        Text = "More about ShadowX Hub",
         ZIndex = 854,
     }, moreAboutBtn)
     moreAboutBtn.MouseEnter:Connect(function()
         moreAboutHovered = true
-        local containerColor = genv.uicontainer or Color3.fromRGB(18, 19, 24)
+        local containerColor = genv.uicontainer or Color3.fromRGB(14, 12, 20)
         local accentColor = genv.accent or Color3.fromRGB(34, 197, 94)
         TweenService:Create(moreAboutBtn, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = containerColor:lerp(accentColor, 0.20)}):Play()
         if moreAboutStroke then TweenService:Create(moreAboutStroke, TweenInfo.new(0.18), {Color = accentColor, Transparency = 0.12}):Play() end
     end)
     moreAboutBtn.MouseLeave:Connect(function()
         moreAboutHovered = false
-        local containerColor = genv.uicontainer or Color3.fromRGB(18, 19, 24)
+        local containerColor = genv.uicontainer or Color3.fromRGB(14, 12, 20)
         local accentColor = genv.accent or Color3.fromRGB(34, 197, 94)
         TweenService:Create(moreAboutBtn, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = containerColor:lerp(accentColor, 0.12)}):Play()
         if moreAboutStroke then TweenService:Create(moreAboutStroke, TweenInfo.new(0.22), {Color = genv.uiline or containerColor:lerp(accentColor, 0.24), Transparency = 0.35}):Play() end
@@ -10714,7 +10728,7 @@ keybindHudRows[kb.name] = {
     local restoreBtn = new("TextButton", {
         Position = UDim2.new(0, 0, 0, 178),
         Size = UDim2.new(1, 0, 0, 32),
-        BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(19, 20, 24)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.12),
+        BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(15, 13, 21)):lerp(genv.accent or Color3.fromRGB(34, 197, 94), 0.12),
         BorderSizePixel = 0,
         AutoButtonColor = false,
         Text = "",
@@ -10747,7 +10761,7 @@ keybindHudRows[kb.name] = {
 
     restoreBtn.MouseEnter:Connect(function()
         Library.IslandRestoreHovered = true
-        local containerColor = genv.uicontainer or Color3.fromRGB(19, 20, 24)
+        local containerColor = genv.uicontainer or Color3.fromRGB(15, 13, 21)
         local accentColor = genv.accent or Color3.fromRGB(34, 197, 94)
         local base = containerColor:lerp(accentColor, 0.12)
         Library.IslandRestoreBaseColor = base
@@ -10757,7 +10771,7 @@ keybindHudRows[kb.name] = {
     end)
     restoreBtn.MouseLeave:Connect(function()
         Library.IslandRestoreHovered = false
-        local containerColor = genv.uicontainer or Color3.fromRGB(19, 20, 24)
+        local containerColor = genv.uicontainer or Color3.fromRGB(15, 13, 21)
         local accentColor = genv.accent or Color3.fromRGB(34, 197, 94)
         local base = containerColor:lerp(accentColor, 0.12)
         Library.IslandRestoreBaseColor = base
@@ -11063,7 +11077,7 @@ keybindHudRows[kb.name] = {
         Size = UDim2.new(0, 22, 0, 22),
         BackgroundTransparency = 1,
         Image = "rbxassetid://85678543701264",
-        ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+        ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
         ZIndex = 801,
     }, ToggleBtn)
     Library.ToggleBarIcon = toggleIcon
@@ -11200,7 +11214,7 @@ keybindHudRows[kb.name] = {
             Size = UDim2.new(0, 16, 0, 16),
             BackgroundTransparency = 1,
             Image = "rbxassetid://85678543701264",
-            ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+            ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
             ZIndex = 851,
         }, NotchBar)
         Library.NotchBarIcon = notchLogo
@@ -11296,8 +11310,8 @@ keybindHudRows[kb.name] = {
         gameRows = {}
     }
     local function updateHUDThemes()
-        local cContainer = genv.uicontainer or Color3.fromRGB(19, 20, 24)
-        local cLine = genv.uiline or Color3.fromRGB(34, 35, 42)
+        local cContainer = genv.uicontainer or Color3.fromRGB(15, 13, 21)
+        local cLine = genv.uiline or Color3.fromRGB(34, 29, 46)
         local cAccent = genv.accent or Color3.fromRGB(59, 130, 246)
         local cShadow = genv.shadowcolor or Color3.fromRGB(0, 0, 0)
 
@@ -11772,7 +11786,7 @@ keybindHudRows[kb.name] = {
     end)
     bindTap(closeBtn, function()
         Library:Prompt({
-            Title = "Unload Moondiety?",
+            Title = "Unload ShadowX Hub?",
             Message = "Are you sure you want to unload Moondiety? All active features, keybinds, and visual interfaces will be permanently destroyed.",
             ConfirmText = "Unload",
             CancelText = "Cancel",
@@ -12105,7 +12119,7 @@ keybindHudRows[kb.name] = {
             ZIndex = 893,
         }, modalHeader)
         corner(modalAvatar, 10)
-        modalData.modalAvatarStroke = stroke(modalAvatar, genv.accent or Color3.fromRGB(244, 63, 94), 1.25, 0.25)
+        modalData.modalAvatarStroke = stroke(modalAvatar, genv.accent or Color3.fromRGB(139, 92, 246), 1.25, 0.25)
 
         local avatarOnlineDot = new("Frame", {
             Name = "OnlineDot",
@@ -12177,13 +12191,13 @@ keybindHudRows[kb.name] = {
             Name = "UserTierTag",
             Size = UDim2.new(0, 0, 0, 16),
             AutomaticSize = Enum.AutomaticSize.X,
-            BackgroundColor3 = isDevUser and developerModalCol:lerp(Color3.fromRGB(20, 22, 28), 0.55) or (isCreUser and goldModalDeep:lerp(Color3.fromRGB(20, 22, 28), 0.55) or (isPremUser and (genv.accent or Color3.fromRGB(244, 63, 94)):lerp(Color3.fromRGB(20, 22, 28), 0.45) or (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(genv.accent or Color3.fromRGB(244, 63, 94), 0.12))),
+            BackgroundColor3 = isDevUser and developerModalCol:lerp(Color3.fromRGB(20, 22, 28), 0.55) or (isCreUser and goldModalDeep:lerp(Color3.fromRGB(20, 22, 28), 0.55) or (isPremUser and (genv.accent or Color3.fromRGB(139, 92, 246)):lerp(Color3.fromRGB(20, 22, 28), 0.45) or (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(genv.accent or Color3.fromRGB(139, 92, 246), 0.12))),
             BorderSizePixel = 0,
             ZIndex = 894,
         }, modalUserRow)
         corner(userTierTag, 4)
         new("UIPadding", {PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6)}, userTierTag)
-        local userTierStroke = stroke(userTierTag, isDevUser and developerModalCol or (isCreUser and goldModalCol or (genv.accent or Color3.fromRGB(244, 63, 94))), 1, 0.4)
+        local userTierStroke = stroke(userTierTag, isDevUser and developerModalCol or (isCreUser and goldModalCol or (genv.accent or Color3.fromRGB(139, 92, 246))), 1, 0.4)
         modalData.userTierTag = userTierTag
         modalData.userTierStroke = userTierStroke
 
@@ -12220,20 +12234,20 @@ keybindHudRows[kb.name] = {
             local pl = new("Frame", {
                 Size = UDim2.new(0, 0, 0, 20),
                 AutomaticSize = Enum.AutomaticSize.X,
-                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.05),
+                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.05),
                 BorderSizePixel = 0,
                 ZIndex = 894,
             }, headerStats)
             corner(pl, 5)
             new("UIPadding", {PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 5)}, pl)
-            local plStrk = stroke(pl, genv.uiline or Color3.fromRGB(44, 46, 58), 1, 0.45)
+            local plStrk = stroke(pl, genv.uiline or Color3.fromRGB(44, 37, 63), 1, 0.45)
             local icon = new("ImageLabel", {
                 AnchorPoint = Vector2.new(0, 0.5),
                 Position = UDim2.new(0, 0, 0.5, 0),
                 Size = UDim2.new(0, 10, 0, 10),
                 BackgroundTransparency = 1,
                 Image = iconId,
-                ImageColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+                ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
                 ZIndex = 895,
             }, pl)
             local valLabel = new("TextLabel", {
@@ -12258,7 +12272,7 @@ keybindHudRows[kb.name] = {
             AnchorPoint = Vector2.new(1, 0.5),
             Position = UDim2.new(1, 0, 0.5, 0),
             Size = UDim2.new(0, 26, 0, 26),
-            BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.08),
+            BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.08),
             BorderSizePixel = 0,
             AutoButtonColor = false,
             FontFace = font(Enum.FontWeight.Bold),
@@ -12275,7 +12289,7 @@ keybindHudRows[kb.name] = {
             TweenService:Create(modalClose, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(220, 38, 38), TextColor3 = WHITE}):Play()
         end)
         modalClose.MouseLeave:Connect(function()
-            local baseCol = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.08)
+            local baseCol = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.08)
             TweenService:Create(modalClose, TweenInfo.new(0.2), {BackgroundColor3 = baseCol, TextColor3 = Color3.fromRGB(170, 172, 185)}):Play()
         end)
         bindTap(modalClose, closeInfoModal)
@@ -12314,7 +12328,7 @@ keybindHudRows[kb.name] = {
         do
             local modalCommCard = new("Frame", {
                 Name = "CommunityCard",
-                BackgroundColor3 = Color3.fromRGB(24, 25, 33),
+                BackgroundColor3 = Color3.fromRGB(23, 19, 32),
                 BorderSizePixel = 0,
                 Size = UDim2.new(1, 0, 0, 0),
                 AutomaticSize = Enum.AutomaticSize.Y,
@@ -12323,7 +12337,7 @@ keybindHudRows[kb.name] = {
             }, modalScroll)
             corner(modalCommCard, 10)
             modalData.commCard = modalCommCard
-            modalData.commStroke = stroke(modalCommCard, genv.uiline or Color3.fromRGB(36, 38, 48), 1, 0.5)
+            modalData.commStroke = stroke(modalCommCard, genv.uiline or Color3.fromRGB(37, 31, 52), 1, 0.5)
             local modalCommCardGradient = new("UIGradient", {
                 Rotation = 90,
                 Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(205, 210, 228)),
@@ -12370,7 +12384,7 @@ keybindHudRows[kb.name] = {
             }, commTitleRow)
 
             local discordLink = options.Discord or (type(options.Home) == "table" and options.Home.Discord) or genv.discord or "discord.gg/moondiety"
-            local websiteLink = options.Website or (type(options.Home) == "table" and options.Home.Website) or genv.website or "moondiety.com"
+            local websiteLink = options.Website or (type(options.Home) == "table" and options.Home.Website) or genv.website or "ShadowX Hub"
 
             local dRow = new("Frame", {
                 BackgroundColor3 = Color3.fromRGB(28, 30, 40),
@@ -12380,12 +12394,12 @@ keybindHudRows[kb.name] = {
                 ZIndex = 894,
             }, modalCommCard)
             corner(dRow, 8)
-            local dRowStrk = stroke(dRow, genv.uiline or Color3.fromRGB(40, 42, 54), 1, 0.6)
+            local dRowStrk = stroke(dRow, genv.uiline or Color3.fromRGB(40, 34, 58), 1, 0.6)
             local dStripe = new("Frame", {
                 Name = "AccentStripe",
                 Size = UDim2.new(0, 3, 1, -14),
                 Position = UDim2.new(0, 3, 0, 7),
-                BackgroundColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+                BackgroundColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
                 BorderSizePixel = 0,
                 ZIndex = 895,
             }, dRow)
@@ -12499,7 +12513,7 @@ keybindHudRows[kb.name] = {
                 AnchorPoint = Vector2.new(1, 0.5),
                 Position = UDim2.new(1, -8, 0.5, 0),
                 Size = UDim2.new(0, 78, 0, 26),
-                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.08),
+                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.08),
                 BorderSizePixel = 0,
                 AutoButtonColor = false,
                 Text = "",
@@ -12539,15 +12553,15 @@ keybindHudRows[kb.name] = {
             }, dCopyBtn)
 
             dRow.MouseEnter:Connect(function()
-                local hoverCol = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.1)
+                local hoverCol = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.1)
                 TweenService:Create(dRow, TweenInfo.new(0.15), {BackgroundColor3 = hoverCol}):Play()
                 if dRowStrk then TweenService:Create(dRowStrk, TweenInfo.new(0.15), {Color = genv.accent or Color3.fromRGB(168, 85, 247), Transparency = 0.4}):Play() end
                 wobbleDiscord()
             end)
             dRow.MouseLeave:Connect(function()
-                local baseCol = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.06)
+                local baseCol = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.06)
                 TweenService:Create(dRow, TweenInfo.new(0.2), {BackgroundColor3 = baseCol}):Play()
-                if dRowStrk then TweenService:Create(dRowStrk, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(40, 42, 54), Transparency = 0.6}):Play() end
+                if dRowStrk then TweenService:Create(dRowStrk, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(40, 34, 58), Transparency = 0.6}):Play() end
             end)
             dRow.TouchTap:Connect(wobbleDiscord)
 
@@ -12556,7 +12570,7 @@ keybindHudRows[kb.name] = {
             end)
             dCopyBtn.MouseLeave:Connect(function()
                 if dCopyLabel.Text == "Copy" then
-                    local baseCol = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.08)
+                    local baseCol = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.08)
                     TweenService:Create(dCopyBtn, TweenInfo.new(0.2), {BackgroundColor3 = baseCol}):Play()
                 end
             end)
@@ -12580,7 +12594,7 @@ keybindHudRows[kb.name] = {
                         dCopyLabel.TextColor3 = WHITE
                         dCopyIcon.Image = "rbxassetid://78979572434545"
                         dCopyIcon.ImageColor3 = WHITE
-                        dCopyBtn.BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.09)
+                        dCopyBtn.BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.09)
                         if dCopyStrk then dCopyStrk.Color = genv.uiline or Color3.fromRGB(70, 73, 88); dCopyStrk.Thickness = 1.15; dCopyStrk.Transparency = 0.18 end
                     end
                 end)
@@ -12596,12 +12610,12 @@ keybindHudRows[kb.name] = {
                 ZIndex = 894,
             }, modalCommCard)
             corner(wRow, 8)
-            local wRowStrk = stroke(wRow, genv.uiline or Color3.fromRGB(40, 42, 54), 1, 0.6)
+            local wRowStrk = stroke(wRow, genv.uiline or Color3.fromRGB(40, 34, 58), 1, 0.6)
             local wStripe = new("Frame", {
                 Name = "AccentStripe",
                 Size = UDim2.new(0, 3, 1, -14),
                 Position = UDim2.new(0, 3, 0, 7),
-                BackgroundColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+                BackgroundColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
                 BorderSizePixel = 0,
                 ZIndex = 895,
             }, wRow)
@@ -12667,7 +12681,7 @@ keybindHudRows[kb.name] = {
                 AnchorPoint = Vector2.new(1, 0.5),
                 Position = UDim2.new(1, -8, 0.5, 0),
                 Size = UDim2.new(0, 78, 0, 26),
-                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.08),
+                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.08),
                 BorderSizePixel = 0,
                 AutoButtonColor = false,
                 Text = "",
@@ -12707,15 +12721,15 @@ keybindHudRows[kb.name] = {
             }, wCopyBtn)
 
             wRow.MouseEnter:Connect(function()
-                local hoverCol = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.1)
+                local hoverCol = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.1)
                 TweenService:Create(wRow, TweenInfo.new(0.15), {BackgroundColor3 = hoverCol}):Play()
                 if wRowStrk then TweenService:Create(wRowStrk, TweenInfo.new(0.15), {Color = genv.accent or Color3.fromRGB(168, 85, 247), Transparency = 0.4}):Play() end
                 wobbleWeb()
             end)
             wRow.MouseLeave:Connect(function()
-                local baseCol = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.06)
+                local baseCol = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.06)
                 TweenService:Create(wRow, TweenInfo.new(0.2), {BackgroundColor3 = baseCol}):Play()
-                if wRowStrk then TweenService:Create(wRowStrk, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(40, 42, 54), Transparency = 0.6}):Play() end
+                if wRowStrk then TweenService:Create(wRowStrk, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(40, 34, 58), Transparency = 0.6}):Play() end
             end)
             wRow.TouchTap:Connect(wobbleWeb)
 
@@ -12724,7 +12738,7 @@ keybindHudRows[kb.name] = {
             end)
             wCopyBtn.MouseLeave:Connect(function()
                 if wCopyLabel.Text == "Copy" then
-                    local baseCol = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.08)
+                    local baseCol = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.08)
                     TweenService:Create(wCopyBtn, TweenInfo.new(0.2), {BackgroundColor3 = baseCol}):Play()
                 end
             end)
@@ -12748,7 +12762,7 @@ keybindHudRows[kb.name] = {
                         wCopyLabel.TextColor3 = WHITE
                         wCopyIcon.Image = "rbxassetid://78979572434545"
                         wCopyIcon.ImageColor3 = WHITE
-                        wCopyBtn.BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.09)
+                        wCopyBtn.BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.09)
                         if wCopyStrk then wCopyStrk.Color = genv.uiline or Color3.fromRGB(70, 73, 88); wCopyStrk.Thickness = 1.15; wCopyStrk.Transparency = 0.18 end
                     end
                 end)
@@ -12760,7 +12774,7 @@ keybindHudRows[kb.name] = {
         do
             local modalSupportedCard = new("Frame", {
                 Name = "SupportedGamesCard",
-                BackgroundColor3 = Color3.fromRGB(24, 25, 33),
+                BackgroundColor3 = Color3.fromRGB(23, 19, 32),
                 BorderSizePixel = 0,
                 Size = UDim2.new(1, 0, 0, 0),
                 AutomaticSize = Enum.AutomaticSize.Y,
@@ -12769,7 +12783,7 @@ keybindHudRows[kb.name] = {
             }, modalScroll)
             corner(modalSupportedCard, 10)
             modalData.supportedCard = modalSupportedCard
-            modalData.supportedStroke = stroke(modalSupportedCard, genv.uiline or Color3.fromRGB(36, 38, 48), 1, 0.5)
+            modalData.supportedStroke = stroke(modalSupportedCard, genv.uiline or Color3.fromRGB(37, 31, 52), 1, 0.5)
             local modalSupportedCardGradient = new("UIGradient", {
                 Rotation = 90,
                 Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(205, 210, 228)),
@@ -12860,7 +12874,7 @@ keybindHudRows[kb.name] = {
                 Position = UDim2.new(1, 0, 0.5, 0),
                 Size = UDim2.new(0, 0, 0, 22),
                 AutomaticSize = Enum.AutomaticSize.X,
-                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.06),
+                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.06),
                 BorderSizePixel = 0,
                 ZIndex = 894,
             }, suppTitleRow)
@@ -12908,14 +12922,14 @@ keybindHudRows[kb.name] = {
             end)
 
             modalData.gameSearchHolder = new("Frame", {
-                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.03),
+                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.03),
                 BorderSizePixel = 0,
                 Size = UDim2.new(1, 0, 0, 26),
                 LayoutOrder = 2,
                 ZIndex = 894,
             }, modalSupportedCard)
             corner(modalData.gameSearchHolder, 7)
-            modalData.gameSearchStroke = stroke(modalData.gameSearchHolder, genv.uiline or Color3.fromRGB(40, 42, 54), 1, 0.45)
+            modalData.gameSearchStroke = stroke(modalData.gameSearchHolder, genv.uiline or Color3.fromRGB(40, 34, 58), 1, 0.45)
 
             new("ImageLabel", {
                 AnchorPoint = Vector2.new(0, 0.5),
@@ -12982,8 +12996,8 @@ keybindHudRows[kb.name] = {
                 local isCurrent = gInfo.IsUniversal or (gInfo.UniverseId and game.GameId == gInfo.UniverseId) or placeMatch
                 local gRow = new("Frame", {
                     BackgroundColor3 = isCurrent
-                        and (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(genv.accent or Color3.fromRGB(168, 85, 247), 0.14)
-                        or (genv.uicontainer or Color3.fromRGB(20, 21, 28)):lerp(WHITE, 0.035),
+                        and (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(genv.accent or Color3.fromRGB(168, 85, 247), 0.14)
+                        or (genv.uicontainer or Color3.fromRGB(17, 14, 24)):lerp(WHITE, 0.035),
                     BorderSizePixel = 0,
                     Size = UDim2.new(1, 0, 0, 38),
                     LayoutOrder = isCurrent and 0 or idx,
@@ -13004,14 +13018,14 @@ keybindHudRows[kb.name] = {
                     table.insert(modalData.accentStripes, curStripe)
                 else
                     gRow.MouseEnter:Connect(function()
-                        local cC = genv.uicontainer or Color3.fromRGB(24, 25, 33)
+                        local cC = genv.uicontainer or Color3.fromRGB(23, 19, 32)
                         local cA = genv.accent or Color3.fromRGB(168, 85, 247)
                         local cL = genv.uiline or Color3.fromRGB(38, 40, 50)
                         TweenService:Create(gRow, TweenInfo.new(0.15), {BackgroundColor3 = cC:lerp(WHITE, 0.07)}):Play()
                         if gRowStrk then TweenService:Create(gRowStrk, TweenInfo.new(0.15), {Color = cA:lerp(cL, 0.45), Transparency = 0.35}):Play() end
                     end)
                     gRow.MouseLeave:Connect(function()
-                        local cC = genv.uicontainer or Color3.fromRGB(24, 25, 33)
+                        local cC = genv.uicontainer or Color3.fromRGB(23, 19, 32)
                         local cL = genv.uiline or Color3.fromRGB(38, 40, 50)
                         TweenService:Create(gRow, TweenInfo.new(0.18), {BackgroundColor3 = cC:lerp(WHITE, 0.035)}):Play()
                         if gRowStrk then TweenService:Create(gRowStrk, TweenInfo.new(0.18), {Color = cL, Transparency = 0.55}):Play() end
@@ -13029,7 +13043,7 @@ keybindHudRows[kb.name] = {
                         ZIndex = 895,
                     }, gRow)
                     corner(gThumbBox, 6)
-                    thumbStrk = stroke(gThumbBox, isCurrent and (genv.accent or Color3.fromRGB(168, 85, 247)):lerp(genv.uiline or Color3.fromRGB(44, 46, 58), 0.4) or (genv.uiline or Color3.fromRGB(44, 46, 58)), 1, 0.5)
+                    thumbStrk = stroke(gThumbBox, isCurrent and (genv.accent or Color3.fromRGB(168, 85, 247)):lerp(genv.uiline or Color3.fromRGB(44, 37, 63), 0.4) or (genv.uiline or Color3.fromRGB(44, 37, 63)), 1, 0.5)
                     local gThumb = new("ImageLabel", {
                         AnchorPoint = Vector2.new(0.5, 0.5),
                         Position = UDim2.fromScale(0.5, 0.5),
@@ -13057,7 +13071,7 @@ keybindHudRows[kb.name] = {
                         ZIndex = 895,
                     }, gRow)
                     corner(gThumb, 6)
-                    thumbStrk = stroke(gThumb, isCurrent and (genv.accent or Color3.fromRGB(168, 85, 247)):lerp(genv.uiline or Color3.fromRGB(44, 46, 58), 0.4) or (genv.uiline or Color3.fromRGB(44, 46, 58)), 1, 0.5)
+                    thumbStrk = stroke(gThumb, isCurrent and (genv.accent or Color3.fromRGB(168, 85, 247)):lerp(genv.uiline or Color3.fromRGB(44, 37, 63), 0.4) or (genv.uiline or Color3.fromRGB(44, 37, 63)), 1, 0.5)
                 end
 
                 new("TextLabel", {
@@ -13100,7 +13114,7 @@ keybindHudRows[kb.name] = {
                         AnchorPoint = Vector2.new(1, 0.5),
                         Position = UDim2.new(1, -7, 0.5, 0),
                         Size = UDim2.new(0, 82, 0, 22),
-                        BackgroundColor3 = (genv.accent or Color3.fromRGB(168, 85, 247)):lerp(genv.uicontainer or Color3.fromRGB(24, 25, 33), 0.58),
+                        BackgroundColor3 = (genv.accent or Color3.fromRGB(168, 85, 247)):lerp(genv.uicontainer or Color3.fromRGB(23, 19, 32), 0.58),
                         BorderSizePixel = 0,
                         ZIndex = 895,
                     }, gRow)
@@ -13150,7 +13164,7 @@ keybindHudRows[kb.name] = {
         do
             local modalGameCard = new("Frame", {
                 Name = "GameCard",
-                BackgroundColor3 = Color3.fromRGB(24, 25, 33),
+                BackgroundColor3 = Color3.fromRGB(23, 19, 32),
                 BorderSizePixel = 0,
                 Size = UDim2.new(1, 0, 0, 0),
                 AutomaticSize = Enum.AutomaticSize.Y,
@@ -13159,7 +13173,7 @@ keybindHudRows[kb.name] = {
             }, modalScroll)
             corner(modalGameCard, 10)
             modalData.gameCard = modalGameCard
-            modalData.gameStroke = stroke(modalGameCard, genv.uiline or Color3.fromRGB(36, 38, 48), 1, 0.5)
+            modalData.gameStroke = stroke(modalGameCard, genv.uiline or Color3.fromRGB(37, 31, 52), 1, 0.5)
             local modalGameCardGradient = new("UIGradient", {
                 Rotation = 90,
                 Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(205, 210, 228)),
@@ -13229,7 +13243,7 @@ keybindHudRows[kb.name] = {
                 ZIndex = 895,
             }, gameInfoRow)
             corner(modalGameIcon, 8)
-            stroke(modalGameIcon, genv.uiline or Color3.fromRGB(44, 46, 58), 1, 0.5)
+            stroke(modalGameIcon, genv.uiline or Color3.fromRGB(44, 37, 63), 1, 0.5)
             modalData.gameIcon = modalGameIcon
 
             local modalGameTitle = new("TextLabel", {
@@ -13263,7 +13277,7 @@ keybindHudRows[kb.name] = {
                 AnchorPoint = Vector2.new(1, 0.5),
                 Position = UDim2.new(1, 0, 0.5, 0),
                 Size = UDim2.new(0, 100, 0, 24),
-                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.08),
+                BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.08),
                 BorderSizePixel = 0,
                 ZIndex = 895,
             }, gameInfoRow)
@@ -13311,7 +13325,7 @@ keybindHudRows[kb.name] = {
 
             local function createActionButton(order, text, iconId, callback)
                 local btn = new("TextButton", {
-                    BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.06),
+                    BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.06),
                     BorderSizePixel = 0,
                     AutoButtonColor = false,
                     Size = UDim2.new(0.333, -4, 1, 0),
@@ -13346,15 +13360,15 @@ keybindHudRows[kb.name] = {
                 }, btn)
 
                 btn.MouseEnter:Connect(function()
-                    local hoverCol = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.12)
+                    local hoverCol = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.12)
                     TweenService:Create(btn, TweenInfo.new(0.15), {BackgroundColor3 = hoverCol}):Play()
                     if btnStrk then TweenService:Create(btnStrk, TweenInfo.new(0.15), {Color = genv.accent or Color3.fromRGB(168, 85, 247)}):Play() end
                     TweenService:Create(btnIcon, TweenInfo.new(0.15), {ImageColor3 = genv.accent or Color3.fromRGB(168, 85, 247)}):Play()
                 end)
                 btn.MouseLeave:Connect(function()
-                    local baseCol = (genv.uicontainer or Color3.fromRGB(24, 25, 33)):lerp(WHITE, 0.06)
+                    local baseCol = (genv.uicontainer or Color3.fromRGB(23, 19, 32)):lerp(WHITE, 0.06)
                     TweenService:Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = baseCol}):Play()
-                    if btnStrk then TweenService:Create(btnStrk, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(44, 46, 58)}):Play() end
+                    if btnStrk then TweenService:Create(btnStrk, TweenInfo.new(0.2), {Color = genv.uiline or Color3.fromRGB(44, 37, 63)}):Play() end
                     TweenService:Create(btnIcon, TweenInfo.new(0.2), {ImageColor3 = Color3.fromRGB(180, 182, 195)}):Play()
                 end)
                 bindTap(btn, callback)
@@ -13423,7 +13437,7 @@ keybindHudRows[kb.name] = {
         do
             local modalPerfCard = new("Frame", {
                 Name = "PerfCard",
-                BackgroundColor3 = Color3.fromRGB(24, 25, 33),
+                BackgroundColor3 = Color3.fromRGB(23, 19, 32),
                 BorderSizePixel = 0,
                 Size = UDim2.new(1, 0, 0, 0),
                 AutomaticSize = Enum.AutomaticSize.Y,
@@ -13432,7 +13446,7 @@ keybindHudRows[kb.name] = {
             }, modalScroll)
             corner(modalPerfCard, 10)
             modalData.perfCard = modalPerfCard
-            modalData.perfStroke = stroke(modalPerfCard, genv.uiline or Color3.fromRGB(36, 38, 48), 1, 0.5)
+            modalData.perfStroke = stroke(modalPerfCard, genv.uiline or Color3.fromRGB(37, 31, 52), 1, 0.5)
             local modalPerfCardGradient = new("UIGradient", {
                 Rotation = 90,
                 Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(205, 210, 228)),
@@ -13498,7 +13512,7 @@ keybindHudRows[kb.name] = {
                     ZIndex = 895,
                 }, perfGrid)
                 corner(tile, 8)
-                local tileStrk = stroke(tile, genv.uiline or Color3.fromRGB(40, 42, 54), 1, 0.6)
+                local tileStrk = stroke(tile, genv.uiline or Color3.fromRGB(40, 34, 58), 1, 0.6)
                 local tileIcon = new("ImageLabel", {
                     Position = UDim2.new(0, 6, 0, 6),
                     Size = UDim2.new(0, 12, 0, 12),
@@ -13677,7 +13691,7 @@ keybindHudRows[kb.name] = {
             end
             for _, object in tabs:GetChildren() do
                 if object.Name == "CreatorMiniTab" and object ~= data.tab then
-                    local baseMiniBg = genv.tabcolor or Color3.fromRGB(27, 28, 33)
+                    local baseMiniBg = genv.tabcolor or Color3.fromRGB(26, 21, 36)
                     TweenService:Create(object, TweenInfo.new(0.25), {BackgroundColor3 = baseMiniBg}):Play()
                     if object:FindFirstChild("Fill") then
                         TweenService:Create(object.Fill, TweenInfo.new(0.25), {BackgroundTransparency = 1}):Play()
@@ -13702,7 +13716,7 @@ keybindHudRows[kb.name] = {
                         TweenService:Create(miniStroke, TweenInfo.new(0.2), {Transparency = 0.65}):Play()
                     end
                 elseif object.Name == "Tab" and object ~= data.tab then
-                    TweenService:Create(object, TweenInfo.new(0.25), {BackgroundColor3 = genv.tabcolor or Color3.fromRGB(27, 28, 33)}):Play()
+                    TweenService:Create(object, TweenInfo.new(0.25), {BackgroundColor3 = genv.tabcolor or Color3.fromRGB(26, 21, 36)}):Play()
                     TweenService:Create(object.Fill, TweenInfo.new(0.25), {BackgroundTransparency = 1}):Play()
                     if object:FindFirstChild("ActiveBar") then
                         TweenService:Create(object.ActiveBar, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
@@ -13759,7 +13773,7 @@ keybindHudRows[kb.name] = {
         local tabBtn = new("TextButton", {
             Name = isMiniBanner and "CreatorMiniTab" or "Tab",
             LayoutOrder = isMiniBanner and -10 or (Library._tabCount + 1),
-            BackgroundColor3 = genv.tabcolor or Color3.fromRGB(27, 28, 33),
+            BackgroundColor3 = genv.tabcolor or Color3.fromRGB(26, 21, 36),
             BorderSizePixel = 0,
             Size = UDim2.new(1, -8, 0, isMiniBanner and 30 or 36),
             ZIndex = 2,
@@ -13873,7 +13887,7 @@ keybindHudRows[kb.name] = {
             Name = "ScrollBtn",
             Position = UDim2.new(0, 0, 0, 0),
             Size = UDim2.new(1, 0, 0, 14),
-            BackgroundColor3 = genv.uicontainer or Color3.fromRGB(24, 25, 30),
+            BackgroundColor3 = genv.uicontainer or Color3.fromRGB(22, 19, 29),
             BorderSizePixel = 0,
             AutoButtonColor = false,
             Text = "",
@@ -13898,7 +13912,7 @@ keybindHudRows[kb.name] = {
             AnchorPoint = Vector2.new(0, 1),
             Position = UDim2.new(0, 0, 1, 0),
             Size = UDim2.new(1, 0, 0, 14),
-            BackgroundColor3 = genv.uicontainer or Color3.fromRGB(24, 25, 30),
+            BackgroundColor3 = genv.uicontainer or Color3.fromRGB(22, 19, 29),
             BorderSizePixel = 0,
             AutoButtonColor = false,
             Text = "",
@@ -14007,11 +14021,11 @@ keybindHudRows[kb.name] = {
         end)
 
         upArrowBtn.MouseEnter:Connect(function()
-            TweenService:Create(upArrowBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(36, 38, 48)}):Play()
+            TweenService:Create(upArrowBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(37, 31, 52)}):Play()
             TweenService:Create(upArrowIcon, TweenInfo.new(0.15), {ImageColor3 = genv.accent or WHITE}):Play()
         end)
         upArrowBtn.MouseLeave:Connect(function()
-            TweenService:Create(upArrowBtn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(24, 25, 30)}):Play()
+            TweenService:Create(upArrowBtn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(22, 19, 29)}):Play()
             TweenService:Create(upArrowIcon, TweenInfo.new(0.2), {ImageColor3 = Color3.fromRGB(150, 155, 175)}):Play()
         end)
         bindTap(upArrowBtn, function()
@@ -14023,11 +14037,11 @@ keybindHudRows[kb.name] = {
         end)
 
         downArrowBtn.MouseEnter:Connect(function()
-            TweenService:Create(downArrowBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(36, 38, 48)}):Play()
+            TweenService:Create(downArrowBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(37, 31, 52)}):Play()
             TweenService:Create(downArrowIcon, TweenInfo.new(0.15), {ImageColor3 = genv.accent or WHITE}):Play()
         end)
         downArrowBtn.MouseLeave:Connect(function()
-            TweenService:Create(downArrowBtn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(24, 25, 30)}):Play()
+            TweenService:Create(downArrowBtn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(22, 19, 29)}):Play()
             TweenService:Create(downArrowIcon, TweenInfo.new(0.2), {ImageColor3 = Color3.fromRGB(150, 155, 175)}):Play()
         end)
         bindTap(downArrowBtn, function()
@@ -14287,7 +14301,7 @@ local stickyMerge = makeSticky("StickyMerge", SECTION_X, SECTION_W, 49)
                 TweenService:Create(TabText, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Position = UDim2.new(0, textSelX + 1, 0.5, 0)}):Play()
                 return
             end
-            local curTabBg = genv.tabcolor or Color3.fromRGB(27, 28, 33)
+            local curTabBg = genv.tabcolor or Color3.fromRGB(26, 21, 36)
             TweenService:Create(tabScale, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1.02}):Play()
             TweenService:Create(tabBtn, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {BackgroundColor3 = curTabBg:lerp(WHITE, 0.08)}):Play()
             TweenService:Create(Logo, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Position = UDim2.new(0, iconRestX + 2, 0.5, 0), ImageTransparency = isMiniBanner and 0 or 0.2}):Play()
@@ -14300,7 +14314,7 @@ local stickyMerge = makeSticky("StickyMerge", SECTION_X, SECTION_W, 49)
                 TweenService:Create(TabText, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {Position = UDim2.new(0, textSelX, 0.5, 0)}):Play()
                 return
             end
-            local curTabBg = genv.tabcolor or Color3.fromRGB(27, 28, 33)
+            local curTabBg = genv.tabcolor or Color3.fromRGB(26, 21, 36)
             TweenService:Create(tabBtn, TweenInfo.new(0.25, Enum.EasingStyle.Quint), {BackgroundColor3 = curTabBg}):Play()
             TweenService:Create(Logo, TweenInfo.new(0.25, Enum.EasingStyle.Quint), {Position = UDim2.new(0, iconRestX, 0.5, 0), ImageTransparency = isMiniBanner and 0 or 0.55}):Play()
             TweenService:Create(TabText, TweenInfo.new(0.25, Enum.EasingStyle.Quint), {Position = UDim2.new(0, textRestX, 0.5, 0), TextTransparency = isMiniBanner and 0.08 or (isPremTab and 0.2 or 0.55)}):Play()
@@ -14370,7 +14384,7 @@ local stickyMerge = makeSticky("StickyMerge", SECTION_X, SECTION_W, 49)
        local function row(rowName, themeKey, fallback, noPress)
     local obj = new("TextButton", {
         Name = rowName,
-        BackgroundColor3 = genv[themeKey] or fallback or Color3.fromRGB(27, 28, 33),
+        BackgroundColor3 = genv[themeKey] or fallback or Color3.fromRGB(26, 21, 36),
         BorderSizePixel = 0,
         AutoButtonColor = false,
         Text = "",
@@ -14381,26 +14395,26 @@ local stickyMerge = makeSticky("StickyMerge", SECTION_X, SECTION_W, 49)
 
     local rScale = new("UIScale", {Scale = 1}, obj)
     obj.MouseEnter:Connect(function()
-        local baseCol = genv[themeKey] or fallback or Color3.fromRGB(27, 28, 33)
+        local baseCol = genv[themeKey] or fallback or Color3.fromRGB(26, 21, 36)
         TweenService:Create(obj, TweenInfo.new(0.18, Enum.EasingStyle.Quint), {BackgroundColor3 = baseCol:lerp(WHITE, 0.06)}):Play()
         TweenService:Create(rScale, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1.014}):Play()
     end)
     obj.MouseLeave:Connect(function()
-        local baseCol = genv[themeKey] or fallback or Color3.fromRGB(27, 28, 33)
+        local baseCol = genv[themeKey] or fallback or Color3.fromRGB(26, 21, 36)
         TweenService:Create(obj, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {BackgroundColor3 = baseCol}):Play()
         TweenService:Create(rScale, TweenInfo.new(0.18, Enum.EasingStyle.Quint), {Scale = 1}):Play()
     end)
     if not noPress then
         obj.InputBegan:Connect(function(input)
             if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
-                local baseCol = genv[themeKey] or fallback or Color3.fromRGB(27, 28, 33)
+                local baseCol = genv[themeKey] or fallback or Color3.fromRGB(26, 21, 36)
                 TweenService:Create(obj, TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = baseCol:lerp(WHITE, 0.1)}):Play()
                 TweenService:Create(rScale, TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Scale = 0.98}):Play()
             end
         end)
         obj.InputEnded:Connect(function(input)
             if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
-                local baseCol = genv[themeKey] or fallback or Color3.fromRGB(27, 28, 33)
+                local baseCol = genv[themeKey] or fallback or Color3.fromRGB(26, 21, 36)
                 TweenService:Create(obj, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {BackgroundColor3 = baseCol}):Play()
                 TweenService:Create(rScale, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
             end
@@ -14610,7 +14624,7 @@ end
                     AnchorPoint = Vector2.new(0, 0.5),
                     Position = UDim2.new(0, -10, 0.5, 0),
                     Size = UDim2.new(0, 3, 0, 11),
-                    BackgroundColor3 = genv.accent or Color3.fromRGB(244, 63, 94),
+                    BackgroundColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
                     BorderSizePixel = 0,
                     ZIndex = 3,
                 }, title)
@@ -14722,7 +14736,7 @@ end
                     AnchorPoint = Vector2.new(1, 0.5),
                     Position = UDim2.new(1, pinX, 0.5, 0),
                     Size = UDim2.new(0, 20, 0, 20),
-                    BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(24, 25, 30),
+                    BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(22, 19, 29),
                     BorderSizePixel = 0,
                     AutoButtonColor = false,
                     Text = "",
@@ -14731,14 +14745,14 @@ end
                 pinBtn:SetAttribute("Pinned", false)
                 table.insert(genv.UIElements, pinBtn)
                 corner(pinBtn, 5)
-                local pinStroke = stroke(pinBtn, genv.uiline or Color3.fromRGB(45, 48, 60), 1, 0.5)
+                local pinStroke = stroke(pinBtn, genv.uiline or Color3.fromRGB(46, 38, 66), 1, 0.5)
                 local pinIconHolder, pinParts = buildPinIcon(pinBtn, 5)
                 attachTooltip(pinBtn, "Pin floating button to screen")
 
                 local function refreshPinVisual(pinned)
                     pinBtn:SetAttribute("Pinned", pinned == true)
                     TweenService:Create(pinBtn, TweenInfo.new(0.18), {
-                        BackgroundColor3 = pinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.KeybindBox or Color3.fromRGB(24, 25, 30)),
+                        BackgroundColor3 = pinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.KeybindBox or Color3.fromRGB(22, 19, 29)),
                     }):Play()
                     TweenService:Create(pinIconHolder, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
                         Rotation = pinned and 0 or 35,
@@ -14748,7 +14762,7 @@ end
                         TweenService:Create(pt, TweenInfo.new(0.18), {BackgroundColor3 = partCol}):Play()
                     end
                     if pinStroke then
-                        pinStroke.Color = pinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.uiline or Color3.fromRGB(45, 48, 60))
+                        pinStroke.Color = pinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.uiline or Color3.fromRGB(46, 38, 66))
                     end
                 end
 
@@ -14812,7 +14826,7 @@ end
                     AnchorPoint = Vector2.new(1, 0.5),
                     Position = UDim2.new(1, -48, 0.5, 0),
                     Size = UDim2.new(0, 48, 0, 20),
-                    BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(24, 25, 30),
+                    BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(22, 19, 29),
                     BorderSizePixel = 0,
                     Text = "",
                     ZIndex = 4,
@@ -14823,7 +14837,7 @@ end
                 end
                 table.insert(genv.UIElements, Box)
                 corner(Box, 4)
-                stroke(Box, Color3.fromRGB(45, 48, 60), 1, 0.5)
+                stroke(Box, Color3.fromRGB(46, 38, 66), 1, 0.5)
 
                 local KeyText = new("TextLabel", {
                     Size = UDim2.new(1, 0, 1, 0),
@@ -14988,7 +15002,7 @@ end
                 AnchorPoint = Vector2.new(1, 0.5),
                 Position = UDim2.new(1, -12, 0.5, 0),
                 Size = UDim2.new(0, 16, 0, 16),
-                BackgroundColor3 = genv.checkboxturnoff or Color3.fromRGB(22, 23, 27),
+                BackgroundColor3 = genv.checkboxturnoff or Color3.fromRGB(18, 15, 25),
                 BorderSizePixel = 0,
             }, checkbox)
             table.insert(genv.UIElements, Checkbox)
@@ -15124,7 +15138,7 @@ end
 
             local Palette = new("TextButton", {
                 Name = "ColorPalette",
-                BackgroundColor3 = genv.dropdownoptionscolor or Color3.fromRGB(22, 23, 27),
+                BackgroundColor3 = genv.dropdownoptionscolor or Color3.fromRGB(18, 15, 25),
                 BorderSizePixel = 0,
                 Size = UDim2.new(0, 200, 0, 200),
                 ZIndex = 100,
@@ -15390,14 +15404,14 @@ end
                     AnchorPoint = Vector2.new(1, 0.5),
                     Position = UDim2.new(1, -78, 0.5, 0),
                     Size = UDim2.new(0, 48, 0, 20),
-                    BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(24, 25, 30),
+                    BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(22, 19, 29),
                     BorderSizePixel = 0,
                     Text = "",
                     ZIndex = 4,
                 }, toggle)
                 table.insert(genv.UIElements, Box)
                 corner(Box, 4)
-                stroke(Box, Color3.fromRGB(45, 48, 60), 1, 0.5)
+                stroke(Box, Color3.fromRGB(46, 38, 66), 1, 0.5)
 
                 local KeyText = new("TextLabel", {
                     Size = UDim2.new(1, 0, 1, 0),
@@ -15606,7 +15620,7 @@ end
 
             local note = new("Frame", {
                 Name = "Note",
-                BackgroundColor3 = genv.tabcolor or Color3.fromRGB(27, 28, 33),
+                BackgroundColor3 = genv.tabcolor or Color3.fromRGB(26, 21, 36),
                 BorderSizePixel = 0,
                 ClipsDescendants = true,
             }, itemsSection)
@@ -15744,7 +15758,7 @@ end
                 end
                 if pressing then return end
                 pressing = true
-                local baseColor = genv.buttoncolor or genv.originalColor or Color3.fromRGB(27, 28, 33)
+                local baseColor = genv.buttoncolor or genv.originalColor or Color3.fromRGB(26, 21, 36)
                 local pressedColor = baseColor:lerp(WHITE, 0.12)
                 TweenService:Create(button, TweenInfo.new(0.08), {BackgroundColor3 = pressedColor}):Play()
                 task.delay(0.08, function()
@@ -15768,7 +15782,7 @@ end
                     AnchorPoint = Vector2.new(1, 0.5),
                     Position = UDim2.new(1, pinX, 0.5, 0),
                     Size = UDim2.new(0, 20, 0, 20),
-                    BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(24, 25, 30),
+                    BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(22, 19, 29),
                     BorderSizePixel = 0,
                     AutoButtonColor = false,
                     Text = "",
@@ -15777,14 +15791,14 @@ end
                 pinBtn:SetAttribute("Pinned", false)
                 table.insert(genv.UIElements, pinBtn)
                 corner(pinBtn, 5)
-                local pinStroke = stroke(pinBtn, genv.uiline or Color3.fromRGB(45, 48, 60), 1, 0.5)
+                local pinStroke = stroke(pinBtn, genv.uiline or Color3.fromRGB(46, 38, 66), 1, 0.5)
                 local pinIconHolder, pinParts = buildPinIcon(pinBtn, 5)
                 attachTooltip(pinBtn, "Pin floating button to screen")
 
                 local function refreshPinVisual(pinned)
                     pinBtn:SetAttribute("Pinned", pinned == true)
                     TweenService:Create(pinBtn, TweenInfo.new(0.18), {
-                        BackgroundColor3 = pinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.KeybindBox or Color3.fromRGB(24, 25, 30)),
+                        BackgroundColor3 = pinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.KeybindBox or Color3.fromRGB(22, 19, 29)),
                     }):Play()
                     TweenService:Create(pinIconHolder, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
                         Rotation = pinned and 0 or 35,
@@ -15794,7 +15808,7 @@ end
                         TweenService:Create(pt, TweenInfo.new(0.18), {BackgroundColor3 = partCol}):Play()
                     end
                     if pinStroke then
-                        pinStroke.Color = pinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.uiline or Color3.fromRGB(45, 48, 60))
+                        pinStroke.Color = pinned and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.uiline or Color3.fromRGB(46, 38, 66))
                     end
                 end
 
@@ -15872,7 +15886,7 @@ end
                     AnchorPoint = Vector2.new(1, 0.5),
                     Position = UDim2.new(1, -12, 0.5, 0),
                     Size = UDim2.new(0, 48, 0, 20),
-                    BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(24, 25, 30),
+                    BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(22, 19, 29),
                     BorderSizePixel = 0,
                     Text = "",
                     ZIndex = 4,
@@ -15883,7 +15897,7 @@ end
                 end
                 table.insert(genv.UIElements, Box)
                 corner(Box, 4)
-                stroke(Box, Color3.fromRGB(45, 48, 60), 1, 0.5)
+                stroke(Box, Color3.fromRGB(46, 38, 66), 1, 0.5)
 
                 local KeyText = new("TextLabel", {
                     Size = UDim2.new(1, 0, 1, 0),
@@ -16042,7 +16056,7 @@ end
                 AnchorPoint = Vector2.new(0.5, 0.5),
                 Position = UDim2.new(0.5, 0, 0.5, 0),
                 Size = UDim2.new(0.5, 0, 0.5, 0),
-                BackgroundColor3 = Color3.fromRGB(27, 28, 33),
+                BackgroundColor3 = Color3.fromRGB(26, 21, 36),
                 BorderSizePixel = 0,
             }, knob)
             pill(hole)
@@ -16088,7 +16102,7 @@ end
             }, slider)
             table.insert(genv.UIElements, minusBtn)
             corner(minusBtn, 4)
-            stroke(minusBtn, genv.uiline or Color3.fromRGB(45, 48, 60), 1, 0.5)
+            stroke(minusBtn, genv.uiline or Color3.fromRGB(46, 38, 66), 1, 0.5)
 
             local plusBtn = new("TextButton", {
                 Name = "SliderPlus",
@@ -16106,7 +16120,7 @@ end
             }, slider)
             table.insert(genv.UIElements, plusBtn)
             corner(plusBtn, 4)
-            stroke(plusBtn, genv.uiline or Color3.fromRGB(45, 48, 60), 1, 0.5)
+            stroke(plusBtn, genv.uiline or Color3.fromRGB(46, 38, 66), 1, 0.5)
 
             attachTooltip(slider, cfg.tooltip or cfg.desc)
             registerItem(slider, side, ELEMENT_HEIGHT, cfg.name)
@@ -16304,7 +16318,7 @@ end
             local box = new("TextBox", {
                 Name = boxName,
                 AnchorPoint = Vector2.new(1, 0.5),
-                BackgroundColor3 = genv[boxKey] or Color3.fromRGB(22, 23, 27),
+                BackgroundColor3 = genv[boxKey] or Color3.fromRGB(18, 15, 25),
                 BorderSizePixel = 0,
                 Position = UDim2.new(1, -12, 0.5, 0),
                 Size = UDim2.new(0.21, 0, 0, 24),
@@ -16322,9 +16336,9 @@ end
             }, container)
             table.insert(genv.UIElements, box)
             corner(box, 4)
-            local boxStroke = stroke(box, genv.uiline or Color3.fromRGB(45, 48, 60), 1, 0.4)
+            local boxStroke = stroke(box, genv.uiline or Color3.fromRGB(46, 38, 66), 1, 0.4)
             local function updateBoxStroke(state)
-                local targetCol = (state == "focus" or state == "hover") and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.uiline or Color3.fromRGB(45, 48, 60))
+                local targetCol = (state == "focus" or state == "hover") and (genv.accent or Color3.fromRGB(168, 85, 247)) or (genv.uiline or Color3.fromRGB(46, 38, 66))
                 local targetTrans = state == "focus" and 0 or (state == "hover" and 0.15 or 0.4)
                 TweenService:Create(boxStroke, TweenInfo.new(0.18), {Color = targetCol, Transparency = targetTrans}):Play()
             end
@@ -16433,13 +16447,13 @@ end
                 AnchorPoint = Vector2.new(1, 0.5),
                 Position = UDim2.new(1, -12, 0.5, 0),
                 Size = UDim2.new(0, 50, 0, 22),
-                BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(24, 25, 30),
+                BackgroundColor3 = genv.KeybindBox or Color3.fromRGB(22, 19, 29),
                 BorderSizePixel = 0,
                 ZIndex = 3,
             }, keybind)
             table.insert(genv.UIElements, Box)
             corner(Box, 4)
-            stroke(Box, Color3.fromRGB(45, 48, 60), 1, 0.5)
+            stroke(Box, Color3.fromRGB(46, 38, 66), 1, 0.5)
 
             local KeyText = new("TextLabel", {
                 Size = UDim2.new(1, -4, 1, -4),
@@ -16636,7 +16650,7 @@ end
 
             local Box = new("TextButton", {
                 Name = keys.box,
-                BackgroundColor3 = genv[keys.boxKey] or Color3.fromRGB(22, 23, 27),
+                BackgroundColor3 = genv[keys.boxKey] or Color3.fromRGB(18, 15, 25),
                 BorderSizePixel = 0,
                 AutoButtonColor = false,
                 Text = "",
@@ -16654,7 +16668,7 @@ end
             end
             table.insert(genv.UIElements, Box)
             corner(Box, 6)
-            local boxStroke = stroke(Box, genv.uiline or Color3.fromRGB(40, 42, 54), 1, 0.5)
+            local boxStroke = stroke(Box, genv.uiline or Color3.fromRGB(40, 34, 58), 1, 0.5)
 
             local Options
             if sideStyle then
@@ -16671,7 +16685,7 @@ end
                 Options = new("Frame", {}, Box)
             end
             Options.Name = keys.opt
-            Options.BackgroundColor3 = genv[keys.optKey] or Color3.fromRGB(22, 23, 27)
+            Options.BackgroundColor3 = genv[keys.optKey] or Color3.fromRGB(18, 15, 25)
             Options.BorderSizePixel = 0
             Options.ClipsDescendants = true
             Options.Position = UDim2.new(0, 0, 1, 5)
@@ -16680,7 +16694,7 @@ end
             Options.Visible = false
             table.insert(genv.UIElements, Options)
             corner(Options, 8)
-            local optStroke = stroke(Options, (genv.accent or Color3.fromRGB(168, 85, 247)):lerp(genv.uiline or Color3.fromRGB(48, 52, 68), 0.55), 1, 0.2)
+            local optStroke = stroke(Options, (genv.accent or Color3.fromRGB(168, 85, 247)):lerp(genv.uiline or Color3.fromRGB(50, 41, 72), 0.55), 1, 0.2)
 
             new("UIPadding", {
                 PaddingLeft = UDim.new(0, 6),
@@ -16724,7 +16738,7 @@ end
                     ClipsDescendants = true,
                 }, Options)
                 corner(searchBox, 6)
-                searchStroke = stroke(searchBox, genv.uiline or Color3.fromRGB(48, 52, 68), 1, 0.45)
+                searchStroke = stroke(searchBox, genv.uiline or Color3.fromRGB(50, 41, 72), 1, 0.45)
                 new("UIPadding", {PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8)}, searchBox)
                 table.insert(genv.UIElements, searchBox)
             end
@@ -16753,7 +16767,7 @@ end
             }, Box)
 
             Box.MouseEnter:Connect(function()
-                local baseCol = genv[keys.boxKey] or Color3.fromRGB(22, 23, 27)
+                local baseCol = genv[keys.boxKey] or Color3.fromRGB(18, 15, 25)
                 TweenService:Create(Box, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
                     BackgroundColor3 = baseCol:lerp(WHITE, 0.08)
                 }):Play()
@@ -16769,13 +16783,13 @@ end
             end)
             Box.MouseLeave:Connect(function()
                 if not open then
-                    local baseCol = genv[keys.boxKey] or Color3.fromRGB(22, 23, 27)
+                    local baseCol = genv[keys.boxKey] or Color3.fromRGB(18, 15, 25)
                     TweenService:Create(Box, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
                         BackgroundColor3 = baseCol
                     }):Play()
                     if boxStroke then
                         TweenService:Create(boxStroke, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-                            Color = genv.uiline or Color3.fromRGB(40, 42, 54),
+                            Color = genv.uiline or Color3.fromRGB(40, 34, 58),
                             Transparency = 0.5,
                         }):Play()
                     end
@@ -16787,12 +16801,12 @@ end
 
             dropdownRow.MouseEnter:Connect(function()
                 TweenService:Create(dropdownRow, TweenInfo.new(0.2), {
-                    BackgroundColor3 = (genv[keys.rowKey] or Color3.fromRGB(27, 28, 33)):lerp(WHITE, 0.03)
+                    BackgroundColor3 = (genv[keys.rowKey] or Color3.fromRGB(26, 21, 36)):lerp(WHITE, 0.03)
                 }):Play()
             end)
             dropdownRow.MouseLeave:Connect(function()
                 TweenService:Create(dropdownRow, TweenInfo.new(0.3), {
-                    BackgroundColor3 = genv[keys.rowKey] or Color3.fromRGB(27, 28, 33)
+                    BackgroundColor3 = genv[keys.rowKey] or Color3.fromRGB(26, 21, 36)
                 }):Play()
             end)
 
@@ -16895,10 +16909,10 @@ end
                     updateItemHeight(dropdownRow, ELEMENT_HEIGHT)
                 end
                 TweenService:Create(Arrow, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Rotation = 0, ImageColor3 = WHITE}):Play()
-                local baseCol = genv[keys.boxKey] or Color3.fromRGB(22, 23, 27)
+                local baseCol = genv[keys.boxKey] or Color3.fromRGB(18, 15, 25)
                 TweenService:Create(Box, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = baseCol}):Play()
                 if boxStroke then
-                    TweenService:Create(boxStroke, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Color = genv.uiline or Color3.fromRGB(40, 42, 54), Transparency = 0.5}):Play()
+                    TweenService:Create(boxStroke, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Color = genv.uiline or Color3.fromRGB(40, 34, 58), Transparency = 0.5}):Play()
                 end
                 tweenClose.Completed:Once(function()
                     if token ~= animToken then return end
@@ -16919,14 +16933,14 @@ end
             function D:update()
                 self:clear()
                 if optStroke then
-                    optStroke.Color = (genv.accent or Color3.fromRGB(168, 85, 247)):lerp(genv.uiline or Color3.fromRGB(48, 52, 68), 0.55)
+                    optStroke.Color = (genv.accent or Color3.fromRGB(168, 85, 247)):lerp(genv.uiline or Color3.fromRGB(50, 41, 72), 0.55)
                 end
                 if sideStyle then
                     Options.ScrollBarImageColor3 = genv.accent or Color3.fromRGB(168, 85, 247)
                 end
                 if searchBox and searchBox.Parent then
                     searchBox.BackgroundColor3 = genv.uicontainer or Color3.fromRGB(18, 19, 23)
-                    if searchStroke then searchStroke.Color = genv.uiline or Color3.fromRGB(48, 52, 68) end
+                    if searchStroke then searchStroke.Color = genv.uiline or Color3.fromRGB(50, 41, 72) end
                 end
                 local count = 0
                 local cAccent = genv.accent or Color3.fromRGB(168, 85, 247)
@@ -17286,20 +17300,20 @@ end
         return Library:CheckCapability(name)
     end
 
-    do
+    if false then -- ShadowX: Creator banner tab removed
         local creatorTab = Library.Tab.create_tab(Library.Tab, {
             name = "Creator",
             icon = "Star",
             isCreatorMiniTab = true,
         })
 
-        local accent = genv.accent or Color3.fromRGB(244, 63, 94)
+        local accent = genv.accent or Color3.fromRGB(139, 92, 246)
         local goldCol = Color3.fromRGB(251, 191, 36)
         local goldDeep = Color3.fromRGB(245, 158, 11)
         local mintCol = Color3.fromRGB(52, 211, 153)
-        local cardBg = Color3.fromRGB(20, 21, 28)
-        local tileBg = Color3.fromRGB(27, 28, 37)
-        local lineCol = Color3.fromRGB(48, 50, 66)
+        local cardBg = Color3.fromRGB(17, 14, 24)
+        local tileBg = Color3.fromRGB(28, 22, 39)
+        local lineCol = Color3.fromRGB(49, 40, 70)
         local subCol = Color3.fromRGB(154, 160, 180)
         local creatorThemeRefs = { accentBtns = {}, accentStrokes = {}, accentIcons = {} }
         local nGames = tostring(#SupportedGames)
@@ -17385,7 +17399,7 @@ end
         end
 
         local function solidButton(parent, label, pos, sz, anchor, color, hoverColor, textColor, onTap, useAccent)
-            local initCol = useAccent and (genv.accent or Color3.fromRGB(244, 63, 94)) or color
+            local initCol = useAccent and (genv.accent or Color3.fromRGB(139, 92, 246)) or color
             local b = new("TextButton", {
                 AnchorPoint = anchor,
                 Position = pos,
@@ -17410,12 +17424,12 @@ end
                 ZIndex = 9,
             }, b)
             b.MouseEnter:Connect(function()
-                local c = useAccent and (genv.accent or Color3.fromRGB(244, 63, 94)) or color
+                local c = useAccent and (genv.accent or Color3.fromRGB(139, 92, 246)) or color
                 local hc = useAccent and c:lerp(WHITE, 0.15) or hoverColor
                 TweenService:Create(b, TweenInfo.new(0.15), {BackgroundColor3 = hc}):Play()
             end)
             b.MouseLeave:Connect(function()
-                local c = useAccent and (genv.accent or Color3.fromRGB(244, 63, 94)) or color
+                local c = useAccent and (genv.accent or Color3.fromRGB(139, 92, 246)) or color
                 TweenService:Create(b, TweenInfo.new(0.15), {BackgroundColor3 = c}):Play()
             end)
             bindTap(b, onTap)
@@ -17907,7 +17921,7 @@ end
         end
 
         Library.CreatorThemeUpdater = function()
-            local cAccent = genv.accent or Color3.fromRGB(244, 63, 94)
+            local cAccent = genv.accent or Color3.fromRGB(139, 92, 246)
             for _, b in ipairs(creatorThemeRefs.accentBtns) do
                 if b and b.Parent then b.BackgroundColor3 = cAccent end
             end
@@ -17927,8 +17941,9 @@ end
 return Library
 end)()
 
--- ShadowX Hub | Blox Fruits Complete 12-Tab Bento Crimson UI & Automation
+-- ShadowX Hub v2.0 | Blox Fruits
 -- Author: shadowx-dev
+local HUB_VERSION = "2.0"
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -17979,7 +17994,7 @@ end
 if not savedKeyValid() then
 	local unlocked, closed = false, false
 	local attempts, lockedUntil = 0, 0
-	local accent, bgCol, lineCol = Color3.fromRGB(168, 85, 247), Color3.fromRGB(24, 25, 30), Color3.fromRGB(48, 50, 64)
+	local accent, bgCol, lineCol = Color3.fromRGB(168, 85, 247), Color3.fromRGB(22, 19, 29), Color3.fromRGB(48, 40, 68)
 
 	local keyGui = Instance.new("ScreenGui")
 	keyGui.Name = "ShadowXKey"
@@ -18105,30 +18120,58 @@ end
 -- =====================================================================
 -- SEA & EXECUTOR DETECTION
 -- =====================================================================
-local PlaceId = game.PlaceId
-local Sea1 = (PlaceId == 2753915549)
-local Sea2 = (PlaceId == 4442272183)
-local Sea3 = (PlaceId == 7449423635)
-local CurrentSeaNum, CurrentSeaName
-local forcedSea = tonumber(_genv.ShadowXSea) -- set from the Hub tab "Sea Override"
+-- Blox Fruits uses two place ids per sea. If neither matches, the islands in the
+-- workspace decide, and only then your level.
+local PLACE_SEAS = {
+	[2753915549] = 1, [85211729168715] = 1,
+	[4442272183] = 2, [79091703265657] = 2,
+	[7449423635] = 3, [100117331123089] = 3,
+}
+local SEA_ISLANDS = {
+	{ "Jungle", "Desert", "Marine Fortress", "Skylands", "Fountain City", "Pirate Village", "Frozen Village" },
+	{ "Kingdom of Rose", "Cursed Ship", "Green Zone", "Hot and Cold", "Snow Mountain", "Forgotten Island" },
+	{ "Port Town", "Hydra Island", "Castle on the Sea", "Floating Turtle", "Haunted Castle", "Tiki Outpost" },
+}
+local function seaFromIslands()
+	local origin = workspace:FindFirstChild("_WorldOrigin") or workspace:WaitForChild("_WorldOrigin", 3)
+	local locations = origin and origin:FindFirstChild("Locations")
+	if not locations then return nil end
+	local best, bestHits = nil, 0
+	for sea, islands in ipairs(SEA_ISLANDS) do
+		local hits = 0
+		for _, island in ipairs(islands) do
+			if locations:FindFirstChild(island) then hits = hits + 1 end
+		end
+		if hits > bestHits then best, bestHits = sea, hits end
+	end
+	return (bestHits >= 2) and best or nil
+end
+
+local CurrentSeaNum, CurrentSeaName, SeaSource
+local forcedSea = tonumber(_genv.ShadowXSea) -- set from the Settings panel "Sea Override"
 if forcedSea and forcedSea >= 1 and forcedSea <= 3 then
-	CurrentSeaNum, CurrentSeaName = forcedSea, "Sea " .. forcedSea .. " (manual)"
-elseif Sea3 then
-	CurrentSeaNum, CurrentSeaName = 3, "Sea 3"
-elseif Sea2 then
-	CurrentSeaNum, CurrentSeaName = 2, "Sea 2"
-elseif Sea1 then
-	CurrentSeaNum, CurrentSeaName = 1, "Sea 1"
+	CurrentSeaNum, SeaSource = forcedSea, "manual"
+elseif PLACE_SEAS[game.PlaceId] then
+	CurrentSeaNum, SeaSource = PLACE_SEAS[game.PlaceId], "place id"
 elseif IsBloxFruits then
-	-- Blox Fruits, but a place id not in the list above: guess the sea from your level
-	local data = LocalPlayer:WaitForChild("Data", 5)
-	local lvl = data and data:FindFirstChild("Level")
-	local n = lvl and lvl.Value or 1
-	CurrentSeaNum = (n >= 1500) and 3 or ((n >= 700) and 2 or 1)
-	CurrentSeaName = "Sea " .. CurrentSeaNum .. " (guessed)"
+	local fromIslands = seaFromIslands()
+	if fromIslands then
+		CurrentSeaNum, SeaSource = fromIslands, "islands"
+	else
+		local data = LocalPlayer:WaitForChild("Data", 5)
+		local lvl = data and data:FindFirstChild("Level")
+		local n = lvl and lvl.Value or 1
+		CurrentSeaNum, SeaSource = (n >= 1500) and 3 or ((n >= 700) and 2 or 1), "guessed from level"
+	end
+end
+if CurrentSeaNum then
+	CurrentSeaName = "Sea " .. CurrentSeaNum
+	if SeaSource == "manual" or SeaSource == "guessed from level" then
+		CurrentSeaName = CurrentSeaName .. " (" .. SeaSource .. ")"
+	end
 else
 	-- Not Blox Fruits at all: don't pretend to be in Sea 1
-	CurrentSeaNum, CurrentSeaName = 1, "Not Blox Fruits"
+	CurrentSeaNum, CurrentSeaName, SeaSource = 1, "Not Blox Fruits", "none"
 end
 
 local function getExecutorName(): string
@@ -18164,6 +18207,9 @@ local State = {
 	HitboxSkipFriends = true,
 	UIToggleKey = "RightShift",
 	AutoFarmNearest = false,
+	AttackDelay = 130,
+	FallbackNearby = true,
+	AutoNextIsland = true,
 	AutoWoodPlanks = false,
 	AutoTradeAzureEmber = false,
 	AutoFinishTrial = false,
@@ -18282,17 +18328,39 @@ local STAT_REMOTE_MAP = {
 	["Demon Fruit"] = "Demon Fruit",
 }
 
+-- Bosses are located live (loaded, parked in ReplicatedStorage, or their spawn marker);
+-- the CFrame is only a backup for where to wait.
+local function boss(sea, name, x, y, z)
+	return { Sea = sea, Name = name, CFrame = x and CFrame.new(x, y, z) or nil }
+end
 local BOSS_LIST = {
-	{ Sea = 1, Name = "Gorilla King", CFrame = CFrame.new(-1223.42, 6.27, -457.33) },
-	{ Sea = 1, Name = "Bobby", CFrame = CFrame.new(-1147.65, 38.28, 4169.81) },
-	{ Sea = 1, Name = "Vice Admiral", CFrame = CFrame.new(-4807.94, 20.65, 4360.19) },
-	{ Sea = 1, Name = "Warden", CFrame = CFrame.new(5278.08, 2.15, 944.50) },
-	{ Sea = 2, Name = "Diamond", CFrame = CFrame.new(-1569.59, 198.59, 13.07) },
-	{ Sea = 2, Name = "Jeremy", CFrame = CFrame.new(2316.31, 449.96, 787.36) },
-	{ Sea = 2, Name = "Fajita", CFrame = CFrame.new(-2086.04, 73.00, -4208.99) },
-	{ Sea = 3, Name = "Stone", CFrame = CFrame.new(-1049.90, 39.74, -10355.52) },
-	{ Sea = 3, Name = "Hydra Leader", CFrame = CFrame.new(5836.00, 1013.00, -83.00) },
-	{ Sea = 3, Name = "Cake Queen", CFrame = CFrame.new(-709.31, 381.60, -11411.44) },
+	boss(1, "Gorilla King", -1223.42, 6.27, -457.33),
+	boss(1, "Bobby", -1147.65, 38.28, 4169.81),
+	boss(1, "Yeti"),
+	boss(1, "Vice Admiral", -4807.94, 20.65, 4360.19),
+	boss(1, "Warden", 5278.08, 2.15, 944.50),
+	boss(1, "Chief Warden"),
+	boss(1, "Swan"),
+	boss(1, "Magma Admiral"),
+	boss(1, "Fishman Lord"),
+	boss(1, "Wysper"),
+	boss(1, "Thunder God"),
+	boss(1, "Cyborg"),
+	boss(2, "Diamond", -1569.59, 198.59, 13.07),
+	boss(2, "Jeremy", 2316.31, 449.96, 787.36),
+	boss(2, "Fajita", -2086.04, 73.00, -4208.99),
+	boss(2, "Don Swan"),
+	boss(2, "Smoke Admiral"),
+	boss(2, "Cursed Captain"),
+	boss(2, "Awakened Ice Admiral"),
+	boss(2, "Tide Keeper"),
+	boss(3, "Stone", -1049.90, 39.74, -10355.52),
+	boss(3, "Hydra Leader", 5836.00, 1013.00, -83.00),
+	boss(3, "Kilo Admiral"),
+	boss(3, "Captain Elephant"),
+	boss(3, "Beautiful Pirate", 5314.55, 22.56, -127.07),
+	boss(3, "Longma"),
+	boss(3, "Cake Queen", -709.31, 381.60, -11411.44),
 }
 
 local ISLAND_TELEPORTS = {
@@ -18316,7 +18384,8 @@ local ISLAND_TELEPORTS = {
 	{ Sea = 3, Name = "Port Town", CFrame = CFrame.new(-290.07, 42.90, 5581.58) },
 	{ Sea = 3, Name = "Hydra Island", CFrame = CFrame.new(5832.83, 51.38, -1101.51) },
 	{ Sea = 3, Name = "Great Tree", CFrame = CFrame.new(2179.98, 28.73, -6740.05) },
-	{ Sea = 3, Name = "Castle on the Sea", CFrame = CFrame.new(-12463.87, 374.91, -7551.67) },
+	{ Sea = 3, Name = "Castle on the Sea", CFrame = CFrame.new(-5097.93, 316.45, -3142.67) },
+	{ Sea = 3, Name = "Floating Turtle", CFrame = CFrame.new(-12471.17, 374.94, -7551.68) },
 	{ Sea = 3, Name = "Haunted Castle", CFrame = CFrame.new(-9480.80, 142.13, 5566.37) },
 	{ Sea = 3, Name = "Cake Land", CFrame = CFrame.new(-2021.32, 37.79, -12028.72) },
 	{ Sea = 3, Name = "Tiki Outpost", CFrame = CFrame.new(-16547.74, 55.60, -172.81) },
@@ -18333,93 +18402,198 @@ BOSS_LIST = filterBySea(BOSS_LIST)
 ISLAND_TELEPORTS = filterBySea(ISLAND_TELEPORTS)
 
 -- =====================================================================
--- FULL MULTI-SEA QUEST TABLE (SEA 1, SEA 2, SEA 3)
+-- QUEST DATA  (sea | level | mob | quest | index | quest NPC | mob area)
 -- =====================================================================
-local QuestTable = {
-	-- Sea 1
-	{ Sea = 1, MinLevel = 1, MaxLevel = 9, QuestName = "BanditQuest1", QuestIndex = 1, MobName = "Bandit", QuestCFrame = CFrame.new(1059.37, 16.51, 1549.08), MobCFrame = CFrame.new(1145.64, 16.51, 1635.22) },
-	{ Sea = 1, MinLevel = 10, MaxLevel = 14, QuestName = "JungleQuest", QuestIndex = 1, MobName = "Monkey", QuestCFrame = CFrame.new(-1598.09, 36.85, 153.46), MobCFrame = CFrame.new(-1448.14, 67.85, 11.46) },
-	{ Sea = 1, MinLevel = 15, MaxLevel = 29, QuestName = "JungleQuest", QuestIndex = 2, MobName = "Gorilla", QuestCFrame = CFrame.new(-1598.09, 36.85, 153.46), MobCFrame = CFrame.new(-1129.88, 40.46, -525.42) },
-	{ Sea = 1, MinLevel = 30, MaxLevel = 39, QuestName = "BuggyQuest1", QuestIndex = 1, MobName = "Pirate", QuestCFrame = CFrame.new(-1141.07, 4.10, 3831.54), MobCFrame = CFrame.new(-1103.51, 13.75, 3896.09) },
-	{ Sea = 1, MinLevel = 40, MaxLevel = 59, QuestName = "BuggyQuest1", QuestIndex = 2, MobName = "Brute", QuestCFrame = CFrame.new(-1141.07, 4.10, 3831.54), MobCFrame = CFrame.new(-1140.01, 14.80, 4312.76) },
-	{ Sea = 1, MinLevel = 60, MaxLevel = 74, QuestName = "DesertQuest", QuestIndex = 1, MobName = "Desert Bandit", QuestCFrame = CFrame.new(894.48, 5.46, 4392.43), MobCFrame = CFrame.new(932.78, 6.48, 4484.03) },
-	{ Sea = 1, MinLevel = 75, MaxLevel = 89, QuestName = "DesertQuest", QuestIndex = 2, MobName = "Desert Officer", QuestCFrame = CFrame.new(894.48, 5.46, 4392.43), MobCFrame = CFrame.new(1572.02, 10.72, 4373.03) },
-	{ Sea = 1, MinLevel = 90, MaxLevel = 99, QuestName = "SnowQuest", QuestIndex = 1, MobName = "Snow Bandit", QuestCFrame = CFrame.new(1389.74, 88.15, -1298.90), MobCFrame = CFrame.new(1354.34, 87.27, -1448.12) },
-	{ Sea = 1, MinLevel = 100, MaxLevel = 119, QuestName = "SnowQuest", QuestIndex = 2, MobName = "Snowman", QuestCFrame = CFrame.new(1389.74, 88.15, -1298.90), MobCFrame = CFrame.new(1201.64, 144.57, -1442.46) },
-	{ Sea = 1, MinLevel = 120, MaxLevel = 149, QuestName = "MarineQuest2", QuestIndex = 1, MobName = "Chief Petty Officer", QuestCFrame = CFrame.new(-5039.58, 27.35, 4324.68), MobCFrame = CFrame.new(-4881.23, 22.65, 4273.75) },
-	{ Sea = 1, MinLevel = 150, MaxLevel = 174, QuestName = "SkyQuest", QuestIndex = 1, MobName = "Sky Bandit", QuestCFrame = CFrame.new(-4839.53, 716.36, -2619.44), MobCFrame = CFrame.new(-4970.74, 717.66, -2622.35) },
-	{ Sea = 1, MinLevel = 175, MaxLevel = 189, QuestName = "SkyQuest", QuestIndex = 2, MobName = "Dark Master", QuestCFrame = CFrame.new(-4839.53, 716.36, -2619.44), MobCFrame = CFrame.new(-5259.84, 391.39, -2229.03) },
-	{ Sea = 1, MinLevel = 190, MaxLevel = 209, QuestName = "PrisonerQuest", QuestIndex = 1, MobName = "Prisoner", QuestCFrame = CFrame.new(4854.16, 5.65, 738.75), MobCFrame = CFrame.new(5308.93, 1.65, 475.12) },
-	{ Sea = 1, MinLevel = 210, MaxLevel = 249, QuestName = "PrisonerQuest", QuestIndex = 2, MobName = "Dangerous Prisoner", QuestCFrame = CFrame.new(4854.16, 5.65, 738.75), MobCFrame = CFrame.new(5654.56, 15.63, 866.29) },
-	{ Sea = 1, MinLevel = 250, MaxLevel = 274, QuestName = "ColosseumQuest", QuestIndex = 1, MobName = "Toga Warrior", QuestCFrame = CFrame.new(-1580.04, 6.35, -2986.47), MobCFrame = CFrame.new(-1820.21, 51.68, -2740.66) },
-	{ Sea = 1, MinLevel = 275, MaxLevel = 299, QuestName = "ColosseumQuest", QuestIndex = 2, MobName = "Gladiator", QuestCFrame = CFrame.new(-1580.04, 6.35, -2986.47), MobCFrame = CFrame.new(-1292.83, 56.37, -3339.03) },
-	{ Sea = 1, MinLevel = 300, MaxLevel = 324, QuestName = "MagmaQuest", QuestIndex = 1, MobName = "Military Soldier", QuestCFrame = CFrame.new(-5313.37, 10.95, 8515.29), MobCFrame = CFrame.new(-5411.16, 11.08, 8454.29) },
-	{ Sea = 1, MinLevel = 325, MaxLevel = 374, QuestName = "MagmaQuest", QuestIndex = 2, MobName = "Military Spy", QuestCFrame = CFrame.new(-5313.37, 10.95, 8515.29), MobCFrame = CFrame.new(-5802.86, 86.26, 8828.85) },
-	{ Sea = 1, MinLevel = 375, MaxLevel = 399, QuestName = "FishmanQuest", QuestIndex = 1, MobName = "Fishman Warrior", QuestCFrame = CFrame.new(61122.65, 18.49, 1569.39), MobCFrame = CFrame.new(60878.30, 18.48, 1543.75) },
-	{ Sea = 1, MinLevel = 400, MaxLevel = 449, QuestName = "FishmanQuest", QuestIndex = 2, MobName = "Fishman Commando", QuestCFrame = CFrame.new(61122.65, 18.49, 1569.39), MobCFrame = CFrame.new(61922.63, 18.48, 1493.93) },
-	{ Sea = 1, MinLevel = 450, MaxLevel = 474, QuestName = "SkyExp1Quest", QuestIndex = 1, MobName = "God's Guard", QuestCFrame = CFrame.new(-4721.88, 843.87, -1949.96), MobCFrame = CFrame.new(-4716.95, 845.27, -1913.28) },
-	{ Sea = 1, MinLevel = 475, MaxLevel = 524, QuestName = "SkyExp1Quest", QuestIndex = 2, MobName = "Shanda", QuestCFrame = CFrame.new(-4721.88, 843.87, -1949.96), MobCFrame = CFrame.new(-7678.48, 5566.40, -497.21) },
-	{ Sea = 1, MinLevel = 525, MaxLevel = 549, QuestName = "SkyExp2Quest", QuestIndex = 1, MobName = "Royal Squad", QuestCFrame = CFrame.new(-7906.81, 5635.98, -1411.98), MobCFrame = CFrame.new(-7624.25, 5658.13, -1467.35) },
-	{ Sea = 1, MinLevel = 550, MaxLevel = 624, QuestName = "SkyExp2Quest", QuestIndex = 2, MobName = "Royal Soldier", QuestCFrame = CFrame.new(-7906.81, 5635.98, -1411.98), MobCFrame = CFrame.new(-7836.75, 5645.66, -1790.62) },
-	{ Sea = 1, MinLevel = 625, MaxLevel = 649, QuestName = "FountainQuest", QuestIndex = 1, MobName = "Galley Pirate", QuestCFrame = CFrame.new(5258.27, 38.52, 4050.03), MobCFrame = CFrame.new(5551.02, 41.64, 4132.75) },
-	{ Sea = 1, MinLevel = 650, MaxLevel = 699, QuestName = "FountainQuest", QuestIndex = 2, MobName = "Galley Captain", QuestCFrame = CFrame.new(5258.27, 38.52, 4050.03), MobCFrame = CFrame.new(5462.28, 42.73, 4951.22) },
+local QUEST_ROWS = [[
+1|0|Bandit|BanditQuest1|1|1045.96,27,1560.82|
+1|0|Trainee|MarineQuest|1|-2709.68,24.52,2104.25|
+1|10|Monkey|JungleQuest|1|-1598.09,35.55,153.38|-1448.52,67.85,11.47
+1|15|Gorilla|JungleQuest|2|-1598.09,35.55,153.38|-1129.88,40.46,-525.42
+1|30|Pirate|BuggyQuest1|1|-1141.07,4.1,3831.55|-1103.51,13.75,3896.09
+1|40|Brute|BuggyQuest1|2|-1141.07,4.1,3831.55|-1140.08,14.81,4322.92
+1|60|Desert Bandit|DesertQuest|1|894.49,5.14,4392.43|924.8,6.45,4481.59
+1|75|Desert Officer|DesertQuest|2|894.49,5.14,4392.43|1608.28,8.61,4371.01
+1|90|Snow Bandit|SnowQuest|1|1389.74,88.15,-1298.91|1354.35,87.27,-1393.95
+1|100|Snowman|SnowQuest|2|1389.74,88.15,-1298.91|
+1|120|Chief Petty Officer|MarineQuest2|1|-5039.59,27.35,4324.68|-4881.23,22.65,4273.75
+1|150|Sky Bandit|SkyQuest|1|-4839.53,716.37,-2619.44|-4953.21,295.74,-2899.23
+1|175|Dark Master|SkyQuest|2|-4839.53,716.37,-2619.44|-5259.84,391.4,-2229.04
+1|190|Prisoner|PrisonerQuest|1|5308.93,1.66,475.12|5098.97,-0.32,474.24
+1|210|Dangerous Prisoner|PrisonerQuest|2|5308.93,1.66,475.12|5654.56,15.63,866.3
+1|250|Toga Warrior|ColosseumQuest|1|-1580.05,6.35,-2986.48|-1820.21,51.68,-2740.67
+1|275|Gladiator|ColosseumQuest|2|-1580.05,6.35,-2986.48|-1292.84,56.38,-3339.03
+1|300|Military Soldier|MagmaQuest|1|-5313.37,10.95,8515.29|-5411.16,11.08,8454.29
+1|325|Military Spy|MagmaQuest|2|-5313.37,10.95,8515.29|-5802.87,86.26,8828.86
+1|375|Fishman Warrior|FishmanQuest|1|61122.65,18.5,1569.4|60878.3,18.48,1543.76
+1|400|Fishman Commando|FishmanQuest|2|61122.65,18.5,1569.4|61922.63,18.48,1493.93
+1|450|God's Guard|SkyExp1Quest|1|-4721.89,843.87,-1949.97|-4710.04,845.28,-1927.31
+1|475|Shanda|SkyExp1Quest|2|-7859.1,5544.19,-381.48|-7678.49,5566.4,-497.22
+1|525|Royal Squad|SkyExp2Quest|1|-7906.82,5634.66,-1411.99|-7624.25,5658.13,-1467.35
+1|550|Royal Soldier|SkyExp2Quest|2|-7906.82,5634.66,-1411.99|-7836.75,5645.66,-1790.62
+1|625|Galley Pirate|FountainQuest|1|5259.82,37.35,4050.03|5551.02,78.9,3930.41
+1|650|Galley Captain|FountainQuest|2|5259.82,37.35,4050.03|5441.95,42.5,4950.09
+2|700|Raider|Area1Quest|1|-429.54,71.77,1836.18|-728.33,52.78,2345.77
+2|725|Mercenary|Area1Quest|2|-429.54,71.77,1836.18|-1004.32,80.16,1424.62
+2|775|Swan Pirate|Area2Quest|1|638.44,71.77,918.28|1068.66,137.61,1322.11
+2|800|Factory Staff|Area2Quest|2|632.7,73.11,918.67|73.08,81.86,-27.47
+2|875|Marine Lieutenant|MarineQuest3|1|-2440.8,71.71,-3216.07|-2821.37,75.9,-3070.09
+2|900|Marine Captain|MarineQuest3|2|-2440.8,71.71,-3216.07|-1861.23,80.18,-3254.7
+2|950|Zombie|ZombieQuest|1|-5497.06,47.59,-795.24|-5657.78,78.97,-928.69
+2|975|Vampire|ZombieQuest|2|-5497.06,47.59,-795.24|-6037.67,32.18,-1340.66
+2|1000|Snow Trooper|SnowMountainQuest|1|609.86,400.12,-5372.26|549.15,427.39,-5563.7
+2|1050|Winter Warrior|SnowMountainQuest|2|609.86,400.12,-5372.26|1142.75,475.64,-5199.42
+2|1100|Lab Subordinate|IceSideQuest|1|-6064.07,15.24,-4902.98|-5707.47,15.95,-4513.39
+2|1125|Horned Warrior|IceSideQuest|2|-6064.07,15.24,-4902.98|-6341.37,15.95,-5723.16
+2|1175|Magma Ninja|FireSideQuest|1|-5428.03,15.06,-5299.43|-5449.67,76.66,-5808.2
+2|1200|Lava Pirate|FireSideQuest|2|-5428.03,15.06,-5299.43|-5213.33,49.74,-4701.45
+2|1250|Ship Deckhand|ShipQuest1|1|1037.8,125.09,32911.6|1212.01,150.79,33059.25
+2|1275|Ship Engineer|ShipQuest1|2|1037.8,125.09,32911.6|919.48,43.54,32779.97
+2|1300|Ship Steward|ShipQuest2|1|968.81,125.09,33244.13|919.44,129.56,33436.04
+2|1325|Ship Officer|ShipQuest2|2|968.81,125.09,33244.13|1036.02,181.44,33315.73
+2|1350|Arctic Warrior|FrostQuest|1|5667.66,26.8,-6486.09|5966.25,62.97,-6179.38
+2|1375|Snow Lurker|FrostQuest|2|5667.66,26.8,-6486.09|5407.07,69.19,-6880.88
+2|1425|Sea Soldier|ForgottenQuest|1|-3054.44,235.54,-10142.82|-3028.22,64.67,-9775.43
+2|1450|Water Fighter|ForgottenQuest|2|-3054.44,235.54,-10142.82|-3352.9,285.02,-10534.84
+3|1500|Pirate Millionaire|PiratePortQuest|1|-712.83,98.58,5711.95|
+3|1525|Pistol Billionaire|PiratePortQuest|2|-723.43,147.43,5931.99|
+3|1575|Dragon Crew Warrior|AmazonQuest|1|6779.03,111.17,-801.21|
+3|1600|Dragon Crew Archer|AmazonQuest|2|6955.9,546.67,309.04|
+3|1625|Hydra Enforcer|VenomCrewQuest|1|4620.62,1002.3,399.09|
+3|1650|Venomous Assailant|VenomCrewQuest|2|4697.59,1100.65,946.4|
+3|1700|Marine Commodore|MarineTreeIsland|1|2180.54,27.82,-6741.55|2286.01,73.13,-7159.81
+3|1725|Marine Rear Admiral|MarineTreeIsland|2|2179.99,28.73,-6740.06|3656.77,160.52,-7001.6
+3|1775|Fishman Raider|DeepForestIsland3|1|-10581.66,330.87,-8761.19|-10407.53,331.76,-8368.52
+3|1800|Fishman Captain|DeepForestIsland3|2|-10581.66,330.87,-8761.19|-10994.7,352.38,-9002.11
+3|1825|Forest Pirate|DeepForestIsland|1|-13234.04,331.49,-7625.4|-13274.48,332.38,-7769.58
+3|1850|Mythological Pirate|DeepForestIsland|2|-13234.04,331.49,-7625.4|-13680.61,501.08,-6991.19
+3|1900|Jungle Pirate|DeepForestIsland2|1|-12680.38,389.97,-9902.02|-12256.16,331.74,-10485.84
+3|1925|Musketeer Pirate|DeepForestIsland2|2|-12680.38,389.97,-9902.02|-13457.9,391.55,-9859.18
+3|1975|Reborn Skeleton|HauntedQuest1|1|-9479.22,141.22,5566.09|-8763.72,165.72,6159.86
+3|2000|Living Zombie|HauntedQuest1|2|-9479.22,141.22,5566.09|-10144.13,138.63,5838.09
+3|2025|Demonic Soul|HauntedQuest2|1|-9516.99,172.02,6078.47|-9505.87,172.1,6158.99
+3|2050|Posessed Mummy|HauntedQuest2|2|-9516.99,172.02,6078.47|-9582.02,6.25,6205.48
+3|2075|Peanut Scout|NutsIslandQuest|1|-2104.39,38.1,-10194.22|-2143.24,47.72,-10029
+3|2100|Peanut President|NutsIslandQuest|2|-2104.39,38.1,-10194.22|-1859.35,38.1,-10422.43
+3|2125|Ice Cream Chef|IceCreamIslandQuest|1|-820.65,65.82,-10965.8|-872.25,65.82,-10919.96
+3|2150|Ice Cream Commander|IceCreamIslandQuest|2|-820.65,65.82,-10965.8|-558.06,112.05,-11290.77
+3|2200|Cookie Crafter|CakeQuest1|1|-2021.32,37.8,-12028.73|-2374.14,37.8,-12125.31
+3|2225|Cake Guard|CakeQuest1|2|-2021.32,37.8,-12028.73|-1598.31,43.77,-12244.58
+3|2250|Baking Staff|CakeQuest2|1|-1927.92,37.8,-12842.54|-1887.81,77.62,-12998.35
+3|2275|Head Baker|CakeQuest2|2|-1927.92,37.8,-12842.54|-2216.19,82.88,-12869.29
+3|2300|Cocoa Warrior|ChocQuest1|1|233.23,29.88,-12201.23|-21.55,80.57,-12352.39
+3|2325|Chocolate Bar Battler|ChocQuest1|2|233.23,29.88,-12201.23|582.59,77.19,-12463.16
+3|2350|Sweet Thief|ChocQuest2|1|150.51,30.69,-12774.5|165.19,76.06,-12600.84
+3|2375|Candy Rebel|ChocQuest2|2|150.51,30.69,-12774.5|134.87,77.25,-12876.55
+3|2400|Candy Pirate|CandyQuest1|1|-1150.04,20.38,-14446.33|-1310.5,26.02,-14562.4
+3|2450|Isle Outlaw|TikiQuest1|1|-16548.82,55.61,-172.81|-16479.9,226.61,-300.31
+3|2475|Island Boy|TikiQuest1|2|-16548.82,55.61,-172.81|-16849.4,192.87,-150.79
+3|2500|Sun-kissed Warrior|TikiQuest2|1|-16538,55,1049|-16347,64,984
+3|2525|Isle Champion|TikiQuest2|2|-16541.02,57.31,1051.46|-16602.1,130.39,1087.25
+3|2551|Serpent Hunter|TikiQuest3|1|-16679.48,176.75,1474.4|
+3|2575|Skull Slayer|TikiQuest3|2|-16759.59,71.28,1595.34|
+3|2600|Reef Bandit|SubmergedQuest1|1|10882.26,-2086.32,10034.23|10736.62,-2087.84,9338.49
+3|2625|Coral Pirate|SubmergedQuest1|2|10882.26,-2086.32,10034.23|10965.1,-2158.88,9177.26
+3|2650|Sea Chanter|SubmergedQuest2|1|10882.26,-2086.32,10034.23|10621.03,-2087.84,10102.03
+3|2675|Ocean Prophet|SubmergedQuest2|2|10882.26,-2086.32,10034.23|11056.14,-2001.67,10117.45
+3|2700|High Disciple|SubmergedQuest3|1|9636.52,-1992.2,9609.53|9828.09,-1940.91,9693.06
+3|2725|Grand Devotee|SubmergedQuest3|2|9636.52,-1992.2,9609.53|9557.58,-1928.04,9859.18
+]]
 
-	-- Sea 2
-	{ Sea = 2, MinLevel = 700, MaxLevel = 724, QuestName = "Area1Quest", QuestIndex = 1, MobName = "Raider", QuestCFrame = CFrame.new(-429.54, 73.00, 1836.98), MobCFrame = CFrame.new(-728.32, 52.77, 2345.77) },
-	{ Sea = 2, MinLevel = 725, MaxLevel = 774, QuestName = "Area1Quest", QuestIndex = 2, MobName = "Mercenary", QuestCFrame = CFrame.new(-429.54, 73.00, 1836.98), MobCFrame = CFrame.new(-1004.80, 80.15, 1424.61) },
-	{ Sea = 2, MinLevel = 775, MaxLevel = 799, QuestName = "Area2Quest", QuestIndex = 1, MobName = "Swan Pirate", QuestCFrame = CFrame.new(638.43, 73.47, 918.28), MobCFrame = CFrame.new(1065.00, 137.65, 1324.37) },
-	{ Sea = 2, MinLevel = 800, MaxLevel = 874, QuestName = "Area2Quest", QuestIndex = 2, MobName = "Factory Staff", QuestCFrame = CFrame.new(638.43, 73.47, 918.28), MobCFrame = CFrame.new(1330.67, 196.48, 356.09) },
-	{ Sea = 2, MinLevel = 875, MaxLevel = 899, QuestName = "MarineQuest3", QuestIndex = 1, MobName = "Marine Lieutenant", QuestCFrame = CFrame.new(-2440.79, 73.04, -3217.70), MobCFrame = CFrame.new(-2821.37, 73.00, -3058.67) },
-	{ Sea = 2, MinLevel = 900, MaxLevel = 949, QuestName = "MarineQuest3", QuestIndex = 2, MobName = "Marine Captain", QuestCFrame = CFrame.new(-2440.79, 73.04, -3217.70), MobCFrame = CFrame.new(-1869.02, 73.00, -3331.67) },
-	{ Sea = 2, MinLevel = 950, MaxLevel = 974, QuestName = "ZombieQuest", QuestIndex = 1, MobName = "Zombie", QuestCFrame = CFrame.new(-5497.06, 47.59, -795.23), MobCFrame = CFrame.new(-5657.77, 78.96, -928.66) },
-	{ Sea = 2, MinLevel = 975, MaxLevel = 999, QuestName = "ZombieQuest", QuestIndex = 2, MobName = "Vampire", QuestCFrame = CFrame.new(-5497.06, 47.59, -795.23), MobCFrame = CFrame.new(-6037.66, 32.18, -1340.65) },
-	{ Sea = 2, MinLevel = 1000, MaxLevel = 1049, QuestName = "SnowMountainQuest", QuestIndex = 1, MobName = "Snow Trooper", QuestCFrame = CFrame.new(609.85, 400.14, -5372.25), MobCFrame = CFrame.new(549.14, 427.38, -5563.69) },
-	{ Sea = 2, MinLevel = 1050, MaxLevel = 1099, QuestName = "SnowMountainQuest", QuestIndex = 2, MobName = "Winter Warrior", QuestCFrame = CFrame.new(609.85, 400.14, -5372.25), MobCFrame = CFrame.new(1142.74, 475.63, -5199.41) },
-	{ Sea = 2, MinLevel = 1100, MaxLevel = 1124, QuestName = "IceSideQuest", QuestIndex = 1, MobName = "Lab Subordinate", QuestCFrame = CFrame.new(-6061.76, 15.92, -4902.03), MobCFrame = CFrame.new(-5782.05, 42.39, -4484.38) },
-	{ Sea = 2, MinLevel = 1125, MaxLevel = 1174, QuestName = "IceSideQuest", QuestIndex = 2, MobName = "Horned Warrior", QuestCFrame = CFrame.new(-6061.76, 15.92, -4902.03), MobCFrame = CFrame.new(-6392.94, 15.92, -5711.95) },
-	{ Sea = 2, MinLevel = 1175, MaxLevel = 1199, QuestName = "FireSideQuest", QuestIndex = 1, MobName = "Magma Ninja", QuestCFrame = CFrame.new(-5428.03, 15.06, -5297.83), MobCFrame = CFrame.new(-5442.75, 86.10, -5959.65) },
-	{ Sea = 2, MinLevel = 1200, MaxLevel = 1249, QuestName = "FireSideQuest", QuestIndex = 2, MobName = "Lava Pirate", QuestCFrame = CFrame.new(-5428.03, 15.06, -5297.83), MobCFrame = CFrame.new(-5210.65, 33.08, -6547.97) },
-	{ Sea = 2, MinLevel = 1250, MaxLevel = 1274, QuestName = "ShipQuest1", QuestIndex = 1, MobName = "Ship Deckhand", QuestCFrame = CFrame.new(1037.80, 125.09, 32911.60), MobCFrame = CFrame.new(1212.01, 150.79, 33059.53) },
-	{ Sea = 2, MinLevel = 1275, MaxLevel = 1299, QuestName = "ShipQuest1", QuestIndex = 2, MobName = "Ship Engineer", QuestCFrame = CFrame.new(1037.80, 125.09, 32911.60), MobCFrame = CFrame.new(919.47, 181.09, 32787.20) },
-	{ Sea = 2, MinLevel = 1300, MaxLevel = 1349, QuestName = "ShipQuest2", QuestIndex = 1, MobName = "Ship Steward", QuestCFrame = CFrame.new(971.42, 125.09, 33245.54), MobCFrame = CFrame.new(915.43, 141.09, 33390.20) },
-	{ Sea = 2, MinLevel = 1350, MaxLevel = 1424, QuestName = "ShipQuest2", QuestIndex = 2, MobName = "Ship Officer", QuestCFrame = CFrame.new(971.42, 125.09, 33245.54), MobCFrame = CFrame.new(1036.01, 181.09, 33315.72) },
-	{ Sea = 2, MinLevel = 1425, MaxLevel = 1449, QuestName = "FrostQuest", QuestIndex = 1, MobName = "Arctic Warrior", QuestCFrame = CFrame.new(5667.65, 28.21, -6486.08), MobCFrame = CFrame.new(5961.46, 28.21, -6179.38) },
-	{ Sea = 2, MinLevel = 1450, MaxLevel = 1499, QuestName = "FrostQuest", QuestIndex = 2, MobName = "Snow Lurker", QuestCFrame = CFrame.new(5667.65, 28.21, -6486.08), MobCFrame = CFrame.new(5407.07, 82.41, -6863.66) },
+-- strips "[Lv. 25]" / "[Boss]" tags so game names compare cleanly
+local function cleanName(name)
+	local n = tostring(name or ""):gsub("%s*%b[]", ""):gsub("^%s+", ""):gsub("%s+$", "")
+	return n
+end
+local function norm(name)
+	return string.lower(cleanName(name))
+end
 
-	-- Sea 3
-	{ Sea = 3, MinLevel = 1500, MaxLevel = 1524, QuestName = "PiratePortQuest", QuestIndex = 1, MobName = "Pirate Millionaire", QuestCFrame = CFrame.new(-290.07, 42.90, 5581.58), MobCFrame = CFrame.new(-245.99, 47.39, 5584.10) },
-	{ Sea = 3, MinLevel = 1525, MaxLevel = 1574, QuestName = "PiratePortQuest", QuestIndex = 2, MobName = "Pistol Billionaire", QuestCFrame = CFrame.new(-290.07, 42.90, 5581.58), MobCFrame = CFrame.new(-187.33, 86.23, 6013.51) },
-	{ Sea = 3, MinLevel = 1575, MaxLevel = 1599, QuestName = "AmazonQuest", QuestIndex = 1, MobName = "Dragon Crew Warrior", QuestCFrame = CFrame.new(5832.83, 51.38, -1101.51), MobCFrame = CFrame.new(5994.17, 57.42, -1243.47) },
-	{ Sea = 3, MinLevel = 1600, MaxLevel = 1624, QuestName = "AmazonQuest", QuestIndex = 2, MobName = "Dragon Crew Archer", QuestCFrame = CFrame.new(5832.83, 51.38, -1101.51), MobCFrame = CFrame.new(6564.17, 362.58, -135.29) },
-	{ Sea = 3, MinLevel = 1625, MaxLevel = 1649, QuestName = "MarineTreeQuest", QuestIndex = 1, MobName = "Female Islander", QuestCFrame = CFrame.new(2179.98, 28.73, -6740.05), MobCFrame = CFrame.new(2179.98, 28.73, -6740.05) },
-	{ Sea = 3, MinLevel = 1650, MaxLevel = 1699, QuestName = "MarineTreeQuest", QuestIndex = 2, MobName = "Giant Islander", QuestCFrame = CFrame.new(2179.98, 28.73, -6740.05), MobCFrame = CFrame.new(4720.88, 636.02, -7316.03) },
-	{ Sea = 3, MinLevel = 1700, MaxLevel = 1724, QuestName = "DeepForestIsland", QuestIndex = 1, MobName = "Marine Commodore", QuestCFrame = CFrame.new(-13234.69, 331.74, -7625.40), MobCFrame = CFrame.new(-13577.95, 564.93, -6990.42) },
-	{ Sea = 3, MinLevel = 1725, MaxLevel = 1774, QuestName = "DeepForestIsland", QuestIndex = 2, MobName = "Marine Rear Admiral", QuestCFrame = CFrame.new(-13234.69, 331.74, -7625.40), MobCFrame = CFrame.new(-13956.97, 374.45, -6166.96) },
-	{ Sea = 3, MinLevel = 1775, MaxLevel = 1799, QuestName = "DeepForestIsland2", QuestIndex = 1, MobName = "Fishman Raider", QuestCFrame = CFrame.new(-12682.29, 390.88, -9902.21), MobCFrame = CFrame.new(-12753.91, 378.60, -9666.78) },
-	{ Sea = 3, MinLevel = 1800, MaxLevel = 1824, QuestName = "DeepForestIsland2", QuestIndex = 2, MobName = "Fishman Captain", QuestCFrame = CFrame.new(-12682.29, 390.88, -9902.21), MobCFrame = CFrame.new(-13105.23, 331.74, -10665.24) },
-	{ Sea = 3, MinLevel = 1825, MaxLevel = 1849, QuestName = "HauntedQuest1", QuestIndex = 1, MobName = "Reborn Skeleton", QuestCFrame = CFrame.new(-9480.80, 142.13, 5566.37), MobCFrame = CFrame.new(-8761.77, 142.13, 5979.15) },
-	{ Sea = 3, MinLevel = 1850, MaxLevel = 1899, QuestName = "HauntedQuest1", QuestIndex = 2, MobName = "Living Zombie", QuestCFrame = CFrame.new(-9480.80, 142.13, 5566.37), MobCFrame = CFrame.new(-10103.75, 142.13, 5939.32) },
-	{ Sea = 3, MinLevel = 1900, MaxLevel = 1924, QuestName = "HauntedQuest2", QuestIndex = 1, MobName = "Demonic Soul", QuestCFrame = CFrame.new(-9516.99, 172.13, 6078.46), MobCFrame = CFrame.new(-9505.87, 172.10, 6158.99) },
-	{ Sea = 3, MinLevel = 1925, MaxLevel = 1974, QuestName = "HauntedQuest2", QuestIndex = 2, MobName = "Posessed Mummy", QuestCFrame = CFrame.new(-9516.99, 172.13, 6078.46), MobCFrame = CFrame.new(-9582.02, 6.25, 6205.47) },
-	{ Sea = 3, MinLevel = 1975, MaxLevel = 1999, QuestName = "NutsIslandQuest", QuestIndex = 1, MobName = "Peanut Scout", QuestCFrame = CFrame.new(-2104.39, 38.10, -10194.21), MobCFrame = CFrame.new(-2143.24, 47.72, -10029.99) },
-	{ Sea = 3, MinLevel = 2000, MaxLevel = 2024, QuestName = "NutsIslandQuest", QuestIndex = 2, MobName = "Peanut President", QuestCFrame = CFrame.new(-2104.39, 38.10, -10194.21), MobCFrame = CFrame.new(-1859.35, 38.10, -10422.42) },
-	{ Sea = 3, MinLevel = 2025, MaxLevel = 2049, QuestName = "IceCreamIslandQuest", QuestIndex = 1, MobName = "Ice Cream Chef", QuestCFrame = CFrame.new(-820.64, 65.81, -10965.79), MobCFrame = CFrame.new(-872.24, 65.81, -10919.95) },
-	{ Sea = 3, MinLevel = 2050, MaxLevel = 2074, QuestName = "IceCreamIslandQuest", QuestIndex = 2, MobName = "Ice Cream Commander", QuestCFrame = CFrame.new(-820.64, 65.81, -10965.79), MobCFrame = CFrame.new(-610.62, 112.78, -11279.38) },
-	{ Sea = 3, MinLevel = 2075, MaxLevel = 2124, QuestName = "CakeQuest1", QuestIndex = 1, MobName = "Cookie Crafter", QuestCFrame = CFrame.new(-2021.32, 37.79, -12028.72), MobCFrame = CFrame.new(-2374.13, 37.79, -12125.30) },
-	{ Sea = 3, MinLevel = 2125, MaxLevel = 2149, QuestName = "CakeQuest1", QuestIndex = 2, MobName = "Cake Guard", QuestCFrame = CFrame.new(-2021.32, 37.79, -12028.72), MobCFrame = CFrame.new(-1598.30, 43.77, -12244.58) },
-	{ Sea = 3, MinLevel = 2150, MaxLevel = 2199, QuestName = "CakeQuest2", QuestIndex = 1, MobName = "Baking Staff", QuestCFrame = CFrame.new(-1928.31, 37.79, -12840.62), MobCFrame = CFrame.new(-1928.31, 37.79, -12840.62) },
-	{ Sea = 3, MinLevel = 2200, MaxLevel = 2249, QuestName = "CakeQuest2", QuestIndex = 2, MobName = "Head Baker", QuestCFrame = CFrame.new(-1928.31, 37.79, -12840.62), MobCFrame = CFrame.new(-2216.18, 82.88, -12869.29) },
-	{ Sea = 3, MinLevel = 2250, MaxLevel = 2274, QuestName = "ChocQuest1", QuestIndex = 1, MobName = "Cocoa Warrior", QuestCFrame = CFrame.new(233.22, 29.87, -12201.23), MobCFrame = CFrame.new(233.22, 29.87, -12201.23) },
-	{ Sea = 3, MinLevel = 2275, MaxLevel = 2299, QuestName = "ChocQuest1", QuestIndex = 2, MobName = "Chocolate Bar Battler", QuestCFrame = CFrame.new(233.22, 29.87, -12201.23), MobCFrame = CFrame.new(149.25, 29.87, -12583.12) },
-	{ Sea = 3, MinLevel = 2300, MaxLevel = 2349, QuestName = "ChocQuest2", QuestIndex = 1, MobName = "Sweet Thief", QuestCFrame = CFrame.new(150.51, 30.69, -12774.50), MobCFrame = CFrame.new(141.94, 77.28, -12970.59) },
-	{ Sea = 3, MinLevel = 2350, MaxLevel = 2399, QuestName = "ChocQuest2", QuestIndex = 2, MobName = "Candy Rebel", QuestCFrame = CFrame.new(150.51, 30.69, -12774.50), MobCFrame = CFrame.new(134.86, 77.28, -13441.95) },
-	{ Sea = 3, MinLevel = 2400, MaxLevel = 2449, QuestName = "CandyQuest1", QuestIndex = 1, MobName = "Candy Pirate", QuestCFrame = CFrame.new(-1150.04, 13.45, -14446.33), MobCFrame = CFrame.new(-1310.50, 73.13, -14486.72) },
-	{ Sea = 3, MinLevel = 2450, MaxLevel = 2499, QuestName = "CandyQuest1", QuestIndex = 2, MobName = "Snow Demon", QuestCFrame = CFrame.new(-1150.04, 13.45, -14446.33), MobCFrame = CFrame.new(-836.93, 214.16, -14395.42) },
-	{ Sea = 3, MinLevel = 2500, MaxLevel = 2524, QuestName = "TikiQuest1", QuestIndex = 1, MobName = "Isle Outlaw", QuestCFrame = CFrame.new(-16547.74, 55.60, -172.81), MobCFrame = CFrame.new(-16442.81, 116.13, -264.46) },
-	{ Sea = 3, MinLevel = 2525, MaxLevel = 2549, QuestName = "TikiQuest1", QuestIndex = 2, MobName = "Island Boy", QuestCFrame = CFrame.new(-16547.74, 55.60, -172.81), MobCFrame = CFrame.new(-16901.26, 84.06, -192.88) },
-	{ Sea = 3, MinLevel = 2550, MaxLevel = 2599, QuestName = "TikiQuest2", QuestIndex = 1, MobName = "Sun-kissed Warrior", QuestCFrame = CFrame.new(-16540.06, 55.68, 1051.46), MobCFrame = CFrame.new(-16345.00, 75.00, 1080.00) },
-	{ Sea = 3, MinLevel = 2600, MaxLevel = 9999, QuestName = "TikiQuest2", QuestIndex = 2, MobName = "Isle Champion", QuestCFrame = CFrame.new(-16540.06, 55.68, 1051.46), MobCFrame = CFrame.new(-16640.00, 75.00, 1120.00) },
-}
+local function parseCF(text)
+	local x, y, z = text:match("^([%-%d%.]+),([%-%d%.]+),([%-%d%.]+)$")
+	return x and CFrame.new(tonumber(x), tonumber(y), tonumber(z)) or nil
+end
+
+local QuestTable = {}
+for line in QUEST_ROWS:gmatch("[^\n]+") do
+	local sea, level, mob, quest, index, questPos, mobPos =
+		line:match("^(%d)|(%d+)|([^|]+)|([^|]+)|(%d)|([^|]*)|([^|]*)$")
+	if sea then
+		QuestTable[#QuestTable + 1] = {
+			Sea = tonumber(sea), MinLevel = tonumber(level), MobName = mob, QuestName = quest,
+			QuestIndex = tonumber(index), QuestCFrame = parseCF(questPos), MobCFrame = parseCF(mobPos),
+		}
+	end
+end
+
+-- Ask the game itself for the current mob names, levels and any newer quests.
+local QuestSource = "built-in table"
+local function mobOfTask(info)
+	if type(info) ~= "table" or type(info.Task) ~= "table" then return nil end
+	for mob, count in pairs(info.Task) do
+		if type(mob) == "string" and (tonumber(count) or 0) > 1 then return cleanName(mob) end
+	end
+	return nil
+end
+local function syncWithGameQuests()
+	local module = ReplicatedStorage:FindFirstChild("Quests")
+	if not module then return end
+	local ok, quests = pcall(require, module)
+	if not ok or type(quests) ~= "table" then return end
+	local matched, known, top = 0, {}, 0
+	for _, entry in ipairs(QuestTable) do
+		local info = quests[entry.QuestName] and quests[entry.QuestName][entry.QuestIndex]
+		local mob = mobOfTask(info)
+		if mob then
+			entry.MobName = mob
+			entry.MinLevel = tonumber(info.LevelReq) or entry.MinLevel
+			matched = matched + 1
+		end
+		known[entry.QuestName .. ":" .. entry.QuestIndex] = true
+		if entry.Sea == CurrentSeaNum and entry.MinLevel > top then top = entry.MinLevel end
+	end
+	-- quests newer than this script (only added when the game also tells us where the NPC is)
+	local guide = ReplicatedStorage:FindFirstChild("GuideModule")
+	local gok, data = false, nil
+	if guide then gok, data = pcall(require, guide) end
+	local npcs = gok and type(data) == "table" and data.Data and data.Data.NPCList
+	local added = 0
+	if npcs and top > 0 then
+		for questName, list in pairs(quests) do
+			if type(list) == "table" then
+				for index, info in pairs(list) do
+					local mob = mobOfTask(info)
+					local need = mob and tonumber(info.LevelReq)
+					if need and need > top and not known[questName .. ":" .. tostring(index)] then
+						for key, npc in pairs(npcs) do
+							local hit = false
+							for _, lv in pairs(type(npc) == "table" and npc.Levels or {}) do
+								if lv == need then hit = true end
+							end
+							if hit then
+								local pos = npc.Position
+								if not pos then
+									pcall(function() pos = key:GetPivot().Position end)
+								end
+								if pos then
+									QuestTable[#QuestTable + 1] = {
+										Sea = CurrentSeaNum, MinLevel = need, MobName = mob, QuestName = questName,
+										QuestIndex = index, QuestCFrame = CFrame.new(pos),
+									}
+									added = added + 1
+								end
+								break
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	if matched > 0 then
+		QuestSource = string.format("game data (%d matched, %d new)", matched, added)
+	end
+end
+pcall(syncWithGameQuests)
 
 -- =====================================================================
 -- SHARED HELPERS & MOVEMENT
@@ -18465,19 +18639,26 @@ local function getActiveQuestTitle(): string
 	return (label and label.Text) or ""
 end
 
-local function getQuestForLevel(level: number)
-	local best = nil
+-- highest quest of this sea that your level allows
+local function getQuestForLevel(level)
+	local char = LocalPlayer.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	local underwater = root and root.Position.Y < -1000
+	local marine = LocalPlayer.Team and LocalPlayer.Team.Name == "Marines"
+	local best, needsSubmarine = nil, false
 	for _, entry in ipairs(QuestTable) do
-		if entry.Sea == CurrentSeaNum and level >= entry.MinLevel then
-			if not entry.MaxLevel or level <= entry.MaxLevel then
-				return entry
-			end
-			if not best or entry.MinLevel >= best.MinLevel then
+		local wrongTeam = entry.MinLevel < 10 and CurrentSeaNum == 1
+			and ((entry.QuestName == "MarineQuest") ~= (marine == true))
+		if entry.Sea == CurrentSeaNum and level >= entry.MinLevel and not wrongTeam then
+			-- the Submerged Island is only reachable through its Submarine Worker
+			if entry.QuestCFrame.Position.Y < -1000 and not underwater then
+				needsSubmarine = true
+			elseif not best or entry.MinLevel >= best.MinLevel then
 				best = entry
 			end
 		end
 	end
-	return best
+	return best, needsSubmarine
 end
 
 local fruitAvailable = false -- set by the items loop when a dropped fruit exists
@@ -18547,6 +18728,135 @@ local function stopMovement()
 		activeTween:Cancel()
 		activeTween = nil
 	end
+end
+
+-- Long trips go through the game's own entrances when one lands much closer.
+local ENTRANCES = {
+	[1] = {
+		Vector3.new(61163.85, 11.68, 1819.78), Vector3.new(-4607.82, 872.54, -1667.56),
+		Vector3.new(-7894.62, 5547.14, -380.29),
+	},
+	[2] = { Vector3.new(923.21, 126.98, 32852.83) },
+	[3] = {
+		Vector3.new(5643.45, 1013.09, -340.51), Vector3.new(-12471.17, 374.94, -7551.68),
+		Vector3.new(-5097.93, 316.45, -3142.67),
+	},
+}
+local lastEntrance = 0
+local function travelTo(goal)
+	local char = LocalPlayer.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if not root then return end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if hum and hum.Sit then hum.Sit = false end
+
+	local direct = (root.Position - goal.Position).Magnitude
+	if direct > 2500 and (os.clock() - lastEntrance) >= 8 then
+		local best, bestDist = nil, math.huge
+		for _, point in ipairs(ENTRANCES[CurrentSeaNum] or {}) do
+			local d = (point - goal.Position).Magnitude
+			if d < bestDist then best, bestDist = point, d end
+		end
+		if best and bestDist + 1500 < direct then
+			lastEntrance = os.clock()
+			stopMovement()
+			pcall(function() CommF:InvokeServer("requestEntrance", best) end)
+			task.wait(0.5)
+			return
+		end
+	end
+	moveToCFrame(goal)
+end
+
+local function wantedSet(names)
+	local set = {}
+	for _, n in ipairs(names) do set[norm(n)] = true end
+	return set
+end
+
+-- nearest living enemy; names = nil means any
+local function findEnemy(names, center, radius)
+	local char = LocalPlayer.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	local enemies = workspace:FindFirstChild("Enemies")
+	if not (root and enemies) then return nil end
+	local set = names and wantedSet(names)
+	local best, bestDist = nil, math.huge
+	for _, mob in ipairs(enemies:GetChildren()) do
+		if not set or set[norm(mob.Name)] then
+			local hum = mob:FindFirstChildOfClass("Humanoid")
+			local hrp = mob:FindFirstChild("HumanoidRootPart")
+			if hum and hrp and hum.Health > 0 and (not radius or (hrp.Position - center).Magnitude <= radius) then
+				local d = (hrp.Position - root.Position).Magnitude
+				if d < bestDist then best, bestDist = mob, d end
+			end
+		end
+	end
+	return best
+end
+
+-- Where can these mobs be? Spawn markers, unloaded copies, then the stored spot.
+local spotCache = {}
+local function mobSpots(key, names, backup)
+	local cached = spotCache[key]
+	if cached and (os.clock() - cached.at) < 10 then return cached.list end
+	local set, list = wantedSet(names), {}
+	local function add(pos)
+		if not pos then return end
+		for _, other in ipairs(list) do
+			if (other - pos).Magnitude < 80 then return end
+		end
+		list[#list + 1] = pos
+	end
+	local function addFrom(container)
+		if not container then return end
+		for _, obj in ipairs(container:GetChildren()) do
+			if set[norm(obj.Name)] then
+				pcall(function()
+					if obj:IsA("BasePart") then
+						add(obj.Position)
+					else
+						local hrp = obj:FindFirstChild("HumanoidRootPart")
+						add(hrp and hrp.Position or obj:GetPivot().Position)
+					end
+				end)
+			end
+		end
+	end
+	local origin = workspace:FindFirstChild("_WorldOrigin")
+	addFrom(origin and origin:FindFirstChild("EnemySpawns"))
+	addFrom(ReplicatedStorage)
+	if #list == 0 and backup then add(backup.Position) end
+	spotCache[key] = { at = os.clock(), list = list }
+	return list
+end
+
+-- Visit each known spot in turn until something shows up.
+local patrol = { key = nil, index = 1, arrived = nil, emptySince = nil }
+local function patrolSpots(key, names, backup)
+	if patrol.key ~= key then
+		patrol.key, patrol.index, patrol.arrived, patrol.emptySince = key, 1, nil, os.clock()
+	end
+	patrol.emptySince = patrol.emptySince or os.clock()
+	local spots = mobSpots(key, names, backup)
+	if #spots == 0 then return nil, 0 end
+	if patrol.index > #spots then patrol.index = 1 end
+	local goal = spots[patrol.index] + Vector3.new(0, State.HoverOffset, 0)
+	travelTo(CFrame.new(goal))
+	local char = LocalPlayer.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if root and (root.Position - goal).Magnitude < 30 then
+		patrol.arrived = patrol.arrived or os.clock()
+		if (os.clock() - patrol.arrived) > 2.5 then
+			patrol.index, patrol.arrived = patrol.index % #spots + 1, nil
+		end
+	else
+		patrol.arrived = nil
+	end
+	return patrol.index, #spots
+end
+local function patrolDone()
+	patrol.emptySince, patrol.arrived = nil, nil
 end
 
 -- Stabilizer for active automation modes
@@ -18631,12 +18941,13 @@ local function equipFarmTool()
 	local backpack = LocalPlayer:FindFirstChild("Backpack")
 	if not (char and hum and backpack) then return end
 
-	for _, tool in ipairs(backpack:GetChildren()) do
-		if tool:IsA("Tool") then
-			local tip = tool.ToolTip
-			if (State.FarmTool == "Melee" and tip == "Melee")
-				or (State.FarmTool == "Sword" and tip == "Sword")
-				or (State.FarmTool == "Blox Fruit" and tip == "Blox Fruit") then
+	local held = char:FindFirstChildOfClass("Tool")
+	if held and held.ToolTip == State.FarmTool then return end
+	-- your chosen type first, then whatever weapon you do have
+	for _, wanted in ipairs({ State.FarmTool, "Melee", "Sword", "Blox Fruit" }) do
+		if held and held.ToolTip == wanted then return end
+		for _, tool in ipairs(backpack:GetChildren()) do
+			if tool:IsA("Tool") and tool.ToolTip == wanted then
 				hum:EquipTool(tool)
 				return
 			end
@@ -18644,15 +18955,42 @@ local function equipFarmTool()
 	end
 end
 
-local lastAttackTime = 0
+-- One swing: the tool plus a single simulated click (VirtualUser works with touch screens too).
+local lastSwing = 0
+local function pressAttack()
+	local char = LocalPlayer.Character
+	local tool = char and char:FindFirstChildOfClass("Tool")
+	if not tool then return end
+	lastSwing = os.clock()
+	pcall(function() tool:Activate() end)
+	local ok = pcall(function()
+		local vu = game:GetService("VirtualUser")
+		local camera = workspace.CurrentCamera
+		vu:CaptureController()
+		vu:Button1Down(Vector2.new(1280, 672), camera and camera.CFrame)
+		vu:Button1Up(Vector2.new(1280, 672), camera and camera.CFrame)
+	end)
+	if not ok then
+		pcall(function()
+			local camera = workspace.CurrentCamera
+			local size = camera and camera.ViewportSize or Vector2.new(800, 600)
+			VirtualInputManager:SendMouseButtonEvent(size.X - 5, size.Y / 2, 0, true, game, 1)
+			VirtualInputManager:SendMouseButtonEvent(size.X - 5, size.Y / 2, 0, false, game, 1)
+		end)
+	end
+end
+
 local lastSkillTime = 0
 local function triggerCombat()
 	local char = LocalPlayer.Character
-	local root = char and char:FindFirstChild("HumanoidRootPart")
 	local tool = char and char:FindFirstChildOfClass("Tool")
-	if not (char and root and tool) then return end
+	if not tool then return end
 
 	local now = os.clock()
+	-- with Fast Attack off, farming still swings at a normal pace
+	if not State.FastAttack and (now - lastSwing) >= 0.45 then
+		pressAttack()
+	end
 	if (now - lastSkillTime) >= 1.3 then
 		lastSkillTime = now
 		for key, enabled in pairs(State.Skills) do
@@ -18699,7 +19037,7 @@ local function bringMatchingMobs(mobName: string, anchorPos: Vector3)
 
 	local candidates = {}
 	for _, mob in ipairs(enemies:GetChildren()) do
-		if mob.Name == mobName then
+		if norm(mob.Name) == norm(mobName) then
 			local hum = mob:FindFirstChildOfClass("Humanoid")
 			local hrp = mob:FindFirstChild("HumanoidRootPart")
 			if hum and hrp and hum.Health > 0 then
@@ -18725,27 +19063,28 @@ local function bringMatchingMobs(mobName: string, anchorPos: Vector3)
 	State.GroupedCount = #candidates
 end
 
-local function findTarget(mobName: string)
+local function findTarget(mobName)
+	return findEnemy({ mobName })
+end
+
+-- hover above an enemy, pull the pack and fight
+local function fight(target, anchorOverride)
 	local char = LocalPlayer.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart")
-	local enemies = workspace:FindFirstChild("Enemies")
-	if not (root and enemies) then return nil end
-
-	local closest, bestDist = nil, math.huge
-	for _, mob in ipairs(enemies:GetChildren()) do
-		if mob.Name == mobName then
-			local hum = mob:FindFirstChildOfClass("Humanoid")
-			local hrp = mob:FindFirstChild("HumanoidRootPart")
-			if hum and hrp and hum.Health > 0 then
-				local d = (hrp.Position - root.Position).Magnitude
-				if d < bestDist then
-					bestDist = d
-					closest = mob
-				end
-			end
-		end
+	local hrp = target and target:FindFirstChild("HumanoidRootPart")
+	if not (root and hrp) then return end
+	local anchor = anchorOverride or hrp.Position
+	local goal = anchor + Vector3.new(0, State.HoverOffset, 0)
+	local hoverCF = CFrame.lookAt(goal, anchor)
+	if (root.Position - goal).Magnitude > 6 then
+		travelTo(hoverCF)
+	else
+		root.CFrame = hoverCF
 	end
-	return closest
+	ensureHaki()
+	equipFarmTool()
+	bringMatchingMobs(target.Name, anchor)
+	triggerCombat()
 end
 
 -- =====================================================================
@@ -18753,9 +19092,102 @@ end
 -- =====================================================================
 
 -- 1. Main / Farm Loop
-local lastQuestAttempt = 0
-local lastAbandon = 0
+local lastQuestAttempt, lastAbandon, questTries, questKey = 0, 0, 0, nil
+local questGaveUp = 0
 local automationWasActive = false
+
+local function questMatches(title, mob)
+	if title == "" then return true end
+	return string.find(string.lower(title), norm(mob), 1, true) ~= nil
+end
+
+local function levelFarmStep()
+	local char = LocalPlayer.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not (root and hum and hum.Health > 0) then
+		State.Status = "Waiting for respawn"
+		return
+	end
+
+	local quest, needsSubmarine = getQuestForLevel(getPlayerLevel())
+	if not quest then
+		State.Status = "No quest matched"
+		return
+	end
+	local mobName = quest.MobName
+	State.CurrentQuest, State.TargetMob = quest.QuestName, mobName
+	local key = quest.QuestName .. ":" .. quest.QuestIndex
+	if key ~= questKey then
+		questKey, questTries, questGaveUp, State.FixedAnchor = key, 0, 0, nil
+	end
+	local suffix = needsSubmarine and "  (higher quests: visit the Submarine Worker)" or ""
+
+	if State.AutoQuest then
+		if hasActiveQuest() then
+			questTries = 0
+			-- replace a quest for another mob, at most once per 20s so it can never loop
+			if not questMatches(getActiveQuestTitle(), mobName) and (os.clock() - lastAbandon) >= 20 then
+				lastAbandon = os.clock()
+				pcall(function() CommF:InvokeServer("AbandonQuest") end)
+				State.Status = "Replacing old quest"
+				return
+			end
+		elseif os.clock() >= questGaveUp then
+			local npc = quest.QuestCFrame.Position
+			if (root.Position - npc).Magnitude > 12 then
+				State.Status = "Going to the quest NPC"
+				travelTo(quest.QuestCFrame)
+				return
+			end
+			if (os.clock() - lastQuestAttempt) >= State.QuestDebounce then
+				lastQuestAttempt = os.clock()
+				questTries = questTries + 1
+				pcall(function() CommF:InvokeServer("StartQuest", quest.QuestName, quest.QuestIndex) end)
+				-- never stand at the NPC forever: farm anyway and retry later
+				if questTries >= 4 then
+					questTries, questGaveUp = 0, os.clock() + 30
+				end
+			end
+			State.Status = "Claiming quest"
+			return
+		end
+	end
+
+	local target = findEnemy({ mobName })
+	if target then
+		patrolDone()
+		local anchor = nil
+		if State.GroupAroundPrimary then
+			State.AnchorMode = "Primary Target"
+		else
+			local hrp = target:FindFirstChild("HumanoidRootPart")
+			if State.FixedAnchor and (hrp.Position - State.FixedAnchor).Magnitude > State.BringRadius then
+				State.FixedAnchor = nil
+			end
+			State.FixedAnchor = State.FixedAnchor or hrp.Position
+			anchor = State.FixedAnchor
+			State.AnchorMode = "Fixed Spot"
+		end
+		fight(target, anchor)
+		State.Status = "Farming " .. mobName .. suffix
+		return
+	end
+
+	State.FixedAnchor, State.GroupedCount, State.NearbyCount = nil, 0, 0
+	local index, total = patrolSpots("quest:" .. key, { mobName }, quest.MobCFrame or quest.QuestCFrame)
+	if State.FallbackNearby and patrol.emptySince and (os.clock() - patrol.emptySince) > 12 then
+		local other = findEnemy(nil, root.Position, 350)
+		if other then
+			fight(other)
+			State.Status = "No " .. mobName .. " found, fighting " .. cleanName(other.Name) .. suffix
+			return
+		end
+	end
+	State.Status = index and string.format("Looking for %s (spot %d/%d)%s", mobName, index, total, suffix)
+		or ("No known spot for " .. mobName .. ": press Scan Workspace")
+end
+
 task.spawn(function()
 	while not State.Unloaded do
 		task.wait(0.12)
@@ -18770,97 +19202,13 @@ task.spawn(function()
 
 		if not State.AutoFarmLevel then
 			State.FixedAnchor = nil
-			continue
-		end
-		if controller() ~= "AutoFarmLevel" then
+		elseif controller() ~= "AutoFarmLevel" then
 			State.Status = "Paused (" .. tostring(controller()) .. " has control)"
-			continue
-		end
-
-		local char = LocalPlayer.Character
-		local root = char and char:FindFirstChild("HumanoidRootPart")
-		local hum = char and char:FindFirstChildOfClass("Humanoid")
-		if not (root and hum and hum.Health > 0) then
-			State.Status = "Waiting for respawn"
-			continue
-		end
-
-		local questData = getQuestForLevel(getPlayerLevel())
-		if not questData then
-			State.Status = "No quest matched"
-			continue
-		end
-
-		State.CurrentQuest = questData.QuestName
-		State.TargetMob = questData.MobName
-
-		if State.AutoQuest then
-			if hasActiveQuest() then
-				local title = getActiveQuestTitle()
-				-- Abandon only when the quest is clearly for another mob, at most once per 20s,
-				-- so a title/name mismatch can never cause an abandon/claim loop.
-				local mobWord = questData.MobName:lower()
-				local firstWord = mobWord:match("^(%S+)") or mobWord
-				local lowerTitle = title:lower()
-				local matches = string.find(lowerTitle, mobWord, 1, true) or string.find(lowerTitle, firstWord, 1, true)
-				if title ~= "" and not matches and (os.clock() - lastAbandon) >= 20 then
-					lastAbandon = os.clock()
-					pcall(function()
-						CommF:InvokeServer("AbandonQuest")
-					end)
-					State.Status = "Replacing old quest"
-					task.wait(0.4)
-					continue
-				end
-			else
-				State.FixedAnchor = nil
-				if (root.Position - questData.QuestCFrame.Position).Magnitude > 10 then
-					State.Status = "Traveling to Quest NPC"
-					moveToCFrame(questData.QuestCFrame)
-				elseif (os.clock() - lastQuestAttempt) >= State.QuestDebounce then
-					lastQuestAttempt = os.clock()
-					State.Status = "Claiming Quest"
-					pcall(function()
-						CommF:InvokeServer("StartQuest", questData.QuestName, questData.QuestIndex or 1)
-					end)
-				end
-				continue
-			end
-		end
-
-		local target = findTarget(questData.MobName)
-		local targetHrp = target and target:FindFirstChild("HumanoidRootPart")
-
-		if targetHrp then
-			local anchorPos
-			if State.GroupAroundPrimary then
-				anchorPos = targetHrp.Position
-				State.AnchorMode = "Primary Target"
-			else
-				State.FixedAnchor = State.FixedAnchor or targetHrp.Position
-				anchorPos = State.FixedAnchor
-				State.AnchorMode = "Fixed Spot"
-			end
-
-			local hoverCF = CFrame.lookAt(anchorPos + Vector3.new(0, State.HoverOffset, 0), anchorPos)
-			if (root.Position - hoverCF.Position).Magnitude > 6 then
-				moveToCFrame(hoverCF)
-			else
-				root.CFrame = hoverCF
-			end
-
-			ensureHaki()
-			equipFarmTool()
-			bringMatchingMobs(questData.MobName, anchorPos)
-			triggerCombat()
-			State.Status = "Farming " .. questData.MobName
-		elseif questData.MobCFrame then
-			State.FixedAnchor = nil
-			State.GroupedCount = 0
-			State.NearbyCount = 0
-			State.Status = "Waiting for " .. questData.MobName
-			if (root.Position - questData.MobCFrame.Position).Magnitude > 12 then
-				moveToCFrame(questData.MobCFrame)
+		else
+			local ok, err = pcall(levelFarmStep)
+			if not ok then
+				State.Status = "Level farm error: " .. tostring(err)
+				task.wait(1)
 			end
 		end
 	end
@@ -18996,15 +19344,26 @@ local function stopChestCache()
 	end
 	chestCache, chestCollected = {}, {}
 end
-local function nearestChest(root: BasePart)
+local function nearestChest(root)
 	local best, bestDist = nil, math.huge
-	for part in pairs(chestCache) do
-		if part.Parent and not chestCollected[part] then
-			local d = (part.Position - root.Position).Magnitude
-			if d < bestDist then
-				bestDist = d
-				best = part
+	local function consider(obj, pos)
+		if obj.Parent and not chestCollected[obj] then
+			local d = (pos - root.Position).Magnitude
+			if d < bestDist then best, bestDist = { object = obj, position = pos }, d end
+		end
+	end
+	-- the game tags its chests; fall back to anything named like one
+	local ok, tagged = pcall(function() return game:GetService("CollectionService"):GetTagged("_ChestTagged") end)
+	if ok and tagged and #tagged > 0 then
+		for _, chest in ipairs(tagged) do
+			if not chest:GetAttribute("IsDisabled") then
+				pcall(function() consider(chest, chest:GetPivot().Position) end)
 			end
+		end
+	else
+		startChestCache()
+		for part in pairs(chestCache) do
+			if part.Parent then consider(part, part.Position) end
 		end
 	end
 	return best, bestDist
@@ -19013,7 +19372,7 @@ end
 local function findNearestDroppedFruit(root: BasePart)
 	local bestPart, bestDist = nil, math.huge
 	for _, obj in ipairs(workspace:GetChildren()) do
-		if obj:IsA("Tool") and string.find(obj.Name, "Fruit", 1, true) then
+		if (obj:IsA("Tool") or obj:IsA("Model")) and string.find(obj.Name, "Fruit", 1, true) then
 			local part = obj:FindFirstChild("Handle") or obj:FindFirstChildWhichIsA("BasePart")
 			if part then
 				local d = (part.Position - root.Position).Magnitude
@@ -19058,16 +19417,15 @@ task.spawn(function()
 		end
 
 		if State.AutoCollectChests then
-			startChestCache()
 			if controller() == "AutoCollectChests" then
 				local char = LocalPlayer.Character
 				local root = char and char:FindFirstChild("HumanoidRootPart")
 				if root then
 					local chest, dist = nearestChest(root)
 					if chest then
-						moveToCFrame(chest.CFrame + Vector3.new(0, 3, 0))
+						travelTo(CFrame.new(chest.position + Vector3.new(0, 3, 0)))
 						if dist < 7 then
-							chestCollected[chest] = true -- count each chest once
+							chestCollected[chest.object] = true -- count each chest once
 							State.ChestsCollected += 1
 							task.wait(0.25)
 						end
@@ -19081,34 +19439,60 @@ task.spawn(function()
 end)
 
 -- 4. Fruits, Raid & Dungeon Loops
--- Shared: hover over the nearest enemy, pull the pack and fight.
-local function farmNearestEnemy(): Instance?
-	local char = LocalPlayer.Character
-	local root = char and char:FindFirstChild("HumanoidRootPart")
-	local enemies = workspace:FindFirstChild("Enemies")
-	if not (root and enemies) then return nil end
+-- Shared: fight the closest enemy.
+local function farmNearestEnemy()
+	local target = findEnemy(nil)
+	if not target then return nil end
+	fight(target)
+	return target
+end
 
-	local closest, bestDist = nil, math.huge
-	for _, mob in ipairs(enemies:GetChildren()) do
-		local hum = mob:FindFirstChildOfClass("Humanoid")
-		local hrp = mob:FindFirstChild("HumanoidRootPart")
-		if hum and hrp and hum.Health > 0 then
-			local d = (hrp.Position - root.Position).Magnitude
-			if d < bestDist then
-				bestDist = d
-				closest = mob
+-- Raids are started by pressing the button on the summon pad.
+local function startRaid()
+	local map = workspace:FindFirstChild("Map")
+	if not (map and type(fireclickdetector) == "function") then return false end
+	local pads = {}
+	for _, d in ipairs(map:GetDescendants()) do
+		if d:IsA("ClickDetector") then
+			local node = d.Parent
+			while node and node ~= map do
+				if string.find(node.Name, "RaidSummon", 1, true) then
+					pads[#pads + 1] = { detector = d, main = node.Name == "RaidSummon2" }
+					break
+				end
+				node = node.Parent
 			end
 		end
 	end
-	local hrp = closest and closest:FindFirstChild("HumanoidRootPart")
-	if not hrp then return nil end
+	for _, pad in ipairs(pads) do
+		if pad.main then fireclickdetector(pad.detector) return true end
+	end
+	if pads[1] then fireclickdetector(pads[1].detector) return true end
+	return false
+end
 
-	moveToCFrame(CFrame.lookAt(hrp.Position + Vector3.new(0, State.HoverOffset, 0), hrp.Position))
-	ensureHaki()
-	equipFarmTool()
-	bringMatchingMobs(closest.Name, hrp.Position)
-	triggerCombat()
-	return closest
+local function hasMicrochip()
+	local backpack = LocalPlayer:FindFirstChild("Backpack")
+	local char = LocalPlayer.Character
+	return ((backpack and backpack:FindFirstChild("Special Microchip"))
+		or (char and char:FindFirstChild("Special Microchip"))) ~= nil
+end
+
+-- furthest raid island that has appeared near you
+local function raidIsland()
+	local char = LocalPlayer.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	local origin = workspace:FindFirstChild("_WorldOrigin")
+	local locations = origin and origin:FindFirstChild("Locations")
+	if not (root and locations) then return nil end
+	for i = 5, 1, -1 do
+		for _, island in ipairs(locations:GetChildren()) do
+			if island.Name == "Island " .. i and (island.Position - root.Position).Magnitude < 4500 then
+				return island, i
+			end
+		end
+	end
+	return nil
 end
 
 local lastChip, lastRaidStart, lastAwaken = 0, 0, 0
@@ -19126,9 +19510,9 @@ task.spawn(function()
 		end
 		if State.AutoStartRaid and (now - lastRaidStart) >= 3 then
 			lastRaidStart = now
-			pcall(function()
-				CommF:InvokeServer("RaidsNpc", "Start")
-			end)
+			if hasMicrochip() and not raidIsland() then
+				pcall(startRaid)
+			end
 		end
 		if State.AutoAwaken and (now - lastAwaken) >= 3 then
 			lastAwaken = now
@@ -19138,8 +19522,20 @@ task.spawn(function()
 		end
 
 		if State.AutoRaid and controller() == "AutoRaid" then
-			local target = farmNearestEnemy()
-			State.Status = target and ("Raid: " .. target.Name) or "Raid: searching for enemies"
+			local char = LocalPlayer.Character
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			local island, number = raidIsland()
+			-- inside a raid only fight what is around you
+			local target = root and findEnemy(nil, root.Position, 1200)
+			if target then
+				fight(target)
+				State.Status = "Raid: " .. cleanName(target.Name)
+			elseif island and State.AutoNextIsland then
+				travelTo(island.CFrame + Vector3.new(0, 60, 0))
+				State.Status = "Raid: going to island " .. number
+			else
+				State.Status = "Raid: waiting for enemies"
+			end
 		end
 	end
 end)
@@ -19176,26 +19572,18 @@ end)
 task.spawn(function()
 	while not State.Unloaded do
 		task.wait(0.15)
-		if not State.AutoFarmBoss then continue end
-		if controller() ~= "AutoFarmBoss" then continue end
-
-		local bossInfo = BOSS_LIST[State.SelectedBossIdx]
-		if not bossInfo then continue end
-
-		local char = LocalPlayer.Character
-		local root = char and char:FindFirstChild("HumanoidRootPart")
-		if not root then continue end
-
-		local bossMob = findTarget(bossInfo.Name)
-		local bossHrp = bossMob and bossMob:FindFirstChild("HumanoidRootPart")
-		if bossHrp then
-			local hoverCF = CFrame.lookAt(bossHrp.Position + Vector3.new(0, State.HoverOffset, 0), bossHrp.Position)
-			moveToCFrame(hoverCF)
-			ensureHaki()
-			equipFarmTool()
-			triggerCombat()
-		elseif bossInfo.CFrame then
-			moveToCFrame(bossInfo.CFrame)
+		local info = BOSS_LIST[State.SelectedBossIdx]
+		if State.AutoFarmBoss and info and controller() == "AutoFarmBoss" then
+			local target = findEnemy({ info.Name })
+			if target then
+				patrolDone()
+				fight(target)
+				State.Status = "Boss: " .. info.Name
+			elseif patrolSpots("boss:" .. info.Name, { info.Name }, info.CFrame) then
+				State.Status = "Boss: waiting for " .. info.Name
+			else
+				State.Status = "Boss: " .. info.Name .. " has not spawned"
+			end
 		end
 	end
 end)
@@ -19305,56 +19693,23 @@ task.spawn(function()
 	end
 end)
 
--- Fast attack runs on its own (not only inside farm routines): it swings your equipped
--- tool every 0.14s whenever an enemy is within 70 studs.
-local lastFastAttack = 0
+-- Fast attack runs on its own: it swings your equipped tool whenever an enemy is within 70 studs.
+-- (The game's own cooldown still caps how many swings land.)
 task.spawn(function()
 	while not State.Unloaded do
-		task.wait(0.07)
-		if not State.FastAttack then continue end
-		local now = os.clock()
-		if (now - lastFastAttack) < 0.14 then continue end
-
-		local char = LocalPlayer.Character
-		local root = char and char:FindFirstChild("HumanoidRootPart")
-		local tool = char and char:FindFirstChildOfClass("Tool")
-		local enemies = workspace:FindFirstChild("Enemies")
-		if not (root and tool and enemies) then continue end
-
-		local near = false
-		for _, mob in ipairs(enemies:GetChildren()) do
-			local hrp = mob:FindFirstChild("HumanoidRootPart")
-			local hum = mob:FindFirstChildOfClass("Humanoid")
-			if hrp and hum and hum.Health > 0 and (hrp.Position - root.Position).Magnitude <= 70 then
-				near = true
-				break
+		task.wait(0.03)
+		if State.FastAttack and (os.clock() - lastSwing) >= State.AttackDelay / 1000 then
+			local char = LocalPlayer.Character
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			if root and char:FindFirstChildOfClass("Tool") and findEnemy(nil, root.Position, 70) then
+				pressAttack()
 			end
-		end
-
-		if near then
-			lastFastAttack = now
-			pcall(function() tool:Activate() end)
-			pcall(function()
-				VirtualInputManager:SendMouseButtonEvent(0, 0, 0, true, game, 1)
-				VirtualInputManager:SendMouseButtonEvent(0, 0, 0, false, game, 1)
-			end)
 		end
 	end
 end)
 
 -- 6c. Modules ported from the Redz Hub menu: Auto Farm Nearest, Azure Ember, Wood Planks,
 --     Race V4 trial helper and fruit-spawn alerts. (Panic Mode lives in the Sea loop.)
-local function pressAttack()
-	local char = LocalPlayer.Character
-	local tool = char and char:FindFirstChildOfClass("Tool")
-	if not tool then return end
-	pcall(function() tool:Activate() end)
-	pcall(function()
-		VirtualInputManager:SendMouseButtonEvent(0, 0, 0, true, game, 1)
-		VirtualInputManager:SendMouseButtonEvent(0, 0, 0, false, game, 1)
-	end)
-end
-
 local function getRootPart(): BasePart?
 	local char = LocalPlayer.Character
 	return char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
@@ -19573,63 +19928,44 @@ do
 		return nil
 	end
 
-	local function findMobAreaCFrame(names: { string }): CFrame?
-		for _, q in ipairs(QuestTable) do
-			if q.Sea == CurrentSeaNum and q.MobCFrame and table.find(names, q.MobName) then
-				return q.MobCFrame
-			end
-		end
-		return nil
-	end
-
-	local areaCache: { [string]: CFrame } = {}
-	local function resolveArea(cacheKey: string, names: { string }, island: string?): CFrame?
+	local areaCache = {}
+	local function resolveArea(cacheKey, names, island)
 		local cached = areaCache[cacheKey]
 		if cached then return cached end
-		local found = findMobAreaCFrame(names) or findIslandCFrame(island)
+		local set, found = wantedSet(names), nil
+		for _, q in ipairs(QuestTable) do
+			if q.Sea == CurrentSeaNum and q.MobCFrame and set[norm(q.MobName)] then
+				found = q.MobCFrame
+				break
+			end
+		end
+		found = found or findIslandCFrame(island)
 		if found then areaCache[cacheKey] = found end
 		return found
 	end
 
-	-- fight the nearest enemy whose name is in `names` (nil = any); otherwise head for `area`
-	local function farmMatching(label: string, names: { string }?, area: CFrame?, radius: number?): boolean
-		local root = getRootPart()
-		local enemies = workspace:FindFirstChild("Enemies")
-		if not (root and enemies) then
-			State.Status = label .. ": waiting for character"
-			return false
-		end
-		local best, bestHrp, bestDist = nil, nil, math.huge
-		for _, mob in ipairs(enemies:GetChildren()) do
-			if (not names) or table.find(names, mob.Name) then
-				local hum = mob:FindFirstChildOfClass("Humanoid")
-				local hrp = mob:FindFirstChild("HumanoidRootPart")
-				if hum and hrp and hum.Health > 0
-					and (not (radius and area) or (hrp.Position - area.Position).Magnitude <= radius) then
-					local d = (hrp.Position - root.Position).Magnitude
-					if d < bestDist then best, bestHrp, bestDist = mob, hrp, d end
-				end
-			end
-		end
-		if best and bestHrp then
-			moveToCFrame(CFrame.lookAt(bestHrp.Position + Vector3.new(0, State.HoverOffset, 0), bestHrp.Position))
-			ensureHaki()
-			equipFarmTool()
-			bringMatchingMobs(best.Name, bestHrp.Position)
-			triggerCombat()
-			State.Status = label .. ": fighting " .. best.Name
+	-- fight the nearest enemy whose name is in `names`; otherwise search its spawn spots
+	local function farmMatching(label, names, area, radius)
+		local target = findEnemy(names, radius and area and area.Position, area and radius)
+		if target then
+			patrolDone()
+			fight(target)
+			State.Status = label .. ": fighting " .. cleanName(target.Name)
 			return true
 		end
-		if area then
-			moveToCFrame(area)
-			State.Status = label .. ": travelling / waiting for spawns"
+		if radius and area then
+			-- event farms wait at the event itself, not at the mobs' usual spawns
+			travelTo(area)
+			State.Status = label .. ": waiting for the event"
+		elseif patrolSpots(label, names, area) then
+			State.Status = label .. ": looking for spawns"
 		else
-			State.Status = label .. ": no matching enemies found"
+			State.Status = label .. ": no known spawn here"
 		end
 		return false
 	end
 
-	-- Farm All Bosses: fight any boss of this sea that is alive, else visit each spawn in turn
+	-- Farm All Bosses: fight any boss of this sea that is alive, else visit each one in turn
 	local allBossIdx, allBossWait = 1, 0
 	local function farmAllBosses()
 		local seaBosses, names = {}, {}
@@ -19639,27 +19975,34 @@ do
 				names[#names + 1] = b.Name
 			end
 		end
-		if #seaBosses == 0 then
-			State.Status = "All Bosses: none listed for this sea"
-			return
-		end
-		if farmMatching("All Bosses", names, nil, nil) then
+		local target = findEnemy(names)
+		if target then
 			allBossWait = 0
+			fight(target)
+			State.Status = "All Bosses: fighting " .. cleanName(target.Name)
 			return
 		end
-		local root = getRootPart()
-		if not root then return end
-		if allBossIdx > #seaBosses then allBossIdx = 1 end
-		local spawn = seaBosses[allBossIdx]
-		moveToCFrame(spawn.CFrame)
-		State.Status = "All Bosses: checking " .. spawn.Name .. " spawn"
-		if (root.Position - spawn.CFrame.Position).Magnitude < 30 then
-			allBossWait += 0.15
-			if allBossWait > 3 then
-				allBossWait = 0
-				allBossIdx = allBossIdx % #seaBosses + 1
+		-- next boss that has a known place to check
+		for _ = 1, #seaBosses do
+			if allBossIdx > #seaBosses then allBossIdx = 1 end
+			local info = seaBosses[allBossIdx]
+			local spots = mobSpots("allboss:" .. info.Name, { info.Name }, info.CFrame)
+			if spots[1] then
+				local goal = spots[1] + Vector3.new(0, State.HoverOffset, 0)
+				travelTo(CFrame.new(goal))
+				State.Status = "All Bosses: checking " .. info.Name
+				local root = getRootPart()
+				if root and (root.Position - goal).Magnitude < 30 then
+					allBossWait = allBossWait + 0.15
+					if allBossWait > 3 then
+						allBossWait, allBossIdx = 0, allBossIdx + 1
+					end
+				end
+				return
 			end
+			allBossIdx = allBossIdx + 1
 		end
+		State.Status = "All Bosses: none spawned"
 	end
 
 	task.spawn(function()
@@ -20047,17 +20390,24 @@ local function setPerformanceMode(enabled: boolean)
 	end
 end
 
+-- from a list dated December 2026; expired codes are simply refused by the game
 local CODES = {
-	"SUB2OFFICIALNOOBIE", "KITT_RESET", "SUB2GAMERROBOT_RESET1", "SUB2GAMERROBOT_EXP1",
-	"SUB2NOOBMASTER123", "JCWK", "STARCODEHEO", "MAGICBUS", "BLUXXY", "THEGREATACE",
-	"SUB2DAIGROCK", "EARN_EXP_2X", "EXP_2X", "ADMIN_STRENGTH", "NEWTROLL",
+	"KITT_RESET", "SUB2GAMERROBOT_RESET1", "Sub2UncleKizaru", "SUB2GAMERROBOT_EXP1", "SUB2CAPTAINMAUI",
+	"Sub2OfficialNoobie", "Sub2NoobMaster123", "Sub2Daigrock", "Sub2Fer999", "Enyu_is_Pro", "Starcodeheo",
+	"Magicbus", "JCWK", "kittgaming", "Bluxxy", "TheGreatAce", "TantaiGaming", "StrawHatMaine", "Axiore",
+	"EASTEREXP", "Bignews", "Fudd10", "fudd10_v2", "CHANDLER",
 }
 local function redeemAllCodes()
 	setMiscStatus("Redeeming codes...")
 	task.spawn(function()
 		for _, code in ipairs(CODES) do
 			pcall(function()
-				CommF:InvokeServer("RedeemCode", code)
+				local redeem = RemotesFolder and RemotesFolder:FindFirstChild("Redeem")
+				if redeem then
+					redeem:InvokeServer(code)
+				else
+					CommF:InvokeServer("RedeemCode", code)
+				end
 			end)
 			task.wait(0.4)
 		end
@@ -20092,6 +20442,60 @@ local function serverHop()
 	setMiscStatus("No alternate server found")
 end
 
+-- 7c. Workspace report: what this server actually contains, for fixing anything that misses.
+local function buildScanReport()
+	local out = {}
+	local function line(text) out[#out + 1] = text end
+	line("ShadowX Hub v" .. HUB_VERSION .. " scan")
+	line("PlaceId " .. tostring(game.PlaceId) .. " | GameId " .. tostring(game.GameId))
+	line("Sea " .. CurrentSeaNum .. " (" .. SeaSource .. ") | Level " .. getPlayerLevel())
+	line("Executor " .. getExecutorName() .. " | CommF " .. tostring(IsBloxFruits))
+	line("Quest data: " .. QuestSource)
+	local quest = getQuestForLevel(getPlayerLevel())
+	if quest then line("Picked quest: " .. quest.QuestName .. " #" .. quest.QuestIndex .. " -> " .. quest.MobName) end
+	line("Status: " .. State.Status)
+	local origin = workspace:FindFirstChild("_WorldOrigin")
+	local function summarise(label, container, onlyModels)
+		if not container then
+			line(label .. ": MISSING")
+			return
+		end
+		local counts, names = {}, {}
+		for _, obj in ipairs(container:GetChildren()) do
+			if not onlyModels or obj:FindFirstChild("Humanoid") then
+				if not counts[obj.Name] then names[#names + 1] = obj.Name end
+				counts[obj.Name] = (counts[obj.Name] or 0) + 1
+			end
+		end
+		table.sort(names)
+		for i, name in ipairs(names) do names[i] = name .. " x" .. counts[name] end
+		line(label .. " (" .. #names .. "): " .. table.concat(names, ", "))
+	end
+	summarise("Locations", origin and origin:FindFirstChild("Locations"))
+	summarise("EnemySpawns", origin and origin:FindFirstChild("EnemySpawns"))
+	summarise("Enemies", workspace:FindFirstChild("Enemies"))
+	summarise("Parked mobs", ReplicatedStorage, true)
+	local tools = {}
+	local backpack = LocalPlayer:FindFirstChild("Backpack")
+	for _, tool in ipairs(backpack and backpack:GetChildren() or {}) do
+		if tool:IsA("Tool") then tools[#tools + 1] = tool.Name .. " [" .. tostring(tool.ToolTip) .. "]" end
+	end
+	line("Backpack: " .. table.concat(tools, ", "))
+	return table.concat(out, "\n")
+end
+
+local function scanWorkspace()
+	local ok, report = pcall(buildScanReport)
+	if not ok then report = "Scan failed: " .. tostring(report) end
+	print(report)
+	local saved = type(writefile) == "function" and pcall(writefile, "ShadowXHub_scan.txt", report)
+	local copied = copyToClipboard(report)
+	Library:Notify({
+		Title = "Scan", Duration = 5, Type = "Info",
+		Content = copied and "Report copied to clipboard" or (saved and "Saved as ShadowXHub_scan.txt" or "Printed to console"),
+	})
+end
+
 -- 8. Anti-AFK Loop
 local idleConn = LocalPlayer.Idled:Connect(function()
 	if State.AntiAFK then
@@ -20108,6 +20512,8 @@ end)
 -- =====================================================================
 -- UI (Moondiety UI library)
 -- =====================================================================
+-- (the UI lives in its own function: Luau allows only 200 locals per function)
+local function buildInterface()
 local Window = Library.new({
 	Name = "ShadowX Hub",
 	SubName = (IsBloxFruits and "Blox Fruits  •  " or "") .. CurrentSeaName,
@@ -20209,6 +20615,8 @@ toggle(FarmTab, "left", "Auto Quest", "AutoQuest", "Claim the quest for your lev
 toggle(FarmTab, "left", "Auto Farm Nearest", "AutoFarmNearest", "Closest enemy, no quest. Pick a Farm Tool for mastery")
 toggle(FarmTab, "left", "Fast Attack", "FastAttack", "Auto-swing near enemies (always on unless disabled)")
 toggle(FarmTab, "left", "Auto Buso Haki", "AutoHaki", "Keeps Armament Haki on, even when not farming")
+slider(FarmTab, "left", "Attack Delay", "AttackDelay", 80, 400, 10, " ms")
+toggle(FarmTab, "left", "Fallback To Nearby", "FallbackNearby", "Level farm fights nearby enemies if your quest mob is missing")
 dropdown(FarmTab, "left", "Farm Tool", "tool", TOOL_ORDER, State.FarmTool, function(v) State.FarmTool = v end)
 slider(FarmTab, "left", "Hover Offset", "HoverOffset", 10, 40, 1, " st")
 title(FarmTab, "left", "Farm Modes")
@@ -20291,6 +20699,7 @@ toggle(RaidTab, "left", "Auto Farm Raid", "AutoRaid", "Fight raid enemies")
 toggle(RaidTab, "left", "Auto Buy Chip", "AutoBuyChip")
 toggle(RaidTab, "left", "Auto Start Raid", "AutoStartRaid")
 toggle(RaidTab, "left", "Auto Awaken", "AutoAwaken")
+toggle(RaidTab, "left", "Auto Next Island", "AutoNextIsland", "Moves on when an island is cleared")
 title(RaidTab, "right", "Chip")
 dropdown(RaidTab, "right", "Raid Chip", "chip", RAID_CHIPS, State.RaidChip, function(v) State.RaidChip = v end)
 note(RaidTab, "right", "raid", "Selected Chip", State.RaidChip)
@@ -20369,7 +20778,7 @@ button(VisualTab, "right", "Clear All ESP", "clearesp", nil, function() clearESP
 
 
 local shopItems = {
-	{ Label = "Buso Haki", Args = { "Buso" } },
+	{ Label = "Buso Haki", Args = { "BuyHaki", "Buso" } },
 	{ Label = "Geppo (Sky Jump)", Args = { "BuyHaki", "Geppo" } },
 	{ Label = "Observation Haki", Args = { "KenOpen" } },
 	{ Label = "Stat Refund", Args = { "statReset" }, Confirm = true },
@@ -20415,7 +20824,7 @@ dropdown(MiscTab, "left", "Jump Value", "jumpval", { "50", "65", "85", "120", "1
 title(MiscTab, "right", "Server")
 button(MiscTab, "right", "Rejoin Server", "rejoin", nil, rejoinServer)
 button(MiscTab, "right", "Server Hop", "hop", nil, serverHop)
-button(MiscTab, "right", "Redeem Codes", "codes", "List is unverified; expired codes are ignored", redeemAllCodes)
+button(MiscTab, "right", "Redeem Codes", "codes", "Tries 24 codes. Stat resets are used too!", redeemAllCodes)
 note(MiscTab, "right", "misc", "Misc Status", State.MiscStatus)
 note(MiscTab, "right", "afk", "Anti-AFK Triggers", "0 triggers")
 
@@ -20441,6 +20850,7 @@ local function resetAutomation()
 	State.Status = "All automation reset"
 	Library:Notify({ Title = "Hub", Content = "All automation reset", Duration = 2, Type = "Success" })
 end
+button(HubTab, "left", "Scan Workspace", "scan", "Copies a report of this server for bug fixing", scanWorkspace)
 button(HubTab, "left", "Reset Automation", "reset", "Turns every automation off", resetAutomation)
 button(HubTab, "left", "Unload ShadowX Hub", "unload", "Stops every loop and removes the UI", function()
 	unloadHub()
@@ -20448,7 +20858,9 @@ end)
 title(HubTab, "right", "Info")
 note(HubTab, "right", "exec", "Executor", getExecutorName())
 note(HubTab, "right", "place", "Place ID / Game ID", tostring(game.PlaceId) .. " / " .. tostring(game.GameId))
-note(HubTab, "right", "seadet", "Detected Sea", CurrentSeaName)
+note(HubTab, "right", "seadet", "Detected Sea", CurrentSeaName .. " • from " .. SeaSource)
+note(HubTab, "right", "qsrc", "Quest Data", QuestSource)
+note(HubTab, "right", "ver", "Version", HUB_VERSION)
 note(HubTab, "right", "player", "Player", LocalPlayer.DisplayName .. " (@" .. LocalPlayer.Name .. ")")
 note(HubTab, "right", "server", "Server", "-- players  •  -- ms  •  00:00:00")
 
@@ -20474,8 +20886,8 @@ local function buildSettingsPanel()
 	local host = Library.core
 	if not host then return end
 	local accent = sxColor("accent", Color3.fromRGB(168, 85, 247))
-	local bg = sxColor("uicontainer", Color3.fromRGB(24, 25, 30))
-	local line = sxColor("uiline", Color3.fromRGB(48, 50, 64))
+	local bg = sxColor("uicontainer", Color3.fromRGB(22, 19, 29))
+	local line = sxColor("uiline", Color3.fromRGB(48, 40, 68))
 	local rowBg = bg:Lerp(Color3.new(1, 1, 1), 0.06)
 	local textCol = Color3.fromRGB(225, 228, 238)
 	local dimCol = Color3.fromRGB(150, 156, 176)
@@ -20764,7 +21176,7 @@ do
 	if not placed and Library.core then
 		pcall(function()
 			local accent = sxColor("accent", Color3.fromRGB(168, 85, 247))
-			local bg = sxColor("uicontainer", Color3.fromRGB(24, 25, 30))
+			local bg = sxColor("uicontainer", Color3.fromRGB(22, 19, 29))
 			SettingsGear = Instance.new("TextButton")
 			SettingsGear.Name = "ShadowXGear"
 			SettingsGear.AnchorPoint = Vector2.new(1, 0)
@@ -20867,3 +21279,5 @@ else
 	Library:Notify({ Title = "ShadowX Hub", Content = "Blox Fruits not detected: UI loaded, but game features won't work here", Duration = 6, Type = "Warning" })
 end
 Window:FinishLoading()
+end
+buildInterface()
