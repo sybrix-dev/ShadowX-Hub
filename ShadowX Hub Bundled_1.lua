@@ -2329,8 +2329,9 @@ local function applyAtmosphere(selfOrName, nameOrNil)
             Position = UDim2.fromOffset(width * moonX, height * moonY),
             Size = UDim2.fromOffset(92, 92),
             BackgroundTransparency = 1,
-            Image = "rbxassetid://85678543701264",
-            ImageColor3 = cPri:lerp(atmoWhite, 0.55),
+            Image = "rbxassetid://79588021658077",
+            ScaleType = Enum.ScaleType.Fit,
+            ImageColor3 = Color3.new(1, 1, 1),
             ImageTransparency = aT(0.88, 0.96),
             ZIndex = 2,
         }, holder)
@@ -3434,7 +3435,7 @@ local function ApplyTheme(name, customAccent)
             elseif objName == "LockBadge" then
                 obj.BackgroundColor3 = (genv.uicontainer or Color3.fromRGB(14, 12, 20)):lerp(genv.accent or Color3.fromRGB(139, 92, 246), 0.18)
             elseif obj:GetAttribute("IsUniversalThumb") then
-                obj.ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246)
+                obj.ImageColor3 = Color3.new(1, 1, 1)
             elseif objName == "TitleAccentBar" and genv.accent then
                 obj.BackgroundColor3 = genv.accent
             elseif objName == "PinBtn" then
@@ -3594,7 +3595,7 @@ local function ApplyTheme(name, customAccent)
     if Library.HeaderLogo and Library.HeaderLogo.Parent then
         local cAccent = genv.accent or Color3.fromRGB(139, 92, 246)
         local cLine = genv.uiline or Color3.fromRGB(48, 40, 68)
-        Library.HeaderLogo.ImageColor3 = cAccent
+        Library.HeaderLogo.ImageColor3 = Color3.new(1, 1, 1)
         local bp = Library.HeaderLogo.Parent
         local bTitle = bp:FindFirstChild("BrandTitle")
         local bSub = bp:FindFirstChild("BrandSub")
@@ -4974,7 +4975,7 @@ function Library:UpdateToggleBarCustomization()
     if Library.ToggleBarIcon then
         local iconSize = math.floor(math.min(w, h) * 0.52)
         Library.ToggleBarIcon.Size = UDim2.new(0, iconSize, 0, iconSize)
-        Library.ToggleBarIcon.ImageColor3 = cAccent
+        Library.ToggleBarIcon.ImageColor3 = Color3.new(1, 1, 1)
     end
 
     if Library.ToggleBarDot then
@@ -7197,8 +7198,9 @@ function Library.new(selfOrOpts, options)
             Size = UDim2.new(0, 34, 0, 34),
             BackgroundTransparency = 1,
             BorderSizePixel = 0,
-            Image = "rbxassetid://85678543701264",
-            ImageColor3 = initAccent,
+            Image = "rbxassetid://79588021658077",
+            ScaleType = Enum.ScaleType.Fit,
+            ImageColor3 = Color3.new(1, 1, 1),
             Active = true,
             ZIndex = 100,
         }, brandContainer)
@@ -8502,14 +8504,12 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Name = "Watermark",
             AnchorPoint = Vector2.new(0.5, 0.5),
             Position = UDim2.new(0.5, 0, 0.5, 0),
-            Size = UDim2.new(1, 0, 1, 0),
+            Size = UDim2.new(0.85, 0, 0.85, 0),
             BackgroundTransparency = 1,
-            Image = "rbxassetid://70761672716907",
-            ImageColor3 = (genv.accent or Color3.fromRGB(139, 92, 246)):lerp(WHITE, 0.35),
-            ImageTransparency = 0.2,
-            ImageRectOffset = Vector2.new(476, 0),
-            ImageRectSize = Vector2.new(484, 320),
-            ScaleType = Enum.ScaleType.Stretch,
+            Image = "rbxassetid://79588021658077",
+            ImageColor3 = Color3.new(1, 1, 1),
+            ImageTransparency = 0.82,
+            ScaleType = Enum.ScaleType.Fit,
             ZIndex = 5003,
         }, card)
         corner(watermark, 16)
@@ -8532,8 +8532,9 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             AnchorPoint = Vector2.new(0.5, 0.5),
             Position = UDim2.new(0, 29, 0.5, -2),
             BackgroundTransparency = 1,
-            Image = "rbxassetid://85678543701264",
-            ImageColor3 = initModalAccent,
+            Image = "rbxassetid://79588021658077",
+            ScaleType = Enum.ScaleType.Fit,
+            ImageColor3 = Color3.new(1, 1, 1),
             ZIndex = 5006,
         }, header)
 
@@ -9034,8 +9035,8 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             local cText = genv.tabtextcolor or WHITE
             ambientGlow.BackgroundColor3 = cAccent
             topGlowBar.BackgroundColor3 = cAccent
-            watermark.ImageColor3 = cAccent:lerp(WHITE, 0.35)
-            watermark.ImageTransparency = 0.2
+            watermark.ImageColor3 = Color3.new(1, 1, 1)
+            watermark.ImageTransparency = 0.82
             card.BackgroundColor3 = cContainer
             card.BackgroundTransparency = 0
             if cardStroke then
@@ -9050,7 +9051,7 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
                     ColorSequenceKeypoint.new(1, cAccent),
                 })
             end
-            modalLogo.ImageColor3 = cAccent
+            modalLogo.ImageColor3 = Color3.new(1, 1, 1)
             subTitleLabel.TextColor3 = cAccent:lerp(WHITE, 0.22)
             pricePill.BackgroundColor3 = cContainer:lerp(cAccent, 0.18)
             if priceStroke then
@@ -9305,7 +9306,8 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Position = UDim2.new(0, 15, 0.5, 0),
             Size = UDim2.new(0, 26, 0, 26),
             BackgroundTransparency = 1,
-            Image = "rbxassetid://85678543701264",
+            Image = "rbxassetid://79588021658077",
+            ScaleType = Enum.ScaleType.Fit,
             ImageTransparency = 1,
             ZIndex = 952,
         }, NotifCard)
@@ -9492,7 +9494,8 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
         Size = UDim2.new(0, 18, 0, 18),
         BackgroundColor3 = Color3.fromRGB(24, 26, 32),
         BorderSizePixel = 0,
-        Image = "rbxassetid://85678543701264",
+        Image = "rbxassetid://79588021658077",
+        ScaleType = Enum.ScaleType.Fit,
         ZIndex = 851,
     }, watermark)
     pill(wmAvatar)
@@ -10003,8 +10006,9 @@ TweenService:Create(closeBar2, TweenInfo.new(0.15), {BackgroundColor3 = WHITE}):
             Position = UDim2.new(0, 8, 0.5, 0),
             Size = UDim2.new(0, 15, 0, 15),
             BackgroundTransparency = 1,
-            Image = "rbxassetid://85678543701264",
-            ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
+            Image = "rbxassetid://79588021658077",
+            ScaleType = Enum.ScaleType.Fit,
+            ImageColor3 = Color3.new(1, 1, 1),
             ZIndex = 852,
         }, kbTop)
         Library.KeybindHUDLogo = kbLogo
@@ -10404,8 +10408,9 @@ keybindHudRows[kb.name] = {
         Position = UDim2.new(0, 13, 0.5, 0),
         Size = UDim2.new(0, 16, 0, 16),
         BackgroundTransparency = 1,
-        Image = "rbxassetid://85678543701264",
-        ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
+        Image = "rbxassetid://79588021658077",
+        ScaleType = Enum.ScaleType.Fit,
+        ImageColor3 = Color3.new(1, 1, 1),
         ZIndex = 852,
     }, islandCompact)
     Library.IslandLogo = islandLogo
@@ -11103,8 +11108,9 @@ keybindHudRows[kb.name] = {
         Position = UDim2.new(0.5, 0, 0.5, 0),
         Size = UDim2.new(0, 22, 0, 22),
         BackgroundTransparency = 1,
-        Image = "rbxassetid://85678543701264",
-        ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
+        Image = "rbxassetid://79588021658077",
+        ScaleType = Enum.ScaleType.Fit,
+        ImageColor3 = Color3.new(1, 1, 1),
         ZIndex = 801,
     }, ToggleBtn)
     Library.ToggleBarIcon = toggleIcon
@@ -11240,8 +11246,9 @@ keybindHudRows[kb.name] = {
             Position = UDim2.new(0, 8, 0.5, 0),
             Size = UDim2.new(0, 16, 0, 16),
             BackgroundTransparency = 1,
-            Image = "rbxassetid://85678543701264",
-            ImageColor3 = genv.accent or Color3.fromRGB(139, 92, 246),
+            Image = "rbxassetid://79588021658077",
+            ScaleType = Enum.ScaleType.Fit,
+            ImageColor3 = Color3.new(1, 1, 1),
             ZIndex = 851,
         }, NotchBar)
         Library.NotchBarIcon = notchLogo
@@ -11428,16 +11435,16 @@ keybindHudRows[kb.name] = {
             ToggleBtn.BackgroundColor3 = cContainer
             local tStroke = ToggleBtn:FindFirstChildOfClass("UIStroke")
             if tStroke then tStroke.Color = cAccent end
-            if Library.ToggleBarIcon then Library.ToggleBarIcon.ImageColor3 = cAccent end
+            if Library.ToggleBarIcon then Library.ToggleBarIcon.ImageColor3 = Color3.new(1, 1, 1) end
         end
         if NotchBar then
             NotchBar.BackgroundColor3 = cContainer
             if notchStroke then notchStroke.Color = cAccent end
             if notchDot then notchDot.BackgroundColor3 = cAccent end
-            if Library.NotchBarIcon then Library.NotchBarIcon.ImageColor3 = cAccent end
+            if Library.NotchBarIcon then Library.NotchBarIcon.ImageColor3 = Color3.new(1, 1, 1) end
         end
-        if Library.IslandLogo then Library.IslandLogo.ImageColor3 = cAccent end
-        if Library.KeybindHUDLogo then Library.KeybindHUDLogo.ImageColor3 = cAccent end
+        if Library.IslandLogo then Library.IslandLogo.ImageColor3 = Color3.new(1, 1, 1) end
+        if Library.KeybindHUDLogo then Library.KeybindHUDLogo.ImageColor3 = Color3.new(1, 1, 1) end
         if watermark then
             watermark.BackgroundColor3 = cContainer
             if wmStroke then wmStroke.Color = cLine end
@@ -11456,7 +11463,7 @@ keybindHudRows[kb.name] = {
             if modalData.headerDivider then modalData.headerDivider.BackgroundColor3 = cLine end
         end
         if modalData.universalThumb and modalData.universalThumb.Parent then
-            modalData.universalThumb.ImageColor3 = cAccent
+            modalData.universalThumb.ImageColor3 = Color3.new(1, 1, 1)
         end
         if modalData.modalAvatarStroke then
             modalData.modalAvatarStroke.Color = cAccent
@@ -11490,7 +11497,7 @@ keybindHudRows[kb.name] = {
         for _, obj in pairs(genv.UIElements) do
             if obj and obj.Parent then
                 if obj:GetAttribute("IsUniversalThumb") then
-                    obj.ImageColor3 = cAccent
+                    obj.ImageColor3 = Color3.new(1, 1, 1)
                 elseif obj.Name == "TitleAccentBar" then
                     obj.BackgroundColor3 = cAccent
                 elseif obj.Name == "PinBtn" then
@@ -11661,7 +11668,7 @@ keybindHudRows[kb.name] = {
             if plrTileIcon then plrTileIcon.ImageColor3 = cAccent end
             if actTileIcon then actTileIcon.ImageColor3 = cAccent end
             if islandWifiIcon then islandWifiIcon.ImageColor3 = cAccent end
-            if islandLogo then islandLogo.ImageColor3 = cAccent end
+            if islandLogo then islandLogo.ImageColor3 = Color3.new(1, 1, 1) end
         end
         if Library.activeNotifications then
             for notif, data in pairs(Library.activeNotifications) do
@@ -13076,8 +13083,9 @@ keybindHudRows[kb.name] = {
                         Position = UDim2.fromScale(0.5, 0.5),
                         Size = UDim2.new(0, 16, 0, 16),
                         BackgroundTransparency = 1,
-                        Image = "rbxassetid://85678543701264",
-                        ImageColor3 = genv.accent or Color3.fromRGB(168, 85, 247),
+                        Image = "rbxassetid://79588021658077",
+                        ScaleType = Enum.ScaleType.Fit,
+                        ImageColor3 = Color3.new(1, 1, 1),
                         ZIndex = 896,
                     }, gThumbBox)
                     modalData.universalThumb = gThumb
@@ -17554,8 +17562,9 @@ end
                 Position = UDim2.fromScale(0.5, 0.5),
                 Size = UDim2.new(0, 38, 0, 38),
                 BackgroundTransparency = 1,
-                Image = "rbxassetid://85678543701264",
-                ImageColor3 = Color3.fromRGB(230, 35, 65),
+                Image = "rbxassetid://79588021658077",
+                ScaleType = Enum.ScaleType.Fit,
+                ImageColor3 = Color3.new(1, 1, 1),
                 ZIndex = 9,
             }, iconWrap)
 
